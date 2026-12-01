@@ -26,3 +26,6 @@ frontend/public/pdfjs/
 
 # Geheimnisse für docker compose (z. B. MARIADB_PASSWORD)
 .env
+
+# Lokale Notizen mit Zugangsdaten (z. B. Demo-Zugang für die Store-Prüfung)
+*.local.md

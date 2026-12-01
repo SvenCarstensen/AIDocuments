@@ -1,0 +1,6 @@
+# Vorlage: nach android/key.properties kopieren und ausfüllen. key.properties und der Schlüssel selbst
+# gehören nicht ins Repo (siehe .gitignore) – sicher aufbewahren, sonst sind keine Updates mehr möglich.
+storeFile=/Pfad/zu/upload-keystore.jks
+storePassword=
+keyAlias=upload
+keyPassword=

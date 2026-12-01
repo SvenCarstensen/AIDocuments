@@ -61,6 +61,24 @@ class _ScanScreenState extends State<ScanScreen> {
     _setup();
   }
 
+  @override
+  void dispose() {
+    // Fotos und Zwischenstufen nicht liegen lassen – die fertigen Seiten liegen in einem eigenen Ordner
+    // (siehe _finish), den der Aufrufer nach dem Hochladen löscht.
+    _dir?.delete(recursive: true).ignore();
+    super.dispose();
+  }
+
+  /// Löscht eine Datei, die die Kamera, die Fotoauswahl oder der System-Scanner im Zwischenspeicher der App
+  /// abgelegt hat, sobald sie übernommen ist. Dateien außerhalb des Zwischenspeichers bleiben unberührt.
+  Future<void> _dropTemporary(String path) async {
+    try {
+      final temp = (await getTemporaryDirectory()).resolveSymbolicLinksSync();
+      final file = File(path);
+      if (await file.exists() && file.resolveSymbolicLinksSync().startsWith(temp)) await file.delete();
+    } catch (_) {}
+  }
+
   Future<void> _setup() async {
     final temp = await getTemporaryDirectory();
     final root = Directory('${temp.path}/scans');
@@ -136,6 +154,7 @@ class _ScanScreenState extends State<ScanScreen> {
   /// folgen soll; null, wenn abgebrochen.
   Future<bool?> _addPhoto(String path, {required bool allowNext}) async {
     final prepared = await _working(t('app.scan.preparing'), () => compute(prepareImage, (path, _file('photo'))));
+    await _dropTemporary(path);
     if (prepared == null || !mounted) return null;
     final crop = await Navigator.push<CropResult>(
       context,
@@ -200,6 +219,7 @@ class _ScanScreenState extends State<ScanScreen> {
       final pages = <_Page>[];
       for (final image in result.images) {
         final copy = await File(image).copy(_file('scanned'));
+        await _dropTemporary(image);
         pages.add(_Page(result: copy.path, original: copy.path));
       }
       setState(() => _pages.addAll(pages));
@@ -249,7 +269,7 @@ class _ScanScreenState extends State<ScanScreen> {
   /// Die fertigen Seiten in der gewählten Reihenfolge, mit fortlaufenden Namen.
   Future<void> _finish() async {
     final files = await _working(t('app.scan.finishing'), () async {
-      final out = await Directory('${_dir!.path}/out-${_counter++}').create();
+      final out = await Directory('${_dir!.parent.path}/upload-${DateTime.now().millisecondsSinceEpoch}').create();
       final now = DateTime.now();
       String two(int v) => v.toString().padLeft(2, '0');
       final stamp = '${now.year}${two(now.month)}${two(now.day)}_${two(now.hour)}${two(now.minute)}';

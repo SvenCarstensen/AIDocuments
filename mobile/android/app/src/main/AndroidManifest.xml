@@ -1,10 +1,17 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- usesCleartextTraffic: AIDocuments läuft oft selbst gehostet im Heimnetz unter http://… –
+         die Serveradresse gibt der Benutzer ein. Kein Backup: Anmelde-Cookie und Serveradresse bleiben auf dem Gerät. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <application
         android:label="AIDocuments"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:usesCleartextTraffic="true"
+        tools:replace="android:allowBackup,android:fullBackupContent,android:dataExtractionRules"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

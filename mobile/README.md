@@ -1,17 +1,17 @@
-# aidocuments
+# AIDocuments – mobile App (Flutter, iOS und Android)
 
-AIDocuments – mobile App
+Die App für eine AIDocuments-Installation: Dokumentliste, Suche, Detailansicht, Wiedervorlage, Verträge, Verlauf –
+und Dokumente per Kamera erfassen (Kantenerkennung, Trapezkorrektur, mehrere Seiten als ein Dokument). Die
+Verwaltung (Benutzer, Postfächer, KI, Sicherungen) bleibt in der Web-Oberfläche.
 
-## Getting Started
+```bash
+flutter run                      # auf dem angeschlossenen Gerät bzw. Simulator/Emulator
+flutter test                     # Unit-Tests (Homographie, Eckenerkennung)
+tool/sync_locales.sh             # Sprachdateien aus frontend/src/locales übernehmen
+```
 
-This project is a starting point for a Flutter application.
+Beim ersten Start fragt die App nach der Serveradresse (im Android-Emulator ist der eigene Rechner `10.0.2.2`).
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Veröffentlichung im Google Play Store: [store/play/README.md](store/play/README.md)
+- iOS ab 15.0, Android ab 7.0 (API 24)
+- Mit Xcode 27 scheitert `flutter build ios --simulator` an `lipo`; `flutter run -d <Simulator-ID>` funktioniert.

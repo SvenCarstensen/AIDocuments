@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../core/api.dart';
 import '../core/i18n.dart';
@@ -55,20 +56,45 @@ Future<void> showAddMenu(BuildContext context, {String area = ''}) async {
   switch (choice) {
     case 'scan':
       final pages = await Navigator.push<List<File>>(context, MaterialPageRoute(builder: (_) => const ScanScreen()));
-      if (pages != null && pages.isNotEmpty && context.mounted) {
+      if (pages == null || pages.isEmpty) return;
+      try {
         // gescannte Seiten sind immer ein Dokument
-        await uploadFiles(context, pages, area: area, combine: pages.length > 1);
+        if (context.mounted) await uploadFiles(context, pages, area: area, combine: pages.length > 1);
+      } finally {
+        // die Seiten liegen nur für das Hochladen im Zwischenspeicher
+        await pages.first.parent.delete(recursive: true).catchError((_) => pages.first.parent);
       }
     case 'photos':
       final picked = await ImagePicker().pickMultiImage(imageQuality: 90);
       if (picked.isEmpty || !context.mounted) return;
-      await receiveFiles(context, picked.map((x) => File(x.path)).toList(), area: area);
+      final files = picked.map((x) => File(x.path)).toList();
+      try {
+        await receiveFiles(context, files, area: area);
+      } finally {
+        // Kopien der Fotoauswahl im Zwischenspeicher der App – die Originale in der Mediathek bleiben
+        for (final f in files) {
+          await _deleteIfTemporary(f);
+        }
+      }
     case 'files':
       final picked = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: _extensions);
       final files = [for (final f in picked) if (f.path != null) File(f.path!)];
       if (files.isEmpty || !context.mounted) return;
-      await receiveFiles(context, files, area: area);
+      try {
+        await receiveFiles(context, files, area: area);
+      } finally {
+        // Android legt gewählte Dateien als Kopie im Zwischenspeicher ab
+        await FilePicker.clearTemporaryFiles().catchError((_) => null);
+      }
   }
+}
+
+/// Löscht eine Datei nur, wenn sie im Zwischenspeicher der App liegt (Kopie der Fotoauswahl).
+Future<void> _deleteIfTemporary(File file) async {
+  try {
+    final temp = (await getTemporaryDirectory()).resolveSymbolicLinksSync();
+    if (await file.exists() && file.resolveSymbolicLinksSync().startsWith(temp)) await file.delete();
+  } catch (_) {}
 }
 
 /// Mehrere Fotos auf einmal: fragen, ob sie die Seiten eines Dokuments sind.
