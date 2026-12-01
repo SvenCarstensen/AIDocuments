@@ -1,0 +1,1099 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "edit": "Edit",
+    "delete": "Delete",
+    "remove": "Remove",
+    "add": "Add",
+    "back": "Back",
+    "retry": "Try again",
+    "loading": "Loading",
+    "language": "Language",
+    "testConnection": "Test connection",
+    "saveFirst": "Please save first",
+    "username": "Username",
+    "usernameHint": "3–50 characters: letters, digits, dot, hyphen, underscore, @",
+    "password": "Password",
+    "newPassword": "New password",
+    "passwordHint": "At least 8 characters",
+    "passwordMismatch": "The passwords do not match.",
+    "justNow": "just now",
+    "documentCount_one": "{{count, number}} document",
+    "documentCount_other": "{{count, number}} documents",
+    "role": {
+      "ADMIN": "Admin",
+      "USER": "User"
+    },
+    "fileSize": {
+      "bytes": "{{value}} B",
+      "kilobytes": "{{value}} KB",
+      "megabytes": "{{value}} MB"
+    }
+  },
+  "errors": {
+    "noConnection": "Cannot connect to the server",
+    "server": "The server reported an error ({{status}}).",
+    "forbidden": "You do not have permission to do this.",
+    "unreachable": "The server cannot be reached.",
+    "unexpected": "Unexpected error.",
+    "languageLoad": "The language could not be loaded."
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to access your documents.",
+      "submit": "Sign in",
+      "or": "or",
+      "passkey": "Sign in with a passkey"
+    },
+    "setup": {
+      "title": "Set up AIDocuments",
+      "subtitle": "Start by creating the administrator account. You can add more users in the settings afterwards.",
+      "code": "Setup code",
+      "codeHint": "Shown in the server log at startup (Docker: docker compose logs).",
+      "adminAccount": "Administrator account",
+      "repeatPassword": "Repeat password",
+      "submit": "Create account and get started",
+      "features": {
+        "import": "PDFs from your mailbox and import folder",
+        "ai": "AI summarizes and tags them",
+        "search": "Full-text search right into the document"
+      }
+    },
+    "twoFactor": {
+      "title": "Confirm sign-in",
+      "subtitle": "Enter the 6-digit code from your authenticator app.",
+      "code": "Code",
+      "codeHint": "No access to the app? Enter one of your recovery codes instead.",
+      "submit": "Confirm",
+      "back": "Back to sign-in"
+    },
+    "twoFactorRequired": {
+      "title": "Set up two-factor authentication",
+      "subtitle": "Two-factor authentication is mandatory for administrators. Set it up now to continue.",
+      "intro": "You will need an authenticator app on your phone (e.g. Google Authenticator, Microsoft Authenticator, 1Password or Aegis)."
+    }
+  },
+  "shell": {
+    "upload": "Upload",
+    "theme": {
+      "light": "Light theme",
+      "dark": "Dark theme"
+    },
+    "search": {
+      "placeholder": "Keyword search: documents, tags, content …",
+      "placeholderAi": "AI search: ask in your own words – e.g. “invoices from Kia from 2024”",
+      "labelAi": "AI",
+      "label": "Search documents",
+      "clear": "Clear search",
+      "askFailed": "Searching by keywords instead."
+    },
+    "userMenu": {
+      "label": "User menu ({{name}})",
+      "aiActive": "AI active",
+      "aiNotConfigured": "AI not set up",
+      "changePassword": "Change password",
+      "licenses": "Third-party licenses",
+      "logout": "Sign out"
+    },
+    "passwordDialog": {
+      "current": "Current password",
+      "repeat": "Repeat new password",
+      "changed": "Password changed"
+    },
+    "dropzone": {
+      "title": "Drop PDFs or photos here",
+      "hint": "You can drop several files at once. Photos (JPG, PNG, HEIC) and e-invoices (XML) become PDFs. Everything is saved, analyzed and tagged."
+    },
+    "remindersDue_one": "{{count, number}} follow-up due",
+    "remindersDue_other": "{{count, number}} follow-ups due",
+    "profile": {
+      "email": "E-mail address",
+      "saved": "Saved"
+    },
+    "notifications": {
+      "title": "Email notifications",
+      "emailHint": "Due reminders assigned to you and the notifications you turn on below are sent here – in the language you are currently using the app in. Leave empty if you do not want any emails.",
+      "digest": "New documents every day",
+      "digestHint": "Once a day, a list of the documents that arrived in your areas – only on days with new documents.",
+      "admin": "Notices for administrators",
+      "adminHint": "When retention periods end (nothing is deleted automatically) and when a mailbox repeatedly cannot be checked.",
+      "needsEmail": "Without an address, no emails are sent."
+    }
+  },
+  "upload": {
+    "onlyPdf": "Only PDFs, photos (JPG, PNG, HEIC) and e-invoices (XML) can be added.",
+    "uploadingFile": "Uploading “{{name}}” …",
+    "uploadingFiles_one": "Uploading {{count, number}} file …",
+    "uploadingFiles_other": "Uploading {{count, number}} files …",
+    "created_one": "{{count, number}} document added",
+    "created_other": "{{count, number}} documents added",
+    "processingInBackground": "Processing continues in the background.",
+    "duplicates_one": "{{count, number}} already exists",
+    "duplicates_other": "{{count, number}} already exist",
+    "rejected_one": "{{count, number}} file not added",
+    "rejected_other": "{{count, number}} files not added",
+    "onlyDuplicates_one": "This document already exists.",
+    "onlyDuplicates_other": "These documents already exist.",
+    "noneValid": "None of the files could be added.",
+    "failed": "Upload failed",
+    "intoArea": "Area: {{area}}",
+    "combine": {
+      "title": "Combine photos into one document?",
+      "text": "You selected several photos. If they are the pages of one document – a letter with several pages, say – they become one PDF in the order of their file names; you can change the order afterwards under “Pages”. Otherwise each photo becomes a document of its own.",
+      "one": "As one document",
+      "separate": "Each photo separately",
+      "tooMuch": "These are too many or too large photos for one document (at most 100 photos and 240 MB in total)."
+    }
+  },
+  "documents": {
+    "status": {
+      "pending": "Waiting",
+      "processing": "Analyzing",
+      "failed": "Error",
+      "textOnly": "Without AI"
+    },
+    "ocrBadge": "Text recognition",
+    "aiNotice": {
+      "text": "The AI has not been set up yet. New documents can be searched by their text, but they are not summarized or tagged.",
+      "builtinOcr": "Scans without a text layer are read by the built-in text recognition, so they are searchable too.",
+      "action": "Set up now"
+    },
+    "searchResults_one": "<count>{{count, number}} result</count> <query>for “{{query}}”</query>",
+    "searchResults_other": "<count>{{count, number}} results</count> <query>for “{{query}}”</query>",
+    "progress": {
+      "inProgress": "{{documents, number}} in progress",
+      "inProgressHint": "Waiting for AI analysis or currently being analyzed",
+      "remaining": "about {{duration}} left",
+      "remainingLessThan": "less than {{duration}} left",
+      "finishHint": "Expected to finish: {{time}} – estimated from the pace of the most recently processed documents"
+    },
+    "sort": {
+      "label": "Sort order",
+      "relevance": "Best matches",
+      "newest": "Newest first",
+      "date": "By document date"
+    },
+    "view": {
+      "grid": "Grid view",
+      "list": "List view"
+    },
+    "pageSize": {
+      "label": "Number of documents shown",
+      "all": "All"
+    },
+    "filters": {
+      "title": "Filters",
+      "titleWithCount": "Filters ({{active, number}})",
+      "apply": "Show",
+      "hint": "Once documents have been analyzed, document types, tags and senders will appear here as filters.",
+      "dateFrom": "from",
+      "dateTo": "to",
+      "status": "Status",
+      "failed": "Failed",
+      "duplicates": "Possible duplicates",
+      "showAll": "Show all",
+      "showLess": "Show less",
+      "activeFrom": "from {{date}}",
+      "activeTo": "until {{date}}",
+      "removeOne": "Remove filter “{{label}}”",
+      "removeAll": "Remove all filters",
+      "clear": "Remove filters",
+      "retentionExpired": "Retention expired"
+    },
+    "empty": {
+      "libraryTitle": "No documents yet",
+      "libraryHint": "Simply drag PDFs or photos into this window or use “Upload”.",
+      "libraryHintAdmin": "Simply drag PDFs or photos into this window or use “Upload”. In the settings you can set up a mailbox or an import folder from which new documents are imported automatically.",
+      "noResultsTitle": "Nothing found",
+      "noResultsSearch": "No document matches this search. The search also finds parts of words – try a shorter term or fewer words.",
+      "noResultsFilters": "No document matches the selected filters."
+    },
+    "loadingAll_one": "{{loaded, number}} of {{count, number}} document loaded …",
+    "loadingAll_other": "{{loaded, number}} of {{count, number}} documents loaded …",
+    "loadMore": "Load more ({{remaining, number}})",
+    "aiSearch": {
+      "notice": "AI search: “{{question}}”. The filters show how the question was understood."
+    },
+    "export": {
+      "label_one": "Export {{count, number}} document as ZIP",
+      "label_other": "Export all {{count, number}} documents of this list as ZIP",
+      "started_one": "Export of {{count, number}} document started",
+      "started_other": "Export of {{count, number}} documents started",
+      "contents": "The ZIP file contains the PDFs and all details as a table (documents.csv) and as documents.json.",
+      "failed": "Export failed"
+    },
+    "mailboxNotice": {
+      "text_one": "The mailbox “{{names}}” has failed to be checked several times in a row – no documents are arriving from it.",
+      "text_other": "These mailboxes have failed to be checked several times in a row: {{names}}. No documents are arriving from them.",
+      "action": "View mailboxes"
+    },
+    "backupNotice": {
+      "never": "There is no backup of your documents yet.",
+      "overdue": "Last backup: {{when}}. That is longer ago than configured.",
+      "failed": "The automatic backup failed: {{reason}}",
+      "action": "Go to backup"
+    }
+  },
+  "document": {
+    "backToList": "Back to overview",
+    "download": "Download",
+    "reprocess": "Analyze again",
+    "reprocessHint": "Read the PDF again and have the AI analyze it",
+    "reprocessStarted": "The document is being analyzed again.",
+    "deleted": "Document deleted",
+    "pdfTitle": "PDF: {{title}}",
+    "pdf": {
+      "unsaved": "Unsaved changes to the document",
+      "discard": "Discard",
+      "save": "Save changes",
+      "saved": "Changes saved – the original is kept.",
+      "modified": "Changed on {{when}} – the original is kept.",
+      "downloadOriginal": "Download original",
+      "restoreOriginal": "Restore original",
+      "restoreTitle": "Restore the original?",
+      "restoreText": "The changed version will be discarded. The document will then be exactly as it was when it arrived.",
+      "restored": "Original restored"
+    },
+    "duplicate": {
+      "notice": "Possibly a duplicate: this document matches “{{title}}” in content.",
+      "open": "Go to the other document",
+      "dismiss": "Not a duplicate",
+      "dismissed": "Noted: not a duplicate"
+    },
+    "openInNewTab": "Open in new tab",
+    "processingNotice": "The document is being processed. The summary and tags will appear here as soon as the analysis is finished.",
+    "textOnlyNotice": "Indexed without AI: the document can be searched by its text, but it has no summary and no automatic tags.",
+    "tabs": {
+      "overview": "Overview",
+      "text": "Full text",
+      "chat": "Ask"
+    },
+    "fields": {
+      "title": "Title",
+      "category": "Document type",
+      "documentDate": "Document date",
+      "correspondent": "Sender",
+      "tags": "Tags",
+      "summary": "Summary"
+    },
+    "tags": {
+      "allWith": "All documents tagged “{{tag}}”",
+      "none": "No tags. <add>Add some</add>",
+      "inputHint": "Confirm with Enter or a comma. Suggestions are tags that are already in use.",
+      "inputPlaceholder": "Enter a tag …",
+      "remove": "Remove tag “{{tag}}”"
+    },
+    "keyFacts": "Key facts",
+    "details": {
+      "title": "Details",
+      "file": "File",
+      "size": "Size",
+      "pageCount_one": "{{count, number}} page",
+      "pageCount_other": "{{count, number}} pages",
+      "language": "Language",
+      "source": "Source",
+      "mailSubject": "Subject",
+      "mailFrom": "From",
+      "mailReceived": "Received",
+      "added": "Added",
+      "text": "Text"
+    },
+    "source": {
+      "MAIL": "Email mailbox",
+      "FOLDER": "Import folder",
+      "UPLOAD": "Uploaded"
+    },
+    "noText": "There is no text for this document – it is probably a scan without a text layer. With the AI set up and text recognition enabled, the content is transcribed during analysis.",
+    "edit": {
+      "title": "Edit document",
+      "saved": "Changes saved",
+      "areaHint": "Determines who can see the document.",
+      "areaMoveHint": "Afterwards only members of “{{area}}” and administrators can see it."
+    },
+    "delete": {
+      "title": "Delete document?",
+      "text": "“{{title}}” will be deleted. You can undo this in the history for 30 days; after that it is removed for good.",
+      "confirm": "Delete"
+    },
+    "chat": {
+      "intro": "Ask a question about this document – the AI answers based on its content.",
+      "placeholder": "Ask something about this document …",
+      "send": "Send",
+      "thinking": "The AI is reading the document …",
+      "notConfigured": "Questions about the document need an AI to be set up.",
+      "restart": "Start over",
+      "suggestions": {
+        "summary": "What is this document about?",
+        "deadlines": "Are there any deadlines or dates?",
+        "amounts": "Which amounts are mentioned?"
+      }
+    },
+    "versions": {
+      "title": "Versions",
+      "intro": "Every change to the PDF creates a new version. Older versions are kept and can be viewed, downloaded or restored.",
+      "current": "current",
+      "view": "View version {{number}}",
+      "download": "Download version {{number}}",
+      "restore": "Restore version {{number}}",
+      "restoreTitle": "Restore version {{number}}?",
+      "restoreText": "This version becomes the current one. The current version is kept, and the step can be undone in the history.",
+      "restoreConfirm": "Restore",
+      "restored": "Version {{number}} restored",
+      "kinds": {
+        "IMPORTED": "Imported",
+        "EDITED": "Edited",
+        "ORIGINAL_RESTORED": "Original restored",
+        "VERSION_RESTORED": "Version {{from}} restored",
+        "UNDONE": "Change undone",
+        "PAGES": "Pages changed",
+        "MERGED": "Documents appended"
+      }
+    },
+    "retention": {
+      "label": "Retention",
+      "until": "until {{date}} – cannot be deleted before then",
+      "expired": "period ended on {{date}}",
+      "locked": "Must be retained until {{date}} – can only be deleted afterwards"
+    },
+    "readOnly": "In this area you may only view this document."
+  },
+  "settings": {
+    "title": "Settings",
+    "mailboxes": {
+      "title": "Mailboxes",
+      "navHint": "IMAP servers from which PDF and photo attachments are imported",
+      "intro": "PDF attachments, attached photos (as PDFs) and e-invoices (XRechnung as XML) are imported automatically from these IMAP mailboxes; the text of the e-mails and embedded logos are not. The mailboxes are only read – e-mails stay unchanged and unread.",
+      "add": "Add mailbox",
+      "emptyTitle": "No mailbox set up yet",
+      "emptyText": "Enter the credentials of an IMAP mailbox – for example the mailbox your scanner sends documents to.",
+      "paused": "Paused",
+      "syncNow": "Check now",
+      "syncing": "Checking mailbox …",
+      "neverSynced": "Not checked yet.",
+      "saved": "Mailbox saved",
+      "added": "Mailbox added",
+      "firstSyncRunning": "The first check is already running.",
+      "removed": "Mailbox removed",
+      "delete": {
+        "title": "Remove mailbox?",
+        "text": "“{{name}}” will no longer be checked. Documents that have already been imported are kept."
+      },
+      "dialog": {
+        "editTitle": "Edit mailbox",
+        "description": "You get the credentials from your email provider. The password is stored encrypted.",
+        "name": "Name",
+        "nameHint": "Anything you like, e.g. “Scanner” or “Invoices”",
+        "namePlaceholder": "Scanner",
+        "host": "IMAP server",
+        "port": "Port",
+        "security": "Encryption",
+        "securityNone": "None",
+        "securityNoneWarning": "Without encryption, the username and password are transmitted in plain text.",
+        "passwordKeepHint": "Leave empty to keep the stored password",
+        "folder": "Folder",
+        "folderHint": "Usually {{folder}} (the inbox)",
+        "since": "Only emails from",
+        "sinceHint": "Optional – older emails are skipped",
+        "enabled": "Check automatically",
+        "enabledHint": "The mailbox is checked for new attachments at the configured interval.",
+        "filter": {
+          "title": "Filter",
+          "intro": "Only e-mails that meet all conditions are evaluated. One term per line; upper and lower case do not matter, part of the text is enough. Empty fields do not restrict anything.",
+          "subjectIncludes": "Subject contains one of these terms",
+          "subjectExcludes": "Subject contains none of these terms",
+          "senderIncludes": "Sender contains one of these terms",
+          "senderExcludes": "Sender contains none of these terms",
+          "senderHint": "Name or address, e.g. “@example.com”",
+          "newOnly": "The filter applies to e-mails that arrive after the last check; e-mails already checked are not evaluated again."
+        },
+        "interval": "Check interval in minutes",
+        "intervalHint": "Leave empty to use the general interval (currently {{interval}}).",
+        "areaHint": "Imported documents go into this area."
+      },
+      "filterActive": "Filter active",
+      "schedule": "Checked every {{interval}} · next {{when}}",
+      "scheduleSoon": "Checked every {{interval}} · next check shortly"
+    },
+    "import": {
+      "title": "Schedule & import folder",
+      "navHint": "Check interval and watched directory",
+      "intro": "Defines how often the application looks for new documents – in the mailboxes and in the import folder.",
+      "saved": "Settings saved",
+      "interval": {
+        "title": "Check interval",
+        "text": "How often the application checks the import folder and all mailboxes without their own interval for new documents.",
+        "label": "Every … minutes",
+        "nextRun": "Next automatic check {{when}}."
+      },
+      "folder": {
+        "title": "Import folder",
+        "text": "A directory on the server that is watched for new PDFs, photos (JPG, PNG, HEIC) and e-invoices (XML) – for example the target of a network scanner. Subfolders are searched as well.",
+        "enable": "Watch import folder",
+        "path": "Path on the server",
+        "pathHint": "Absolute path. In the Docker container this is the mounted folder, usually {{path}}.",
+        "afterImport": "After import",
+        "keep": "Leave file in place",
+        "move": "Move to “{{folder}}”",
+        "keepHint": "The files stay unchanged. The application remembers what it has already imported.",
+        "moveHint": "Imported files are moved to the “{{folder}}” subfolder – the import folder stays tidy.",
+        "scanning": "Checking folder …",
+        "neverScanned": "Not checked yet.",
+        "scanNow": "Check now",
+        "scanStarted": "The import folder is being checked.",
+        "areaHint": "Documents from the folder go into this area."
+      }
+    },
+    "ai": {
+      "title": "AI",
+      "navHint": "LLM server, model and text recognition",
+      "intro": "The AI reads every new PDF, summarizes it, assigns a document type and tags, and extracts key facts such as amounts or deadlines.",
+      "configured": "Set up",
+      "notConfigured": "Not set up",
+      "saved": "AI settings saved",
+      "server": {
+        "title": "LLM server",
+        "provider": "Provider",
+        "baseUrl": "Server address",
+        "model": "Model",
+        "modelPlaceholder": "Model ID",
+        "compatibilityMode": "Compatibility mode for local models",
+        "compatibilityModeHint": "For servers that speak the Anthropic interface but support neither PDF input nor structured outputs: the document is sent to the model as text or, for scans, as page images. Leave this off for the Claude API.",
+        "testIncomplete": "The settings are not complete yet"
+      },
+      "privacy": {
+        "title": "With {{provider}}, your documents leave this computer",
+        "text": "For analysis, the content of every PDF is transmitted to the servers of {{provider}} on the internet and processed there – including invoices, contracts, medical letters and official correspondence.",
+        "recommendation": "<emphasis>Recommendation:</emphasis> use a local AI. With <lmStudio>LM Studio</lmStudio> or an <compatible>OpenAI-compatible server</compatible> on your own network, all content stays with you."
+      },
+      "providers": {
+        "ANTHROPIC": {
+          "urlHint": "Anthropic's Claude API. Only change this if you have your own gateway in front of it.",
+          "modelHint": "Claude Opus 5.5 is the recommended choice; Sonnet and Haiku are faster and cheaper."
+        },
+        "OPENAI": {
+          "urlHint": "OpenAI's API. Only change this if you have your own gateway in front of it.",
+          "modelHint": "The model ID as OpenAI names it. After you save the key, the available models appear here."
+        },
+        "MOONSHOT": {
+          "urlHint": "The API of Moonshot AI (Kimi). For accounts on the Chinese platform: {{url}}",
+          "modelHint": "The model ID as Moonshot names it. After you save the key, the available models appear here."
+        },
+        "LM_STUDIO": {
+          "urlHint": "LM Studio's local server (start it in LM Studio under “Developer”). If AIDocuments runs in Docker: {{url}}",
+          "modelHint": "The ID of the model loaded in LM Studio. Scans need a model with image input, analysis needs one with tool use."
+        },
+        "OPENAI_COMPATIBLE": {
+          "urlHint": "Address of a server that speaks the OpenAI interface – usually ending in /v1, e.g. {{url}}",
+          "modelHint": "The model ID as the server names it. After saving, the models it offers appear here."
+        }
+      },
+      "apiKey": {
+        "label": "API key",
+        "labelOptional": "API key (optional)",
+        "placeholderStored": "{{mask}} (stored)",
+        "placeholderPreset": "{{mask}} (preset)",
+        "placeholderNotNeeded": "not needed",
+        "placeholderIfRequired": "only if the server requires one",
+        "hintShown": "Preset from the server configuration.",
+        "hintRemoving": "The stored key will be removed when you save.",
+        "hintStored": "A key is stored in encrypted form. Leave empty to keep it – <remove>remove key</remove>",
+        "hintEnvironment": "The key currently comes from the server configuration (environment variable or configuration file). A key entered here takes precedence.",
+        "hintPreset": "A key for this provider is preset in the server configuration. Leave empty to use it.",
+        "hintDiscardedOnSwitch": "The key stored so far belongs to {{previous}} and will be discarded when you switch.",
+        "hintPresetOtherProvider": "The preset key is only valid for {{previous}}. Please enter a separate one for {{provider}}.",
+        "hintRequired": "Stored in encrypted form and never shown again.",
+        "hintLocal": "Local servers usually do not need a key."
+      },
+      "analysis": {
+        "title": "Analysis",
+        "effort": "Thoroughness",
+        "effortLevels": {
+          "low": "Fast",
+          "medium": "Balanced",
+          "high": "Thorough"
+        },
+        "effortHint": "More thorough means more careful results, but slower and more expensive per document.",
+        "outputLanguage": "Language of the results",
+        "outputLanguageHint": "The AI writes the title, summary and tags in this language.",
+        "ocr": "Text recognition for scans",
+        "ocrHint": "The application has the AI transcribe scanned PDFs without a text layer – only then can they be found by full-text search. Each scan takes more time and costs more.",
+        "quickOcrFirst": "Quick text recognition first, then refine with the AI",
+        "quickOcrFirstHint": "New scans are read by the built-in text recognition (Tesseract) first – they are searchable within seconds. The AI then adds title, summary and tags based on this text."
+      },
+      "unanalyzed_one": "{{count, number}} document has not been analyzed by the AI yet.",
+      "unanalyzed_other": "{{count, number}} documents have not been analyzed by the AI yet.",
+      "analyzeNow": "Analyze now",
+      "analysisStarted_one": "{{count, number}} document is now being analyzed.",
+      "analysisStarted_other": "{{count, number}} documents are now being analyzed."
+    },
+    "users": {
+      "title": "Users",
+      "navHint": "Accounts and roles",
+      "intro": "Each person signs in with their own account. Administrators manage the application, users work with the documents.",
+      "add": "Create user",
+      "you": "You",
+      "disabled": "Disabled",
+      "lastLogin": "Last signed in {{when}}",
+      "neverLoggedIn": "Never signed in",
+      "editUser": "Edit {{name}}",
+      "deleteUser": "Delete {{name}}",
+      "saved": "User saved",
+      "created": "User created",
+      "deleted": "User deleted",
+      "delete": {
+        "title": "Delete user?",
+        "text": "The account “{{name}}” will be deleted and signed out immediately. Documents are kept."
+      },
+      "dialog": {
+        "selfNotice": "This is your own account. After saving you will have to sign in again.",
+        "passwordKeepHint": "Leave empty to keep the current password. Otherwise at least 8 characters.",
+        "role": "Role",
+        "roleHints": {
+          "ADMIN": "May do everything – including changing settings, managing users and deleting documents.",
+          "USER": "May view, search and upload documents and edit their details."
+        },
+        "active": "Account active",
+        "activeHint": "Disabled accounts cannot sign in; active sessions end immediately.",
+        "create": "Create"
+      },
+      "twoFactor": "2FA",
+      "resetTwoFactor": "Reset two-factor authentication",
+      "resetTwoFactorHint": "Two-factor authentication is on for this account.",
+      "resetTwoFactorText": "{{name}} will then sign in with the password only and can set up two-factor authentication again – for example after losing the phone with the app.",
+      "resetTwoFactorConfirm": "Reset",
+      "twoFactorReset": "Two-factor authentication reset"
+    },
+    "areas": {
+      "title": "Areas",
+      "navHint": "Who sees which documents",
+      "intro": "Every document is in exactly one area. Users see only the documents of the areas they are a member of, plus those of areas open to everyone.",
+      "add": "Add area",
+      "everyone": "Everyone",
+      "restricted": "Restricted",
+      "visibleForAll": "visible to everyone signed in",
+      "members": "Members: {{names}}",
+      "adminsOnly": "administrators only",
+      "adminHint": "Administrators see all areas, even without being a member.",
+      "edit": "Edit {{name}}",
+      "saved": "Area saved",
+      "created": "Area created",
+      "deleted": "Area deleted",
+      "delete": {
+        "label": "Delete {{name}}",
+        "title": "Delete area?",
+        "text": "The area “{{name}}” will be deleted. This is only possible while no documents, mailbox or inbox folder use it."
+      },
+      "dialog": {
+        "name": "Name",
+        "namePlaceholder": "e.g. Accounting",
+        "generalNameHint": "Leave empty to call the area “General” in every language.",
+        "everyone": "Visible to everyone",
+        "everyoneHint": "All signed-in users see the documents in this area.",
+        "members": "Members",
+        "membersHint": "Only members and administrators see the documents of this area. For each member, choose whether they may only read, also edit, or also delete.",
+        "noUsers": "There are no users without the administrator role yet.",
+        "create": "Create",
+        "everyoneAccess": "Everyone may",
+        "accessOf": "Permission of {{name}}",
+        "membersHintEveryone": "Everyone sees the documents of this area. Add members here if they should be allowed more than everyone else."
+      },
+      "memberWithAccess": "{{name}} ({{access}})"
+    },
+    "retention": {
+      "title": "Retention",
+      "navHint": "Periods and deletion lock",
+      "intro": "Set how long documents of a category must be kept – invoices for ten years, for example. The period counts from the end of the year the document is from. Until then nobody can delete it.",
+      "permanent": "A lock cannot be lifted – not even by administrators. If a rule is shortened or deleted, or a document's category changes, the period already set remains.",
+      "add": "Add rule",
+      "years_one": "{{count, number}} year",
+      "years_other": "{{count, number}} years",
+      "edit": "Edit rule for {{category}}",
+      "saved": "Rule saved",
+      "created": "Rule created",
+      "deleted": "Rule deleted",
+      "emptyTitle": "No retention rules yet",
+      "emptyText": "Without a rule documents can be deleted at any time.",
+      "delete": {
+        "label": "Delete rule for {{category}}",
+        "title": "Delete rule?",
+        "text": "New documents of the category “{{category}}” will no longer get a period. Documents already locked stay locked until their period ends."
+      },
+      "dialog": {
+        "categoryHint": "As shown on the document; upper and lower case do not matter.",
+        "years": "Retention period in years",
+        "yearsHint": "Counted from the end of the year of the document date (without a date: of the day it was added).",
+        "shorterHint": "A shorter period only applies to documents without a period yet. Documents already locked stay locked until the end of their current period.",
+        "create": "Create"
+      }
+    },
+    "mailOut": {
+      "title": "Sending e-mail",
+      "navHint": "Reminders by e-mail",
+      "intro": "The application sends reminders for due follow-ups through this SMTP server – once per follow-up, collected in one e-mail per person. The recipient is whoever takes care of the follow-up and has entered an address in the user menu.",
+      "enabled": "Send reminders by e-mail",
+      "enabledHint": "When switched off, follow-ups only appear in the application.",
+      "host": "SMTP server",
+      "port": "Port",
+      "security": "Encryption",
+      "unencrypted": "None",
+      "usernameHint": "Leave empty if the server does not require a login.",
+      "passwordKeepHint": "Leave empty to keep the saved password.",
+      "from": "Sender address",
+      "fromHint": "Your server must allow it for your account.",
+      "appUrl": "Address of the application",
+      "appUrlHint": "For links in the e-mails, e.g. https://docs.example.com. Empty = no links.",
+      "digestHour": "Sending",
+      "fromHour": "from {{hour}}",
+      "saved": "E-mail settings saved",
+      "test": "Test message to {{address}}",
+      "testNeedsAddress": "For the test message, enter your own e-mail address in the user menu.",
+      "testSavedHint": "The test uses the saved settings – please save first."
+    },
+    "backup": {
+      "title": "Backup & import",
+      "navHint": "Back up everything at once, take over exports",
+      "intro": "A backup contains everything needed to restore AIDocuments exactly as it is. An import takes over documents from the export of another installation – with their details.",
+      "backupTitle": "One-click backup",
+      "backupText": "A ZIP with the database, all documents including earlier versions, the thumbnails and the key for stored passwords. The app keeps running meanwhile.",
+      "size": "Size",
+      "sizeValue_one": "about {{size}} in {{count, number}} file",
+      "sizeValue_other": "about {{size}} in {{count, number}} files",
+      "last": "Last backup",
+      "never": "never",
+      "keyWarning": "The backup is not encrypted and contains the key to the stored passwords (mailboxes, AI, two-factor sign-in). Keep it as safe as the documents themselves.",
+      "restore": "To restore: stop AIDocuments, extract the contents of the ZIP into an empty data directory and start it again. Instructions are included in the ZIP (README.txt).",
+      "encryption": {
+        "label": "Encryption",
+        "configured": "With the backup password from the .env file",
+        "own": "With a password of your own",
+        "none": "Not encrypted",
+        "password": "Password",
+        "passwordHint": "At least {{min}} characters. It is not stored anywhere – without it, the backup can no longer be opened.",
+        "repeat": "Repeat password",
+        "mismatch": "The passwords do not match.",
+        "configuredNote": "The ZIP is encrypted with AES-256 and the password from AIDOCS_BACKUP_PASSWORD. Keep a copy of it outside the server as well, for example in a password manager – if the server fails, you need it to restore.",
+        "ownNote": "The ZIP is encrypted with AES-256. Keep the password safe, for example in a password manager.",
+        "openWith": "It can be opened with 7-Zip (Windows, Linux), Keka or The Unarchiver (macOS) – not with the built-in extraction of Windows or macOS."
+      },
+      "download": "Download backup",
+      "started": "The backup is being downloaded.",
+      "externalDatabase": "One-click backups are only available with the built-in database. With MariaDB, back up the database with its own tools (such as mariadb-dump) and the data directory as well.",
+      "importTitle": "Import an export",
+      "importText": "A ZIP from “Export” in the document list – also from another installation. Title, category, tags and other details are kept; the AI does not read the documents again. Files that already exist are skipped.",
+      "file": "ZIP file",
+      "areaHint": "The documents go here – or only those whose area does not exist here.",
+      "matchAreas": "Put into areas with the same name",
+      "matchAreasHint": "If an area here has the same name as in the export, the documents go there.",
+      "import": "Import",
+      "importing": "Importing …",
+      "result": "Imported: {{imported, number}} · already there: {{duplicates, number}} · not imported: {{failed, number}}",
+      "auto": {
+        "title": "Automatic backup",
+        "text": "Once a day AIDocuments writes a complete backup as a ZIP to a folder and keeps the most recent ones. Ideally the folder is on another disk or a network drive – if the disk with the data fails, the backups would otherwise be lost too.",
+        "enable": "Back up automatically every day",
+        "hour": "Time",
+        "keep": "Keep",
+        "keepHint": "Number of backups; older ones are deleted.",
+        "directory": "Folder",
+        "directoryHint": "Full path on the server. Leave empty for the default. In the Docker container the folder must be mounted.",
+        "warnAfterDays": "Warn after (days)",
+        "warnAfterDaysHint": "Notice in the document list when there has been no backup for this long – manual or automatic. 0 = never warn.",
+        "lastRun": "Last run",
+        "nextRun": "Next run",
+        "running": "Backup in progress …",
+        "ok": "succeeded, {{when}}",
+        "failed": "failed, {{when}}",
+        "stored_one": "{{count, number}} backup in {{directory}}",
+        "stored_other": "{{count, number}} backups in {{directory}}",
+        "runNow": "Back up now",
+        "saveFirst": "Save the changes first.",
+        "runStarted": "The backup is running in the background.",
+        "done": "Backup written.",
+        "saved": "Settings saved.",
+        "externalDatabase": "Automatic backup is only available with the built-in database. With MariaDB, back up the database with its own tools (for example a nightly mariadb-dump) together with the data directory.",
+        "encrypted": "The backups are encrypted with AES-256 and the backup password from the .env file (AIDOCS_BACKUP_PASSWORD).",
+        "notEncrypted": "The backups are not encrypted. To encrypt them, set AIDOCS_BACKUP_PASSWORD in the .env file and restart AIDocuments."
+      }
+    },
+    "license": {
+      "title": "License",
+      "navHint": "Type of use and unlock code"
+    }
+  },
+  "history": {
+    "nav": "History",
+    "title": "History",
+    "subtitle": "What happened to your documents – newest entries first.",
+    "empty": "No entries yet.",
+    "actions": {
+      "IMPORTED": "Imported",
+      "EDITED": "Edited",
+      "DELETED": "Deleted"
+    },
+    "changes": {
+      "DETAILS": "Details changed",
+      "FILE": "PDF changed",
+      "ORIGINAL_RESTORED": "Original restored",
+      "DUPLICATE": "as a duplicate",
+      "VERSION_RESTORED": "Version restored"
+    },
+    "by": "by {{user}}",
+    "automatic": "automatically",
+    "more": "Load more",
+    "undo": "Undo",
+    "undone": "Undone"
+  },
+  "duplicates": {
+    "title": "Possible duplicate",
+    "subtitle": "The two documents match in content. Keep one and delete the other – or note that they are not duplicates.",
+    "older": "Arrived earlier",
+    "newer": "Arrived later",
+    "deleteThis": "Delete this one",
+    "compare": "Compare side by side"
+  },
+  "twoFactor": {
+    "title": "Two-factor authentication",
+    "on": "On",
+    "off": "Off",
+    "intro": "Protect your account with a second factor: when signing in, you then also enter a code from an authenticator app on your phone (e.g. Google Authenticator, Microsoft Authenticator, 1Password, Aegis).",
+    "enable": "Set up",
+    "scan": "Scan the QR code with your authenticator app or enter the key manually. Then enter the code shown by the app, together with your password.",
+    "qrAlt": "QR code for the authenticator app",
+    "secret": "Key",
+    "confirmCode": "Code from the app",
+    "activate": "Activate",
+    "recoveryTitle": "Recovery codes",
+    "recoveryText": "Keep these recovery codes in a safe place. Each one works once if you cannot use the app – for example if you lose your phone. They are shown only now.",
+    "download": "Save as file",
+    "done": "Done",
+    "enabled": "Two-factor authentication is on",
+    "disabled": "Two-factor authentication is off",
+    "disableHint": "To switch it off, enter a current code from the app (or a recovery code) and your password.",
+    "disable": "Switch off",
+    "recoveryLeft": "Unused recovery codes: {{count}}",
+    "adminCannotDisable": "As an administrator, you cannot switch off two-factor authentication."
+  },
+  "confirmCode": {
+    "title": "Confirm change",
+    "text": "Changes to accounts, mailboxes and settings need a current code from your authenticator app. The confirmation is valid for 10 minutes.",
+    "submit": "Confirm",
+    "passkey": "Confirm with a passkey"
+  },
+  "share": {
+    "button": "Share",
+    "title": "Share document",
+    "intro": "Creates a link that lets a person without an account open exactly this document.",
+    "recipient": "Who are you sharing with?",
+    "recipientHint": "The person's name – so you can see later who you gave the link to.",
+    "permission": "May this person edit the document?",
+    "viewOnly": "View only",
+    "canEdit": "Can edit",
+    "viewHint": "The person can view, print and download the PDF.",
+    "editHint": "The person can also mark up, write in, sign and save the PDF. Every save becomes a new version; title, tags and other details stay hidden.",
+    "validity": "Valid for",
+    "unlimited": "Unlimited",
+    "create": "Create link",
+    "link": "Link",
+    "linkHint": "Anyone who has this link can open the document – only pass it on to {{name}}. You can revoke it at any time in the document view.",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "listTitle": "Shared externally",
+    "expired": "expired",
+    "validUntil": "valid until {{date}}",
+    "noExpiry": "no expiry",
+    "lastOpened": "last opened {{when}} (views: {{views}})",
+    "neverOpened": "not opened yet",
+    "revoke": "Revoke link",
+    "revokeTitle": "Revoke the link for {{name}}?",
+    "revokeText": "The link stops working immediately. Copies the person has already downloaded stay with them.",
+    "revoked": "Link revoked",
+    "page": {
+      "for": "Shared with {{name}}",
+      "invalid": "This link is invalid or has expired, or the document was deleted. Please contact the person who gave it to you."
+    }
+  },
+  "areas": {
+    "general": "General",
+    "unknown": "Other area",
+    "label": "Area",
+    "target": "Target area",
+    "access": {
+      "READ": "Read only",
+      "EDIT": "Read and edit",
+      "DELETE": "Edit and delete"
+    }
+  },
+  "reminders": {
+    "title": "Follow-ups",
+    "cardTitle": "Follow-up",
+    "add": "Add follow-up",
+    "edit": "Edit follow-up",
+    "create": "Create",
+    "created": "Follow-up added",
+    "saved": "Follow-up saved",
+    "deleted": "Follow-up deleted",
+    "markedDone": "Done",
+    "dueDate": "Due on",
+    "note": "Note",
+    "notePlaceholder": "e.g. check payment",
+    "assignee": "Who takes care of it?",
+    "assigneeHint": "This person sees the follow-up under “Mine” and gets the reminder by e-mail. Everyone who can see the document can be chosen.",
+    "me": "{{name}} (me)",
+    "assignedTo": "for {{name}}",
+    "doneBy": "done by {{name}}",
+    "markDone": "Mark as done",
+    "reopen": "Reopen",
+    "delete": {
+      "label": "Delete follow-up",
+      "title": "Delete follow-up?",
+      "text": "The follow-up will be removed. The document stays unchanged."
+    },
+    "accept": "Add",
+    "dismiss": "Dismiss suggestion",
+    "suggestionsHint": "The AI found dates in this document:",
+    "none": "No open follow-ups.",
+    "showDone_one": "Show {{count, number}} completed follow-up",
+    "showDone_other": "Show {{count, number}} completed follow-ups",
+    "hideDone": "Hide completed",
+    "scope": {
+      "label": "Which follow-ups",
+      "mine": "Mine",
+      "all": "All"
+    },
+    "dueTitle": "Due",
+    "nothingDue": "Nothing is due today.",
+    "upcomingTitle": "Coming up",
+    "suggestionsTitle": "Suggested dates",
+    "suggestionsPageHint": "Deadlines in the next six months that the AI found in the documents. Add them as a follow-up or dismiss them.",
+    "emptyTitle": "No follow-ups",
+    "emptyText": "Add a follow-up to a document – or take one the AI suggests.",
+    "repeat": {
+      "label": "Repeat",
+      "hint": "When you tick off the reminder, the next one is created at the same interval.",
+      "none": "Once",
+      "m1": "Monthly",
+      "m3": "Quarterly",
+      "m6": "Every six months",
+      "m12": "Yearly",
+      "m24": "Every two years",
+      "months_one": "Every month",
+      "months_other": "Every {{count}} months"
+    },
+    "fromContract": "from the contract"
+  },
+  "pages": {
+    "button": "Pages",
+    "title": "Edit pages",
+    "intro": "Drag pages or move them with the arrows, rotate or remove them. Saving creates a new version – the previous one is kept.",
+    "page": "Page {{number}}",
+    "wasPage": "was {{number}}",
+    "moveLeft": "Move forward",
+    "moveRight": "Move back",
+    "rotate": "Rotate by 90°",
+    "remove": "Remove page",
+    "keep": "Keep page",
+    "noneLeft": "At least one page must remain.",
+    "saveFirst": "Save the changes first",
+    "saved": "Pages saved",
+    "split": {
+      "here": "Separate document from here",
+      "title": "Split document?",
+      "text": "Page {{page}} and all following pages become a separate document in the same area. It is read and filed like a newly received one; this document keeps the pages before.",
+      "confirm": "Split",
+      "done": "Document split",
+      "open": "Open new document"
+    },
+    "merge": {
+      "button": "Append documents",
+      "title": "Append documents",
+      "intro": "The pages of the chosen documents are added in this order to the end of “{{title}}”.",
+      "search": "Search documents …",
+      "none": "No matching documents.",
+      "noDeleteRight": "You may not delete it – so you cannot append it.",
+      "hint": "The appended documents then go to the trash; they can be restored from the history for 30 days.",
+      "confirm_one": "Append {{count}} document",
+      "confirm_other": "Append {{count}} documents",
+      "done_one": "{{count}} document appended",
+      "done_other": "{{count}} documents appended"
+    }
+  },
+  "contracts": {
+    "nav": "Contracts",
+    "title": "Contracts",
+    "pageIntro": "Terms and notice periods of all contracts you may see – those needing action soon first.",
+    "scope": {
+      "label": "Show",
+      "running": "Running",
+      "all": "All"
+    },
+    "emptyTitle": "No contracts recorded yet",
+    "emptyText": "Open a document, such as an electricity or phone contract, and record its term and notice period there. A reminder then appears in good time before the deadline.",
+    "cardTitle": "Contract",
+    "none": "Is this a contract? With its term and notice period, AIDocuments reminds you in good time to cancel.",
+    "add": "Record as contract",
+    "edit": "Edit contract",
+    "intro": "The end of the term and the notice period give the date by which notice must be given. A reminder appears before it; if the term ends without notice, it renews automatically.",
+    "saved": "Contract saved",
+    "removed": "Contract details removed",
+    "remove": {
+      "label": "Remove contract details",
+      "title": "Remove contract details?",
+      "text": "The term, notice period and the open reminder for it are removed. The document itself stays."
+    },
+    "openEnded": "open-ended",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months",
+    "amountHint": "e.g. “€49.90 per month”",
+    "endDateHint": "End of the current term; empty = open-ended",
+    "noticeHint": "Months before the end of the term; empty = until the end of the term",
+    "renewalHint": "Without notice, the contract renews by this many months; 0 = it ends",
+    "cancelledHint": "It then no longer renews, and no more reminders appear.",
+    "fields": {
+      "partner": "Contract partner",
+      "amount": "Amount",
+      "startDate": "Start of contract",
+      "endDate": "Term until",
+      "notice": "Notice period (months)",
+      "renewal": "Renewal (months)",
+      "deadline": "Cancel by",
+      "reminderDays": "Remind (days before)",
+      "cancelled": "Cancelled"
+    },
+    "status": {
+      "ACTIVE": "Running",
+      "DUE_SOON": "Deadline near",
+      "NOTICE_MISSED": "Deadline missed",
+      "CANCELLED": "Cancelled",
+      "ENDED": "Ended",
+      "OPEN_ENDED": "Open-ended"
+    },
+    "row": {
+      "cancelBy": "cancel by {{date}}",
+      "endsOn": "ends on {{date}}",
+      "term": "term until {{date}}",
+      "renews_one": "renews by {{count}} month",
+      "renews_other": "renews by {{count}} months"
+    }
+  },
+  "passkeys": {
+    "title": "Passkeys",
+    "intro": "With a passkey you sign in without a password – unlocked with your fingerprint, face or device PIN. It only works for this address; a fake site cannot use it.",
+    "none": "No passkey added yet.",
+    "add": "Add passkey",
+    "create": "Create passkey",
+    "name": "Name",
+    "nameHint": "So you can recognize it later, e.g. “Laptop” or “Password manager”.",
+    "password": "Your password",
+    "passwordHint": "Whoever adds a passkey can sign in without a password from then on – so please confirm once.",
+    "added": "Passkey added",
+    "removed": "Passkey removed",
+    "synced": "synced",
+    "lastUsed": "last used {{time}}",
+    "created": "added {{time}}, not used yet",
+    "unsupported": "This browser cannot use passkeys here. Passkeys only work over HTTPS (or localhost).",
+    "unsupportedIp": "Passkeys only work over HTTPS and with a name in the address, not with an IP address.",
+    "remove": {
+      "label": "Remove passkey",
+      "title": "Remove passkey?",
+      "text": "Nobody can sign in with “{{name}}” afterwards. It stays stored in the password manager or on the device until you delete it there.",
+      "confirm": "Remove"
+    }
+  },
+  "documentTypes": {
+    "invoice": "Invoice",
+    "quote": "Quote",
+    "order": "Order",
+    "deliveryNote": "Delivery note",
+    "paymentReminder": "Payment reminder",
+    "contract": "Contract",
+    "cancellation": "Cancellation",
+    "bankStatement": "Bank statement",
+    "insurance": "Insurance",
+    "tax": "Tax",
+    "payslip": "Payslip",
+    "officialLetter": "Official letter",
+    "certificate": "Certificate",
+    "reference": "Reference",
+    "medicalLetter": "Medical letter",
+    "letter": "Letter",
+    "report": "Report",
+    "manual": "Manual",
+    "form": "Form",
+    "other": "Other"
+  },
+  "einvoice": {
+    "title": "E-invoice",
+    "creditNoteTitle": "Credit note (e-invoice)",
+    "amountDue": "Amount due",
+    "creditAmount": "Amount credited",
+    "dueOn": "due on {{date}}",
+    "exact": "Read exactly from the XML file, without AI · {{format}}",
+    "downloadXml": "Download XML",
+    "copy": "Copy {{label}}",
+    "copied": "{{label}} copied",
+    "copyFailed": "Copying is not possible here.",
+    "fields": {
+      "number": "Invoice number",
+      "issueDate": "Invoice date",
+      "seller": "Seller",
+      "buyer": "Buyer",
+      "vatId": "VAT ID",
+      "buyerReference": "Buyer reference",
+      "allowances": "Allowances",
+      "charges": "Charges",
+      "net": "Net",
+      "tax": "VAT {{rate}}",
+      "gross": "Gross",
+      "prepaid": "Already paid",
+      "reference": "Payment reference",
+      "terms": "Payment terms"
+    },
+    "lines": {
+      "show_one": "Show {{count, number}} line item",
+      "show_other": "Show {{count, number}} line items",
+      "hide": "Hide line items",
+      "description": "Description",
+      "quantity": "Quantity",
+      "unitPrice": "Unit price",
+      "amount": "Amount"
+    }
+  },
+  "license": {
+    "question": "Who uses AIDocuments?",
+    "usage": {
+      "PRIVATE": "Private",
+      "CLUB": "Club",
+      "AUTHORITY": "Authority",
+      "BUSINESS": "Business"
+    },
+    "free": "free",
+    "needsCode": "with unlock code",
+    "freeFor": "Free for private individuals, clubs and public authorities.",
+    "businessNeedsCode": "Businesses unlock AIDocuments with an unlock code.",
+    "intro": "Tell us who uses AIDocuments. Businesses enter their unlock code here – it names the company it was issued to.",
+    "code": "Unlock code",
+    "codeHint": "Starts with AIDOCS-. You can also enter it later under Settings → License; until then everything stays usable.",
+    "codeLaterHint": "Starts with AIDOCS-. Without a code everything stays usable; only a notice is shown.",
+    "codeKeepHint": "A code is stored. Leave this empty to keep it, or enter a new one.",
+    "request": "No code yet? Write to <mail>{{email}}</mail> – with the company name as it should appear in the code.",
+    "requestSubject": "Unlock code for AIDocuments",
+    "removeCode": "Remove code",
+    "saved": "License saved",
+    "licensedTo": "Licensed to {{name}}",
+    "validUntil": "valid until {{date}}",
+    "unlimited": "valid indefinitely",
+    "number": "License no. {{id}}",
+    "expired": "The unlock code for {{name}} expired on {{date}}.",
+    "storedInvalid": "The stored unlock code is not valid. Please enter it again.",
+    "missing": "AIDocuments is used by a business here but is not unlocked yet. Please enter an unlock code.",
+    "missingUser": "This installation is not yet unlocked for business use. Please contact your administrator.",
+    "freeState": "Free use – {{usage}}.",
+    "unset": "Please tell us who uses AIDocuments – it is free for private individuals, clubs and public authorities.",
+    "action": "Open license",
+    "sidebarFree": "Used for free · {{usage}}",
+    "sidebarUnlicensed": "Not unlocked yet"
+  }
+}

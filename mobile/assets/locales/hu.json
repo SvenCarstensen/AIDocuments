@@ -1,0 +1,1099 @@
+{
+  "common": {
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "close": "Bezárás",
+    "edit": "Szerkesztés",
+    "delete": "Törlés",
+    "remove": "Eltávolítás",
+    "add": "Hozzáadás",
+    "back": "Vissza",
+    "retry": "Próbáld újra",
+    "loading": "Betöltés",
+    "language": "Nyelv",
+    "testConnection": "Kapcsolat tesztelése",
+    "saveFirst": "Előbb mentsd el",
+    "username": "Felhasználónév",
+    "usernameHint": "3–50 karakter: betűk, számjegyek, pont, kötőjel, aláhúzásjel, @",
+    "password": "Jelszó",
+    "newPassword": "Új jelszó",
+    "passwordHint": "Legalább 8 karakter",
+    "passwordMismatch": "A jelszavak nem egyeznek.",
+    "justNow": "az imént",
+    "documentCount_one": "{{count, number}} dokumentum",
+    "documentCount_other": "{{count, number}} dokumentum",
+    "role": {
+      "ADMIN": "Admin",
+      "USER": "Felhasználó"
+    },
+    "fileSize": {
+      "bytes": "{{value}} B",
+      "kilobytes": "{{value}} kB",
+      "megabytes": "{{value}} MB"
+    }
+  },
+  "errors": {
+    "noConnection": "Nincs kapcsolat a szerverrel",
+    "server": "A szerver hibát jelzett ({{status}}).",
+    "forbidden": "Ehhez nincs jogosultságod.",
+    "unreachable": "A szerver nem érhető el.",
+    "unexpected": "Váratlan hiba.",
+    "languageLoad": "A nyelvet nem sikerült betölteni."
+  },
+  "auth": {
+    "login": {
+      "title": "Üdv újra",
+      "subtitle": "Jelentkezz be a dokumentumaid eléréséhez.",
+      "submit": "Bejelentkezés",
+      "or": "vagy",
+      "passkey": "Bejelentkezés azonosítókulccsal"
+    },
+    "setup": {
+      "title": "Az AIDocuments beállítása",
+      "subtitle": "Először hozd létre az adminisztrátori fiókot. További felhasználókat később a beállításokban adhatsz hozzá.",
+      "code": "Beállítási kód",
+      "codeHint": "Induláskor megjelenik a szerver naplójában (Docker: docker compose logs).",
+      "adminAccount": "Adminisztrátori fiók",
+      "repeatPassword": "Jelszó megismétlése",
+      "submit": "Fiók létrehozása és indítás",
+      "features": {
+        "import": "PDF-ek a postafiókból és az importmappából",
+        "ai": "Az MI összefoglalja és címkézi őket",
+        "search": "Teljes szöveges keresés a dokumentumok tartalmában"
+      }
+    },
+    "twoFactor": {
+      "title": "Bejelentkezés megerősítése",
+      "subtitle": "Add meg a hitelesítő alkalmazásod 6 jegyű kódját.",
+      "code": "Kód",
+      "codeHint": "Nem éred el az alkalmazást? Add meg helyette az egyik helyreállító kódodat.",
+      "submit": "Megerősítés",
+      "back": "Vissza a bejelentkezéshez"
+    },
+    "twoFactorRequired": {
+      "title": "Kétlépcsős azonosítás beállítása",
+      "subtitle": "Az adminisztrátorok számára kötelező a kétlépcsős azonosítás. A folytatáshoz állítsd be most.",
+      "intro": "Szükséged lesz egy hitelesítő alkalmazásra a telefonodon (pl. Google Authenticator, Microsoft Authenticator, 1Password vagy Aegis)."
+    }
+  },
+  "shell": {
+    "upload": "Feltöltés",
+    "theme": {
+      "light": "Világos téma",
+      "dark": "Sötét téma"
+    },
+    "search": {
+      "placeholder": "Kulcsszavas keresés: dokumentumok, címkék, tartalom…",
+      "placeholderAi": "MI-keresés: kérdezz a saját szavaiddal – pl. „a Kia számlái 2024-ből”",
+      "labelAi": "MI",
+      "label": "Dokumentumok keresése",
+      "clear": "Keresés törlése",
+      "askFailed": "Kulcsszavak alapján keresünk."
+    },
+    "userMenu": {
+      "label": "Felhasználói menü ({{name}})",
+      "aiActive": "Az MI aktív",
+      "aiNotConfigured": "Az MI nincs beállítva",
+      "changePassword": "Jelszó módosítása",
+      "licenses": "Harmadik féltől származó licencek",
+      "logout": "Kijelentkezés"
+    },
+    "passwordDialog": {
+      "current": "Jelenlegi jelszó",
+      "repeat": "Új jelszó megismétlése",
+      "changed": "Jelszó módosítva"
+    },
+    "dropzone": {
+      "title": "Húzd ide a PDF-eket vagy a fotókat",
+      "hint": "Egyszerre több fájlt is ide húzhatsz. A fotókból (JPG, PNG, HEIC) és az e-számlákból (XML) PDF lesz. A rendszer mindent eltárol, elemez és címkéz."
+    },
+    "remindersDue_one": "{{count, number}} esedékes emlékeztető",
+    "remindersDue_other": "{{count, number}} esedékes emlékeztető",
+    "profile": {
+      "email": "E-mail-cím",
+      "saved": "Mentve"
+    },
+    "notifications": {
+      "title": "E-mail-értesítések",
+      "emailHint": "Ide érkeznek a hozzád rendelt esedékes emlékeztetők és az alább bekapcsolt értesítések – azon a nyelven, amelyen éppen használod az alkalmazást. Hagyd üresen, ha nem szeretnél e-maileket.",
+      "digest": "Új dokumentumok naponta",
+      "digestHint": "Naponta egyszer egy lista a munkaterületeidre érkezett dokumentumokról – csak azokon a napokon, amikor van új dokumentum.",
+      "admin": "Értesítések adminisztrátoroknak",
+      "adminHint": "Amikor lejárnak a megőrzési idők (magától semmi sem törlődik), és amikor egy postafiókot ismételten nem sikerül ellenőrizni.",
+      "needsEmail": "Cím nélkül nem küldünk e-maileket."
+    }
+  },
+  "upload": {
+    "onlyPdf": "Csak PDF-fájlok, fotók (JPG, PNG, HEIC) és e-számlák (XML) adhatók hozzá.",
+    "uploadingFile": "„{{name}}” feltöltése…",
+    "uploadingFiles_one": "{{count, number}} fájl feltöltése…",
+    "uploadingFiles_other": "{{count, number}} fájl feltöltése…",
+    "created_one": "{{count, number}} dokumentum hozzáadva",
+    "created_other": "{{count, number}} dokumentum hozzáadva",
+    "processingInBackground": "A feldolgozás a háttérben folytatódik.",
+    "duplicates_one": "{{count, number}} már létezik",
+    "duplicates_other": "{{count, number}} már létezik",
+    "rejected_one": "{{count, number}} fájlt nem sikerült hozzáadni",
+    "rejected_other": "{{count, number}} fájlt nem sikerült hozzáadni",
+    "onlyDuplicates_one": "Ez a dokumentum már létezik.",
+    "onlyDuplicates_other": "Ezek a dokumentumok már léteznek.",
+    "noneValid": "Egyik fájlt sem sikerült hozzáadni.",
+    "failed": "A feltöltés nem sikerült",
+    "intoArea": "Munkaterület: {{area}}",
+    "combine": {
+      "title": "Egy dokumentummá egyesíted a fotókat?",
+      "text": "Több fotót választottál ki. Ha ezek egy dokumentum oldalai – például egy többoldalas levélé –, a fájlnevek sorrendjében egyetlen PDF lesz belőlük; a sorrendet utána az „Oldalak” alatt módosíthatod. Ellenkező esetben minden fotóból külön dokumentum lesz.",
+      "one": "Egy dokumentumként",
+      "separate": "Minden fotó külön",
+      "tooMuch": "Egy dokumentumhoz túl sok vagy túl nagy a fotó (legfeljebb 100 fotó és összesen 240 MB)."
+    }
+  },
+  "documents": {
+    "status": {
+      "pending": "Várakozik",
+      "processing": "Elemzés alatt",
+      "failed": "Hiba",
+      "textOnly": "MI nélkül"
+    },
+    "ocrBadge": "Szövegfelismerés",
+    "aiNotice": {
+      "text": "Az MI még nincs beállítva. Az új dokumentumok a szövegük alapján kereshetők, de nem készül róluk összefoglaló, és címkéket sem kapnak.",
+      "builtinOcr": "A szövegréteg nélküli szkennelt dokumentumokat a beépített szövegfelismerés olvassa be, így ezekben is lehet keresni.",
+      "action": "Beállítás most"
+    },
+    "searchResults_one": "<count>{{count, number}} találat</count> <query>erre: „{{query}}”</query>",
+    "searchResults_other": "<count>{{count, number}} találat</count> <query>erre: „{{query}}”</query>",
+    "progress": {
+      "inProgress": "{{documents, number}} folyamatban",
+      "inProgressHint": "MI-elemzésre várnak, vagy éppen elemzés alatt állnak",
+      "remaining": "kb. {{duration}} van hátra",
+      "remainingLessThan": "kevesebb mint {{duration}} van hátra",
+      "finishHint": "Várható befejezés: {{time}} – a legutóbb feldolgozott dokumentumok üteme alapján becsülve"
+    },
+    "sort": {
+      "label": "Rendezés",
+      "relevance": "Legjobb találatok",
+      "newest": "Legújabbak elöl",
+      "date": "Dokumentum dátuma szerint"
+    },
+    "view": {
+      "grid": "Rácsnézet",
+      "list": "Listanézet"
+    },
+    "pageSize": {
+      "label": "Megjelenített dokumentumok száma",
+      "all": "Összes"
+    },
+    "filters": {
+      "title": "Szűrők",
+      "titleWithCount": "Szűrők ({{active, number}})",
+      "apply": "Megjelenítés",
+      "hint": "Amint elkészül a dokumentumok elemzése, itt jelennek meg szűrőként a dokumentumtípusok, a címkék és a feladók.",
+      "dateFrom": "ettől",
+      "dateTo": "eddig",
+      "status": "Állapot",
+      "failed": "Sikertelen",
+      "duplicates": "Lehetséges másolatok",
+      "showAll": "Összes megjelenítése",
+      "showLess": "Kevesebb megjelenítése",
+      "activeFrom": "ettől: {{date}}",
+      "activeTo": "eddig: {{date}}",
+      "removeOne": "„{{label}}” szűrő eltávolítása",
+      "removeAll": "Összes szűrő eltávolítása",
+      "clear": "Szűrők eltávolítása",
+      "retentionExpired": "Lejárt megőrzés"
+    },
+    "empty": {
+      "libraryTitle": "Még nincsenek dokumentumok",
+      "libraryHint": "Egyszerűen húzd a PDF-eket vagy fotókat ebbe az ablakba, vagy használd a „Feltöltés” gombot.",
+      "libraryHintAdmin": "Egyszerűen húzd a PDF-eket vagy fotókat ebbe az ablakba, vagy használd a „Feltöltés” gombot. A beállításokban megadhatsz egy postafiókot vagy egy importmappát, ahonnan az új dokumentumok automatikusan bekerülnek.",
+      "noResultsTitle": "Nincs találat",
+      "noResultsSearch": "Egyetlen dokumentum sem felel meg ennek a keresésnek. A kereső szórészleteket is megtalál – próbálkozz rövidebb kifejezéssel vagy kevesebb szóval.",
+      "noResultsFilters": "Egyetlen dokumentum sem felel meg a kiválasztott szűrőknek."
+    },
+    "loadingAll_one": "{{loaded, number}} / {{count, number}} dokumentum betöltve…",
+    "loadingAll_other": "{{loaded, number}} / {{count, number}} dokumentum betöltve…",
+    "loadMore": "Továbbiak betöltése ({{remaining, number}})",
+    "aiSearch": {
+      "notice": "MI-keresés: „{{question}}”. A szűrők mutatják, hogyan értelmeztük a kérdést."
+    },
+    "export": {
+      "label_one": "{{count, number}} dokumentum exportálása ZIP-fájlként",
+      "label_other": "A lista összes ({{count, number}}) dokumentumának exportálása ZIP-fájlként",
+      "started_one": "{{count, number}} dokumentum exportálása elindult",
+      "started_other": "{{count, number}} dokumentum exportálása elindult",
+      "contents": "A ZIP-fájl tartalmazza a PDF-eket, valamint az összes adatot táblázatként (documents.csv) és documents.json fájlként.",
+      "failed": "Az exportálás nem sikerült"
+    },
+    "mailboxNotice": {
+      "text_one": "A(z) „{{names}}” postafiók ellenőrzése többször egymás után nem sikerült – jelenleg nem érkeznek onnan dokumentumok.",
+      "text_other": "Ezeknek a postafiókoknak az ellenőrzése többször egymás után nem sikerült: {{names}}. Jelenleg nem érkeznek onnan dokumentumok.",
+      "action": "Postafiókok megtekintése"
+    },
+    "backupNotice": {
+      "never": "Még nincs biztonsági mentés a dokumentumaidról.",
+      "overdue": "Utolsó mentés: {{when}}. Ez régebben volt, mint a beállított határ.",
+      "failed": "Az automatikus biztonsági mentés nem sikerült: {{reason}}",
+      "action": "Ugrás a biztonsági mentéshez"
+    }
+  },
+  "document": {
+    "backToList": "Vissza az áttekintéshez",
+    "download": "Letöltés",
+    "reprocess": "Újraelemzés",
+    "reprocessHint": "A PDF újbóli beolvasása és elemeztetése az MI-vel",
+    "reprocessStarted": "A dokumentum újraelemzése folyamatban van.",
+    "deleted": "Dokumentum törölve",
+    "pdfTitle": "PDF: {{title}}",
+    "pdf": {
+      "unsaved": "Nem mentett módosítások a dokumentumban",
+      "discard": "Elvetés",
+      "save": "Módosítások mentése",
+      "saved": "Módosítások mentve – az eredeti megmarad.",
+      "modified": "Módosítva: {{when}} – az eredeti megőrizve.",
+      "downloadOriginal": "Eredeti letöltése",
+      "restoreOriginal": "Eredeti visszaállítása",
+      "restoreTitle": "Visszaállítod az eredetit?",
+      "restoreText": "A módosított verzió elvész. A dokumentum ezután pontosan olyan lesz, mint amikor beérkezett.",
+      "restored": "Az eredeti visszaállítva"
+    },
+    "duplicate": {
+      "notice": "Lehetséges másolat: ennek a dokumentumnak a tartalma megegyezik ezzel: „{{title}}”.",
+      "open": "A másik dokumentumhoz",
+      "dismiss": "Nem másolat",
+      "dismissed": "Feljegyezve: nem másolat"
+    },
+    "openInNewTab": "Megnyitás új lapon",
+    "processingNotice": "A dokumentum feldolgozása folyamatban van. Az összefoglaló és a címkék itt jelennek meg, amint az elemzés elkészült.",
+    "textOnlyNotice": "MI nélkül indexelve: a dokumentum a szövege alapján kereshető, de nincs összefoglalója, és nincsenek automatikus címkéi.",
+    "tabs": {
+      "overview": "Áttekintés",
+      "text": "Teljes szöveg",
+      "chat": "Kérdések"
+    },
+    "fields": {
+      "title": "Cím",
+      "category": "Dokumentumtípus",
+      "documentDate": "Dokumentum dátuma",
+      "correspondent": "Feladó",
+      "tags": "Címkék",
+      "summary": "Összefoglaló"
+    },
+    "tags": {
+      "allWith": "Minden „{{tag}}” címkéjű dokumentum",
+      "none": "Nincsenek címkék. <add>Hozzáadás</add>",
+      "inputHint": "Megerősítés Enterrel vagy vesszővel. A javaslatok a már használt címkék.",
+      "inputPlaceholder": "Címke megadása…",
+      "remove": "„{{tag}}” címke eltávolítása"
+    },
+    "keyFacts": "Kulcsadatok",
+    "details": {
+      "title": "Részletek",
+      "file": "Fájl",
+      "size": "Méret",
+      "pageCount_one": "{{count, number}} oldal",
+      "pageCount_other": "{{count, number}} oldal",
+      "language": "Nyelv",
+      "source": "Forrás",
+      "mailSubject": "Tárgy",
+      "mailFrom": "Feladó",
+      "mailReceived": "Érkezett",
+      "added": "Hozzáadva",
+      "text": "Szöveg"
+    },
+    "source": {
+      "MAIL": "Postafiók",
+      "FOLDER": "Importmappa",
+      "UPLOAD": "Feltöltve"
+    },
+    "noText": "Ehhez a dokumentumhoz nincs szöveg – valószínűleg szövegréteg nélküli szkennelt dokumentum. Ha az MI be van állítva, és a szövegfelismerés be van kapcsolva, a tartalom átírása az elemzés során megtörténik.",
+    "edit": {
+      "title": "Dokumentum szerkesztése",
+      "saved": "Módosítások mentve",
+      "areaHint": "Meghatározza, ki láthatja a dokumentumot.",
+      "areaMoveHint": "Ezután csak a(z) „{{area}}” munkaterület tagjai és az adminisztrátorok láthatják."
+    },
+    "delete": {
+      "title": "Törlöd a dokumentumot?",
+      "text": "A(z) „{{title}}” törlődik. Az előzményekben 30 napig visszavonhatod; utána véglegesen törlődik.",
+      "confirm": "Törlés"
+    },
+    "chat": {
+      "intro": "Tegyél fel egy kérdést erről a dokumentumról – az MI a tartalma alapján válaszol.",
+      "placeholder": "Kérdezz valamit erről a dokumentumról…",
+      "send": "Küldés",
+      "thinking": "Az MI olvassa a dokumentumot…",
+      "notConfigured": "A dokumentumra vonatkozó kérdésekhez be kell állítani egy MI-t.",
+      "restart": "Újrakezdés",
+      "suggestions": {
+        "summary": "Miről szól ez a dokumentum?",
+        "deadlines": "Vannak határidők vagy dátumok?",
+        "amounts": "Milyen összegek szerepelnek benne?"
+      }
+    },
+    "versions": {
+      "title": "Verziók",
+      "intro": "A PDF minden módosítása új verziót hoz létre. A korábbi verziók megmaradnak, megtekinthetők, letölthetők vagy visszaállíthatók.",
+      "current": "aktuális",
+      "view": "{{number}}. verzió megtekintése",
+      "download": "{{number}}. verzió letöltése",
+      "restore": "{{number}}. verzió visszaállítása",
+      "restoreTitle": "Visszaállítod a(z) {{number}}. verziót?",
+      "restoreText": "Ez a verzió lesz az aktuális. A jelenlegi verzió megmarad, és a lépés az előzményekben visszavonható.",
+      "restoreConfirm": "Visszaállítás",
+      "restored": "{{number}}. verzió visszaállítva",
+      "kinds": {
+        "IMPORTED": "Importálva",
+        "EDITED": "Szerkesztve",
+        "ORIGINAL_RESTORED": "Eredeti visszaállítva",
+        "VERSION_RESTORED": "{{from}}. verzió visszaállítva",
+        "UNDONE": "Módosítás visszavonva",
+        "PAGES": "Oldalak módosítva",
+        "MERGED": "Dokumentumok hozzáfűzve"
+      }
+    },
+    "retention": {
+      "label": "Megőrzés",
+      "until": "eddig: {{date}} – addig nem törölhető",
+      "expired": "a megőrzési idő lejárt: {{date}}",
+      "locked": "Megőrzendő eddig: {{date}} – csak azután törölhető"
+    },
+    "readOnly": "Ezen a munkaterületen ezt a dokumentumot csak megtekintheted."
+  },
+  "settings": {
+    "title": "Beállítások",
+    "mailboxes": {
+      "title": "Postafiókok",
+      "navHint": "IMAP-szerverek, amelyekről a rendszer PDF- és fotómellékleteket importál",
+      "intro": "Ezekből az IMAP-postafiókokból a rendszer automatikusan importálja a PDF-mellékleteket, a csatolt fotókat (PDF-ként) és az e-számlákat (XRechnung XML-ként); az e-mailek szövegét és a beágyazott logókat nem. A postafiókokat csak olvassa – az e-mailek változatlanok és olvasatlanok maradnak.",
+      "add": "Postafiók hozzáadása",
+      "emptyTitle": "Még nincs beállított postafiók",
+      "emptyText": "Add meg egy IMAP-postafiók hozzáférési adatait – például azét a postafiókét, amelyre a szkennered a dokumentumokat küldi.",
+      "paused": "Szüneteltetve",
+      "syncNow": "Ellenőrzés most",
+      "syncing": "Postafiók ellenőrzése…",
+      "neverSynced": "Még nem volt ellenőrizve.",
+      "saved": "Postafiók mentve",
+      "added": "Postafiók hozzáadva",
+      "firstSyncRunning": "Az első ellenőrzés már folyamatban van.",
+      "removed": "Postafiók eltávolítva",
+      "delete": {
+        "title": "Eltávolítod a postafiókot?",
+        "text": "„{{name}}” ellenőrzése megszűnik. A már importált dokumentumok megmaradnak."
+      },
+      "dialog": {
+        "editTitle": "Postafiók szerkesztése",
+        "description": "A hozzáférési adatokat az e-mail-szolgáltatódtól kapod meg. A jelszót titkosítva tároljuk.",
+        "name": "Név",
+        "nameHint": "Tetszőleges, pl. „Szkenner” vagy „Számlák”",
+        "namePlaceholder": "Szkenner",
+        "host": "IMAP-szerver",
+        "port": "Port",
+        "security": "Titkosítás",
+        "securityNone": "Nincs",
+        "securityNoneWarning": "Titkosítás nélkül a felhasználónév és a jelszó egyszerű szövegként továbbítódik.",
+        "passwordKeepHint": "Hagyd üresen a tárolt jelszó megtartásához",
+        "folder": "Mappa",
+        "folderHint": "Általában {{folder}} (a beérkezett üzenetek mappája)",
+        "since": "Csak az ettől a naptól érkezett e-mailek",
+        "sinceHint": "Nem kötelező – a régebbi e-mailek kimaradnak",
+        "enabled": "Automatikus ellenőrzés",
+        "enabledHint": "A rendszer a beállított időközönként új mellékleteket keres a postafiókban.",
+        "filter": {
+          "title": "Szűrő",
+          "intro": "Csak azok az e-mailek kerülnek feldolgozásra, amelyek minden feltételnek megfelelnek. Soronként egy kifejezés; a kis- és nagybetű nem számít, a szöveg egy része is elég. Az üres mezők nem korlátoznak semmit.",
+          "subjectIncludes": "A tárgy tartalmazza valamelyik kifejezést",
+          "subjectExcludes": "A tárgy egyik kifejezést sem tartalmazza",
+          "senderIncludes": "A feladó tartalmazza valamelyik kifejezést",
+          "senderExcludes": "A feladó egyik kifejezést sem tartalmazza",
+          "senderHint": "Név vagy cím, pl. „@example.com”",
+          "newOnly": "A szűrő a legutóbbi ellenőrzés után érkező e-mailekre vonatkozik; a már ellenőrzött e-maileket nem dolgozza fel újra."
+        },
+        "interval": "Ellenőrzési időköz percben",
+        "intervalHint": "Hagyd üresen az általános időköz használatához (jelenleg {{interval}}).",
+        "areaHint": "Az importált dokumentumok erre a munkaterületre kerülnek."
+      },
+      "filterActive": "Szűrő bekapcsolva",
+      "schedule": "Ellenőrzési időköz: {{interval}} · következő: {{when}}",
+      "scheduleSoon": "Ellenőrzési időköz: {{interval}} · következő hamarosan"
+    },
+    "import": {
+      "title": "Ellenőrzés és importmappa",
+      "navHint": "Ellenőrzési időköz és figyelt mappa",
+      "intro": "Azt határozza meg, milyen gyakran keres az alkalmazás új dokumentumokat – a postafiókokban és az importmappában.",
+      "saved": "Beállítások mentve",
+      "interval": {
+        "title": "Ellenőrzési időköz",
+        "text": "Milyen gyakran ellenőrzi az alkalmazás az importmappát és a saját időköz nélküli postafiókokat új dokumentumok után.",
+        "label": "… percenként",
+        "nextRun": "Következő automatikus ellenőrzés: {{when}}."
+      },
+      "folder": {
+        "title": "Importmappa",
+        "text": "Egy mappa a szerveren, amelyet a rendszer új PDF-ek, fotók (JPG, PNG, HEIC) és e-számlák (XML) után figyel – például egy hálózati szkenner célmappája. Az almappákat is átvizsgálja.",
+        "enable": "Importmappa figyelése",
+        "path": "Elérési út a szerveren",
+        "pathHint": "Abszolút elérési út. Docker-konténerben ez a csatolt mappa, általában {{path}}.",
+        "afterImport": "Importálás után",
+        "keep": "A fájl a helyén marad",
+        "move": "Áthelyezés ide: „{{folder}}”",
+        "keepHint": "A fájlok változatlanok maradnak. Az alkalmazás megjegyzi, mit importált már.",
+        "moveHint": "Az importált fájlok a(z) „{{folder}}” almappába kerülnek – így az importmappa rendezett marad.",
+        "scanning": "Mappa ellenőrzése…",
+        "neverScanned": "Még nem volt ellenőrizve.",
+        "scanNow": "Ellenőrzés most",
+        "scanStarted": "Az importmappa ellenőrzése folyamatban van.",
+        "areaHint": "A mappából érkező dokumentumok erre a munkaterületre kerülnek."
+      }
+    },
+    "ai": {
+      "title": "MI",
+      "navHint": "LLM-szerver, modell és szövegfelismerés",
+      "intro": "A mesterséges intelligencia (MI) minden új PDF-et elolvas, összefoglal, dokumentumtípust és címkéket rendel hozzá, és kigyűjti a kulcsadatokat, például az összegeket vagy a határidőket.",
+      "configured": "Beállítva",
+      "notConfigured": "Nincs beállítva",
+      "saved": "MI-beállítások mentve",
+      "server": {
+        "title": "LLM-szerver",
+        "provider": "Szolgáltató",
+        "baseUrl": "Szerver címe",
+        "model": "Modell",
+        "modelPlaceholder": "Modellazonosító",
+        "compatibilityMode": "Kompatibilitási mód helyi modellekhez",
+        "compatibilityModeHint": "Olyan szerverekhez, amelyek az Anthropic interfészét használják ugyan, de nem támogatják sem a PDF-bemenetet, sem a strukturált kimeneteket: a dokumentum szövegként, szkennelt dokumentumok esetén pedig oldalképekként kerül a modellhez. A Claude API használatakor hagyd kikapcsolva.",
+        "testIncomplete": "A beállítások még hiányosak"
+      },
+      "privacy": {
+        "title": "{{provider}} használata esetén a dokumentumaid elhagyják ezt a számítógépet",
+        "text": "Az elemzéshez minden PDF tartalma az interneten keresztül a szolgáltató ({{provider}}) szervereire kerül, és ott dolgozzák fel – beleértve a számlákat, a szerződéseket, az orvosi leleteket és a hivatalos leveleket is.",
+        "recommendation": "<emphasis>Javaslat:</emphasis> használj helyi MI-t. Az <lmStudio>LM Studio</lmStudio> vagy egy saját hálózaton futó <compatible>OpenAI-kompatibilis szerver</compatible> használatával minden tartalom nálad marad."
+      },
+      "providers": {
+        "ANTHROPIC": {
+          "urlHint": "Az Anthropic Claude API-ja. Csak akkor módosítsd, ha saját átjárót használsz előtte.",
+          "modelHint": "A Claude Opus 5.5 az ajánlott választás; a Sonnet és a Haiku gyorsabb és olcsóbb."
+        },
+        "OPENAI": {
+          "urlHint": "Az OpenAI API-ja. Csak akkor módosítsd, ha saját átjárót használsz előtte.",
+          "modelHint": "A modellazonosító, ahogyan az OpenAI nevezi. A kulcs mentése után itt megjelennek az elérhető modellek."
+        },
+        "MOONSHOT": {
+          "urlHint": "A Moonshot AI (Kimi) API-ja. A kínai platform fiókjaihoz: {{url}}",
+          "modelHint": "A modellazonosító, ahogyan a Moonshot nevezi. A kulcs mentése után itt megjelennek az elérhető modellek."
+        },
+        "LM_STUDIO": {
+          "urlHint": "Az LM Studio helyi szervere (az LM Studióban a „Developer” részben indítható el). Ha az AIDocuments Dockerben fut: {{url}}",
+          "modelHint": "Az LM Studióban betöltött modell azonosítója. A szkennelt dokumentumokhoz képbemenetet, az elemzéshez eszközhasználatot (Tool Use) támogató modell kell."
+        },
+        "OPENAI_COMPATIBLE": {
+          "urlHint": "Egy OpenAI-interfészt használó szerver címe – általában /v1 a vége, pl. {{url}}",
+          "modelHint": "A modellazonosító, ahogyan a szerver nevezi. Mentés után itt megjelennek a szerver által kínált modellek."
+        }
+      },
+      "apiKey": {
+        "label": "API-kulcs",
+        "labelOptional": "API-kulcs (nem kötelező)",
+        "placeholderStored": "{{mask}} (tárolva)",
+        "placeholderPreset": "{{mask}} (előre beállítva)",
+        "placeholderNotNeeded": "nem szükséges",
+        "placeholderIfRequired": "csak ha a szerver megköveteli",
+        "hintShown": "A szerver konfigurációjában előre beállítva.",
+        "hintRemoving": "A tárolt kulcs mentéskor törlődik.",
+        "hintStored": "Van titkosítva tárolt kulcs. Hagyd üresen a megtartásához – <remove>kulcs eltávolítása</remove>",
+        "hintEnvironment": "A kulcs jelenleg a szerver konfigurációjából származik (környezeti változóból vagy konfigurációs fájlból). Az itt megadott kulcs elsőbbséget élvez.",
+        "hintPreset": "Ehhez a szolgáltatóhoz a szerver konfigurációjában előre be van állítva egy kulcs. Hagyd üresen a használatához.",
+        "hintDiscardedOnSwitch": "Az eddig tárolt kulcs a korábbi szolgáltatóhoz ({{previous}}) tartozik, és váltáskor törlődik.",
+        "hintPresetOtherProvider": "Az előre beállított kulcs csak ennél a szolgáltatónál érvényes: {{previous}}. A kiválasztott szolgáltatóhoz ({{provider}}) adj meg külön kulcsot.",
+        "hintRequired": "Titkosítva tároljuk, és soha többé nem jelenik meg.",
+        "hintLocal": "A helyi szervereknek általában nincs szükségük kulcsra."
+      },
+      "analysis": {
+        "title": "Elemzés",
+        "effort": "Alaposság",
+        "effortLevels": {
+          "low": "Gyors",
+          "medium": "Kiegyensúlyozott",
+          "high": "Alapos"
+        },
+        "effortHint": "Az alaposabb elemzés gondosabb eredményt ad, de dokumentumonként lassabb és drágább.",
+        "outputLanguage": "Az eredmények nyelve",
+        "outputLanguageHint": "Az MI ezen a nyelven írja a címet, az összefoglalót és a címkéket.",
+        "ocr": "Szövegfelismerés szkennelt dokumentumokhoz",
+        "ocrHint": "A szövegréteg nélküli szkennelt PDF-eket az alkalmazás az MI-vel íratja át – csak így találja meg őket a teljes szöveges keresés. Minden szkennelt dokumentum több időbe és többe kerül.",
+        "quickOcrFirst": "Előbb gyors szövegfelismerés, majd finomítás MI-vel",
+        "quickOcrFirstHint": "Az új szkennelt dokumentumokat először a beépített szövegfelismerés (Tesseract) olvassa be – másodperceken belül kereshetők. Ezután az MI e szöveg alapján hozzáadja a címet, az összefoglalót és a címkéket."
+      },
+      "unanalyzed_one": "{{count, number}} dokumentumot még nem elemzett az MI.",
+      "unanalyzed_other": "{{count, number}} dokumentumot még nem elemzett az MI.",
+      "analyzeNow": "Elemzés most",
+      "analysisStarted_one": "{{count, number}} dokumentum elemzése elindult.",
+      "analysisStarted_other": "{{count, number}} dokumentum elemzése elindult."
+    },
+    "users": {
+      "title": "Felhasználók",
+      "navHint": "Fiókok és szerepkörök",
+      "intro": "Mindenki a saját fiókjával jelentkezik be. Az adminisztrátorok az alkalmazást kezelik, a felhasználók a dokumentumokkal dolgoznak.",
+      "add": "Felhasználó létrehozása",
+      "you": "Te",
+      "disabled": "Letiltva",
+      "lastLogin": "Utolsó bejelentkezés: {{when}}",
+      "neverLoggedIn": "Még nem jelentkezett be",
+      "editUser": "{{name}} szerkesztése",
+      "deleteUser": "{{name}} törlése",
+      "saved": "Felhasználó mentve",
+      "created": "Felhasználó létrehozva",
+      "deleted": "Felhasználó törölve",
+      "delete": {
+        "title": "Törlöd a felhasználót?",
+        "text": "„{{name}}” fiókja törlődik, és a rendszer azonnal kijelentkezteti. A dokumentumok megmaradnak."
+      },
+      "dialog": {
+        "selfNotice": "Ez a saját fiókod. Mentés után újra be kell jelentkezned.",
+        "passwordKeepHint": "Hagyd üresen, ha nem szeretnéd módosítani a jelszót. Egyébként legalább 8 karakter.",
+        "role": "Szerepkör",
+        "roleHints": {
+          "ADMIN": "Mindent megtehet – a beállításokat is módosíthatja, felhasználókat kezelhet és dokumentumokat törölhet.",
+          "USER": "Megtekintheti, keresheti és feltöltheti a dokumentumokat, és szerkesztheti az adataikat."
+        },
+        "active": "Aktív fiók",
+        "activeHint": "A letiltott fiókokkal nem lehet bejelentkezni; a futó munkamenetek azonnal véget érnek.",
+        "create": "Létrehozás"
+      },
+      "twoFactor": "2FA",
+      "resetTwoFactor": "Kétlépcsős azonosítás visszaállítása",
+      "resetTwoFactorHint": "Ennél a fióknál be van kapcsolva a kétlépcsős azonosítás.",
+      "resetTwoFactorText": "{{name}} ezután csak jelszóval jelentkezik be, és újra beállíthatja a kétlépcsős azonosítást – például a telefon elvesztése után.",
+      "resetTwoFactorConfirm": "Visszaállítás",
+      "twoFactorReset": "Kétlépcsős azonosítás visszaállítva"
+    },
+    "areas": {
+      "title": "Munkaterületek",
+      "navHint": "Ki melyik dokumentumokat látja",
+      "intro": "Minden dokumentum pontosan egy munkaterülethez tartozik. A felhasználók csak azoknak a munkaterületeknek a dokumentumait látják, amelyeknek tagjai, valamint a mindenki számára nyitott munkaterületekét.",
+      "add": "Munkaterület létrehozása",
+      "everyone": "Mindenkinek",
+      "restricted": "Korlátozott",
+      "visibleForAll": "minden bejelentkezett felhasználó látja",
+      "members": "Tagok: {{names}}",
+      "adminsOnly": "csak adminisztrátorok",
+      "adminHint": "Az adminisztrátorok tagság nélkül is minden munkaterületet látnak.",
+      "edit": "{{name}} szerkesztése",
+      "saved": "Munkaterület mentve",
+      "created": "Munkaterület létrehozva",
+      "deleted": "Munkaterület törölve",
+      "delete": {
+        "label": "{{name}} törlése",
+        "title": "Törlöd a munkaterületet?",
+        "text": "A(z) „{{name}}” munkaterület törlődik. Ez csak akkor lehetséges, ha egyetlen dokumentum, postafiók vagy importmappa sem használja."
+      },
+      "dialog": {
+        "name": "Név",
+        "namePlaceholder": "pl. Könyvelés",
+        "generalNameHint": "Ha üresen hagyod, a munkaterület neve minden nyelven „Általános” lesz.",
+        "everyone": "Mindenki láthatja",
+        "everyoneHint": "Minden bejelentkezett felhasználó látja ennek a munkaterületnek a dokumentumait.",
+        "members": "Tagok",
+        "membersHint": "Csak a tagok és az adminisztrátorok látják ennek a munkaterületnek a dokumentumait. Tagonként beállíthatod, hogy csak olvashat, szerkeszthet is, vagy törölhet is.",
+        "noUsers": "Még nincs adminisztrátori szerepkör nélküli felhasználó.",
+        "create": "Létrehozás",
+        "everyoneAccess": "Mindenki jogosultsága",
+        "accessOf": "{{name}} jogosultsága",
+        "membersHintEveryone": "Mindenki látja ennek a munkaterületnek a dokumentumait. Itt adhatsz meg tagokat, ha nekik több jogot szeretnél adni, mint a többieknek."
+      },
+      "memberWithAccess": "{{name}} ({{access}})"
+    },
+    "retention": {
+      "title": "Megőrzés",
+      "navHint": "Megőrzési idők és törlési zárolás",
+      "intro": "Add meg, mennyi ideig kell megőrizni az egyes dokumentumtípusok dokumentumait – például a számlákat tíz évig. Az idő annak az évnek a végétől számít, amelyből a dokumentum származik. Addig senki sem törölheti.",
+      "permanent": "A zárolás nem oldható fel – még az adminisztrátorok sem tehetik meg. Ha egy szabályt lerövidítenek vagy törölnek, vagy megváltozik egy dokumentum típusa, a már beállított megőrzési idő érvényben marad.",
+      "add": "Szabály létrehozása",
+      "years_one": "{{count, number}} év",
+      "years_other": "{{count, number}} év",
+      "edit": "Szabály szerkesztése: {{category}}",
+      "saved": "Szabály mentve",
+      "created": "Szabály létrehozva",
+      "deleted": "Szabály törölve",
+      "emptyTitle": "Még nincsenek megőrzési szabályok",
+      "emptyText": "Szabály nélkül a dokumentumok bármikor törölhetők.",
+      "delete": {
+        "label": "Szabály törlése: {{category}}",
+        "title": "Törlöd a szabályt?",
+        "text": "Az új „{{category}}” típusú dokumentumok ezután nem kapnak megőrzési időt. A már zárolt dokumentumok megőrzési idejük végéig zárolva maradnak."
+      },
+      "dialog": {
+        "categoryHint": "Ahogyan a dokumentumon szerepel; a kis- és nagybetű nem számít.",
+        "years": "Megőrzési idő években",
+        "yearsHint": "A dokumentum dátuma szerinti év végétől számítva (dátum nélkül: a hozzáadás évének végétől).",
+        "shorterHint": "A rövidebb idő csak azokra a dokumentumokra vonatkozik, amelyeknek még nincs megőrzési idejük. A már zárolt dokumentumok a jelenlegi megőrzési idejük végéig zárolva maradnak.",
+        "create": "Létrehozás"
+      }
+    },
+    "mailOut": {
+      "title": "E-mail-küldés",
+      "navHint": "Értesítések e-mailben",
+      "intro": "Az alkalmazás ezen az SMTP-szerveren keresztül küld értesítést az esedékes emlékeztetőkről – emlékeztetőnként egyszer, személyenként egy e-mailbe gyűjtve. A címzett az, aki az emlékeztetőért felel, és a felhasználói menüben megadott egy címet.",
+      "enabled": "Értesítések küldése e-mailben",
+      "enabledHint": "Kikapcsolva az emlékeztetők csak az alkalmazásban jelennek meg.",
+      "host": "SMTP-szerver",
+      "port": "Port",
+      "security": "Titkosítás",
+      "unencrypted": "Nincs",
+      "usernameHint": "Hagyd üresen, ha a szerver nem kér bejelentkezést.",
+      "passwordKeepHint": "Hagyd üresen a tárolt jelszó megtartásához.",
+      "from": "Feladó címe",
+      "fromHint": "A szervernek engedélyeznie kell a fiókod számára.",
+      "appUrl": "Az alkalmazás címe",
+      "appUrlHint": "Az e-mailekben lévő linkekhez, pl. https://docs.example.com. Üres = nincsenek linkek.",
+      "digestHour": "Küldés",
+      "fromHour": "{{hour}} órától",
+      "saved": "E-mail-beállítások mentve",
+      "test": "Tesztüzenet ide: {{address}}",
+      "testNeedsAddress": "A tesztüzenethez add meg a saját e-mail-címedet a felhasználói menüben.",
+      "testSavedHint": "A teszt a mentett beállításokat használja – előbb mentsd el őket."
+    },
+    "backup": {
+      "title": "Biztonsági mentés és import",
+      "navHint": "Teljes mentés egy lépésben, exportok importálása",
+      "intro": "A biztonsági mentés mindent tartalmaz, ami ahhoz kell, hogy az AIDocuments pontosan a mostani állapotában visszaállítható legyen. Az import egy másik telepítés exportjából vesz át dokumentumokat – az adataikkal együtt.",
+      "backupTitle": "Biztonsági mentés egy kattintással",
+      "backupText": "Egy ZIP-fájl az adatbázissal, az összes dokumentummal a korábbi verzióikkal együtt, a bélyegképekkel és a tárolt jelszavak kulcsával. Az alkalmazás közben tovább működik.",
+      "size": "Méret",
+      "sizeValue_one": "kb. {{size}}, {{count, number}} fájlban",
+      "sizeValue_other": "kb. {{size}}, {{count, number}} fájlban",
+      "last": "Utolsó mentés",
+      "never": "még soha",
+      "keyWarning": "A biztonsági mentés nincs titkosítva, és tartalmazza a tárolt jelszavak kulcsát (postafiókok, MI, kétlépcsős azonosítás). Ugyanolyan gondosan őrizd, mint magukat a dokumentumokat.",
+      "restore": "Visszaállítás: állítsd le az AIDocuments alkalmazást, csomagold ki a ZIP-fájl tartalmát egy üres adatkönyvtárba, majd indítsd újra. Az útmutató a ZIP-fájlban található (README.txt).",
+      "encryption": {
+        "label": "Titkosítás",
+        "configured": "A .env fájlban megadott mentési jelszóval",
+        "own": "Saját jelszóval",
+        "none": "Titkosítás nélkül",
+        "password": "Jelszó",
+        "passwordHint": "Legalább {{min}} karakter. A jelszót sehol nem tároljuk – nélküle a biztonsági mentést többé nem lehet megnyitni.",
+        "repeat": "Jelszó megismétlése",
+        "mismatch": "A jelszavak nem egyeznek.",
+        "configuredNote": "A ZIP-fájl titkosítása AES-256-tal történik, az AIDOCS_BACKUP_PASSWORD változóban megadott jelszóval. Őrizd meg a jelszót a szerveren kívül is, például egy jelszókezelőben – ha a szerver meghibásodik, a visszaállításhoz szükséged lesz rá.",
+        "ownNote": "A ZIP-fájl titkosítása AES-256-tal történik. A jelszót őrizd biztonságos helyen, például egy jelszókezelőben.",
+        "openWith": "Megnyitható a 7-Zip (Windows, Linux), a Keka vagy a The Unarchiver (macOS) programmal – a Windows és a macOS beépített kicsomagolójával viszont nem."
+      },
+      "download": "Biztonsági mentés letöltése",
+      "started": "A biztonsági mentés letöltése folyamatban.",
+      "externalDatabase": "Az egy kattintásos biztonsági mentés csak a beépített adatbázissal érhető el. MariaDB esetén az adatbázist annak saját eszközeivel (például mariadb-dump) mentsd, és mellé az adatkönyvtárat is.",
+      "importTitle": "Export importálása",
+      "importText": "A dokumentumlista „Exportálás” funkciójával készült ZIP-fájl – akár egy másik telepítésből is. A cím, a dokumentumtípus, a címkék és a többi adat megmarad; az MI nem olvassa el újra a dokumentumokat. A már meglévő fájlok kimaradnak.",
+      "file": "ZIP-fájl",
+      "areaHint": "Ide kerülnek a dokumentumok – vagy csak azok, amelyeknek a munkaterülete itt nem létezik.",
+      "matchAreas": "Elhelyezés az azonos nevű munkaterületeken",
+      "matchAreasHint": "Ha itt van olyan munkaterület, amelynek ugyanaz a neve, mint az exportban, a dokumentumok oda kerülnek.",
+      "import": "Importálás",
+      "importing": "Importálás…",
+      "result": "Importálva: {{imported, number}} · már megvolt: {{duplicates, number}} · nem importálva: {{failed, number}}",
+      "auto": {
+        "title": "Automatikus biztonsági mentés",
+        "text": "Az AIDocuments naponta egyszer teljes biztonsági mentést készít ZIP-fájlként egy mappába, és ezek közül a legújabbakat megtartja. A mappa lehetőleg egy másik lemezen vagy hálózati meghajtón legyen – különben ha az adatokat tároló lemez meghibásodik, a mentések is elvesznek.",
+        "enable": "Napi automatikus biztonsági mentés",
+        "hour": "Időpont",
+        "keep": "Megőrzés",
+        "keepHint": "A megtartott mentések száma; a régebbiek törlődnek.",
+        "directory": "Mappa",
+        "directoryHint": "Teljes elérési út a szerveren. Az alapértelmezéshez hagyd üresen. Docker-konténerben a mappát csatolni kell.",
+        "warnAfterDays": "Figyelmeztetés ennyi nap után",
+        "warnAfterDaysHint": "Értesítés a dokumentumlistában, ha ennyi ideje nem készült mentés – sem kézzel, sem automatikusan. 0 = soha ne figyelmeztessen.",
+        "lastRun": "Utolsó futás",
+        "nextRun": "Következő futás",
+        "running": "Mentés folyamatban…",
+        "ok": "sikeres, {{when}}",
+        "failed": "sikertelen, {{when}}",
+        "stored_one": "{{count, number}} mentés itt: {{directory}}",
+        "stored_other": "{{count, number}} mentés itt: {{directory}}",
+        "runNow": "Mentés most",
+        "saveFirst": "Előbb mentsd el a módosításokat.",
+        "runStarted": "A mentés a háttérben fut.",
+        "done": "A mentés elkészült.",
+        "saved": "Beállítások mentve.",
+        "externalDatabase": "Az automatikus biztonsági mentés csak a beépített adatbázissal érhető el. MariaDB esetén az adatbázist annak saját eszközeivel (például éjszakánként futtatott mariadb-dump paranccsal) mentsd, és mellé az adatkönyvtárat is.",
+        "encrypted": "A mentések titkosítása AES-256-tal történik, a .env fájlban megadott mentési jelszóval (AIDOCS_BACKUP_PASSWORD).",
+        "notEncrypted": "A mentések nincsenek titkosítva. A titkosításhoz állítsd be az AIDOCS_BACKUP_PASSWORD változót a .env fájlban, és indítsd újra az AIDocuments alkalmazást."
+      }
+    },
+    "license": {
+      "title": "Licenc",
+      "navHint": "Használat típusa és feloldó kód"
+    }
+  },
+  "history": {
+    "nav": "Előzmények",
+    "title": "Előzmények",
+    "subtitle": "Mi történt a dokumentumaiddal – a legújabb bejegyzések elöl.",
+    "empty": "Még nincsenek bejegyzések.",
+    "actions": {
+      "IMPORTED": "Importálva",
+      "EDITED": "Szerkesztve",
+      "DELETED": "Törölve"
+    },
+    "changes": {
+      "DETAILS": "Adatok módosítva",
+      "FILE": "PDF módosítva",
+      "ORIGINAL_RESTORED": "Eredeti visszaállítva",
+      "DUPLICATE": "másolatként",
+      "VERSION_RESTORED": "Verzió visszaállítva"
+    },
+    "by": "{{user}} által",
+    "automatic": "automatikusan",
+    "more": "Továbbiak betöltése",
+    "undo": "Visszavonás",
+    "undone": "Visszavonva"
+  },
+  "duplicates": {
+    "title": "Lehetséges másolat",
+    "subtitle": "A két dokumentum tartalma megegyezik. Tartsd meg az egyiket, és töröld a másikat – vagy jelöld, hogy nem másolatok.",
+    "older": "Korábban érkezett",
+    "newer": "Később érkezett",
+    "deleteThis": "Ennek törlése",
+    "compare": "Összehasonlítás egymás mellett"
+  },
+  "twoFactor": {
+    "title": "Kétlépcsős azonosítás",
+    "on": "Bekapcsolva",
+    "off": "Kikapcsolva",
+    "intro": "Védd a fiókodat egy második tényezővel: bejelentkezéskor egy, a telefonodon lévő hitelesítő alkalmazás kódját is meg kell adnod (pl. Google Authenticator, Microsoft Authenticator, 1Password, Aegis).",
+    "enable": "Beállítás",
+    "scan": "Olvasd be a QR-kódot a hitelesítő alkalmazással, vagy add meg kézzel a kulcsot. Ezután add meg az alkalmazás kódját és a jelszavadat.",
+    "qrAlt": "QR-kód a hitelesítő alkalmazáshoz",
+    "secret": "Kulcs",
+    "confirmCode": "Kód az alkalmazásból",
+    "activate": "Aktiválás",
+    "recoveryTitle": "Helyreállító kódok",
+    "recoveryText": "Tárold ezeket a helyreállító kódokat biztonságos helyen. Mindegyik egyszer használható, ha nem tudod használni az alkalmazást – például ha elveszíted a telefonodat. Csak most jelennek meg.",
+    "download": "Mentés fájlba",
+    "done": "Kész",
+    "enabled": "A kétlépcsős azonosítás be van kapcsolva",
+    "disabled": "A kétlépcsős azonosítás ki van kapcsolva",
+    "disableHint": "A kikapcsoláshoz add meg az alkalmazás aktuális kódját (vagy egy helyreállító kódot) és a jelszavadat.",
+    "disable": "Kikapcsolás",
+    "recoveryLeft": "Fel nem használt helyreállító kódok: {{count}}",
+    "adminCannotDisable": "Adminisztrátorként nem kapcsolhatod ki a kétlépcsős azonosítást."
+  },
+  "confirmCode": {
+    "title": "Módosítás megerősítése",
+    "text": "A fiókok, postafiókok és beállítások módosításához a hitelesítő alkalmazás aktuális kódja szükséges. A megerősítés 10 percig érvényes.",
+    "submit": "Megerősítés",
+    "passkey": "Megerősítés azonosítókulccsal"
+  },
+  "share": {
+    "button": "Megosztás",
+    "title": "Dokumentum megosztása",
+    "intro": "Létrehoz egy linket, amellyel egy fiók nélküli személy pontosan ezt a dokumentumot nyithatja meg.",
+    "recipient": "Kivel osztod meg?",
+    "recipientHint": "A személy neve – hogy később lásd, kinek adtad a linket.",
+    "permission": "Szerkesztheti ez a személy a dokumentumot?",
+    "viewOnly": "Csak megtekintés",
+    "canEdit": "Szerkesztheti",
+    "viewHint": "A személy megtekintheti, kinyomtathatja és letöltheti a PDF-et.",
+    "editHint": "A személy a PDF-et meg is jelölheti, írhat bele, aláírhatja és mentheti. Minden mentés új verzió lesz; a cím, a címkék és a többi adat rejtve marad.",
+    "validity": "Érvényesség",
+    "unlimited": "Korlátlan",
+    "create": "Link létrehozása",
+    "link": "Link",
+    "linkHint": "Bárki, akinél ez a link van, megnyithatja a dokumentumot – csak {{name}} részére add tovább. Bármikor visszavonhatod a dokumentum nézetében.",
+    "copy": "Link másolása",
+    "copied": "Link másolva",
+    "listTitle": "Külsőleg megosztva",
+    "expired": "lejárt",
+    "validUntil": "érvényes eddig: {{date}}",
+    "noExpiry": "lejárat nélkül",
+    "lastOpened": "utoljára megnyitva {{when}} (megtekintések: {{views}})",
+    "neverOpened": "még nem nyitották meg",
+    "revoke": "Link visszavonása",
+    "revokeTitle": "Visszavonod {{name}} linkjét?",
+    "revokeText": "A link azonnal megszűnik működni. A személy által már letöltött másolatok nála maradnak.",
+    "revoked": "Link visszavonva",
+    "page": {
+      "for": "Megosztva vele: {{name}}",
+      "invalid": "Ez a link érvénytelen vagy lejárt, vagy a dokumentumot törölték. Fordulj ahhoz, aki a linket adta."
+    }
+  },
+  "areas": {
+    "general": "Általános",
+    "unknown": "Másik munkaterület",
+    "label": "Munkaterület",
+    "target": "Célmunkaterület",
+    "access": {
+      "READ": "Csak olvasás",
+      "EDIT": "Olvasás és szerkesztés",
+      "DELETE": "Szerkesztés és törlés"
+    }
+  },
+  "reminders": {
+    "title": "Emlékeztetők",
+    "cardTitle": "Emlékeztető",
+    "add": "Emlékeztető hozzáadása",
+    "edit": "Emlékeztető szerkesztése",
+    "create": "Létrehozás",
+    "created": "Emlékeztető létrehozva",
+    "saved": "Emlékeztető mentve",
+    "deleted": "Emlékeztető törölve",
+    "markedDone": "Elintézve",
+    "dueDate": "Esedékesség",
+    "note": "Megjegyzés",
+    "notePlaceholder": "pl. fizetés ellenőrzése",
+    "assignee": "Ki intézi?",
+    "assigneeHint": "Ez a személy a „Saját” alatt látja az emlékeztetőt, és e-mailben értesítést kap róla. Bárki kiválasztható, aki látja a dokumentumot.",
+    "me": "{{name}} (én)",
+    "assignedTo": "felelős: {{name}}",
+    "doneBy": "elintézte: {{name}}",
+    "markDone": "Megjelölés elintézettként",
+    "reopen": "Újranyitás",
+    "delete": {
+      "label": "Emlékeztető törlése",
+      "title": "Törlöd az emlékeztetőt?",
+      "text": "Az emlékeztető törlődik. A dokumentum változatlan marad."
+    },
+    "accept": "Hozzáadás",
+    "dismiss": "Javaslat elvetése",
+    "suggestionsHint": "Az MI dátumokat talált ebben a dokumentumban:",
+    "none": "Nincsenek nyitott emlékeztetők.",
+    "showDone_one": "{{count, number}} elintézett emlékeztető megjelenítése",
+    "showDone_other": "{{count, number}} elintézett emlékeztető megjelenítése",
+    "hideDone": "Elintézettek elrejtése",
+    "scope": {
+      "label": "Mely emlékeztetők",
+      "mine": "Saját",
+      "all": "Összes"
+    },
+    "dueTitle": "Esedékes",
+    "nothingDue": "Ma nincs semmi esedékes.",
+    "upcomingTitle": "Hamarosan",
+    "suggestionsTitle": "Javasolt dátumok",
+    "suggestionsPageHint": "A következő hat hónap határidői, amelyeket az MI a dokumentumokban talált. Add hozzá őket emlékeztetőként, vagy vesd el őket.",
+    "emptyTitle": "Nincsenek emlékeztetők",
+    "emptyText": "Adj hozzá emlékeztetőt egy dokumentumhoz – vagy fogadd el az MI egyik javaslatát.",
+    "repeat": {
+      "label": "Ismétlés",
+      "hint": "Ha elintézettként jelölöd meg az emlékeztetőt, a következő ugyanekkora időközzel jön létre.",
+      "none": "Egyszeri",
+      "m1": "Havonta",
+      "m3": "Negyedévente",
+      "m6": "Félévente",
+      "m12": "Évente",
+      "m24": "Kétévente",
+      "months_one": "Minden hónapban",
+      "months_other": "{{count}} havonta"
+    },
+    "fromContract": "a szerződésből"
+  },
+  "pages": {
+    "button": "Oldalak",
+    "title": "Oldalak szerkesztése",
+    "intro": "Húzd az oldalakat, vagy mozgasd őket a nyilakkal, forgasd el vagy távolítsd el őket. A mentés új verziót hoz létre – az előző megmarad.",
+    "page": "{{number}}. oldal",
+    "wasPage": "korábban: {{number}}.",
+    "moveLeft": "Előrébb",
+    "moveRight": "Hátrébb",
+    "rotate": "Forgatás 90°-kal",
+    "remove": "Oldal eltávolítása",
+    "keep": "Oldal megtartása",
+    "noneLeft": "Legalább egy oldalnak meg kell maradnia.",
+    "saveFirst": "Előbb mentsd a módosításokat",
+    "saved": "Oldalak mentve",
+    "split": {
+      "here": "Innentől külön dokumentum",
+      "title": "Szétválasztod a dokumentumot?",
+      "text": "A(z) {{page}}. oldal és az összes utána következő külön dokumentum lesz ugyanezen a munkaterületen. A rendszer úgy olvassa be és sorolja be, mint egy újonnan érkezett dokumentumot; ebben a dokumentumban az előtte lévő oldalak maradnak.",
+      "confirm": "Szétválasztás",
+      "done": "Dokumentum szétválasztva",
+      "open": "Új dokumentum megnyitása"
+    },
+    "merge": {
+      "button": "Dokumentumok hozzáfűzése",
+      "title": "Dokumentumok hozzáfűzése",
+      "intro": "A kiválasztott dokumentumok oldalai ebben a sorrendben kerülnek a(z) „{{title}}” végére.",
+      "search": "Dokumentumok keresése…",
+      "none": "Nincs megfelelő dokumentum.",
+      "noDeleteRight": "Nem törölheted – ezért hozzá sem fűzheted.",
+      "hint": "A hozzáfűzött dokumentumok ezután a lomtárba kerülnek; az előzményekből 30 napig visszaállíthatók.",
+      "confirm_one": "{{count}} dokumentum hozzáfűzése",
+      "confirm_other": "{{count}} dokumentum hozzáfűzése",
+      "done_one": "{{count}} dokumentum hozzáfűzve",
+      "done_other": "{{count}} dokumentum hozzáfűzve"
+    }
+  },
+  "contracts": {
+    "nav": "Szerződések",
+    "title": "Szerződések",
+    "pageIntro": "Az összes általad látható szerződés futamideje és felmondási ideje – elöl azok, amelyeknél hamarosan teendő van.",
+    "scope": {
+      "label": "Megjelenítés",
+      "running": "Hatályosak",
+      "all": "Összes"
+    },
+    "emptyTitle": "Még nincs rögzített szerződés",
+    "emptyText": "Nyiss meg egy dokumentumot, például egy áram- vagy mobilszerződést, és rögzítsd ott a futamidőt és a felmondási időt. A határidő előtt kellő időben megjelenik egy emlékeztető.",
+    "cardTitle": "Szerződés",
+    "none": "Ez egy szerződés? Ha megadod a futamidőt és a felmondási időt, az AIDocuments időben emlékeztet a felmondásra.",
+    "add": "Rögzítés szerződésként",
+    "edit": "Szerződés szerkesztése",
+    "intro": "A futamidő végéből és a felmondási időből adódik, hogy meddig kell felmondani. Előtte megjelenik egy emlékeztető; ha a futamidő felmondás nélkül telik le, a szerződés automatikusan meghosszabbodik.",
+    "saved": "Szerződés mentve",
+    "removed": "Szerződésadatok eltávolítva",
+    "remove": {
+      "label": "Szerződésadatok eltávolítása",
+      "title": "Eltávolítod a szerződésadatokat?",
+      "text": "A futamidő, a felmondási idő és a hozzájuk tartozó nyitott emlékeztető törlődik. Maga a dokumentum megmarad."
+    },
+    "openEnded": "határozatlan idejű",
+    "months_one": "{{count}} hónap",
+    "months_other": "{{count}} hónap",
+    "amountHint": "pl. „havi 49,90 €”",
+    "endDateHint": "Az aktuális futamidő vége; üres = határozatlan idejű",
+    "noticeHint": "Hány hónappal a futamidő vége előtt; üres = a futamidő végéig",
+    "renewalHint": "Felmondás nélkül a szerződés ennyi hónappal hosszabbodik meg; 0 = megszűnik",
+    "cancelledHint": "Ekkor már nem hosszabbodik meg, és nem jön több emlékeztető.",
+    "fields": {
+      "partner": "Szerződő fél",
+      "amount": "Összeg",
+      "startDate": "Szerződés kezdete",
+      "endDate": "Futamidő vége",
+      "notice": "Felmondási idő (hónap)",
+      "renewal": "Meghosszabbodás (hónap)",
+      "deadline": "Felmondási határidő",
+      "reminderDays": "Emlékeztetés (nappal előtte)",
+      "cancelled": "Felmondva"
+    },
+    "status": {
+      "ACTIVE": "Hatályos",
+      "DUE_SOON": "Közeleg a határidő",
+      "NOTICE_MISSED": "Lekésett határidő",
+      "CANCELLED": "Felmondva",
+      "ENDED": "Megszűnt",
+      "OPEN_ENDED": "Határozatlan idejű"
+    },
+    "row": {
+      "cancelBy": "felmondási határidő: {{date}}",
+      "endsOn": "megszűnik: {{date}}",
+      "term": "futamidő vége: {{date}}",
+      "renews_one": "{{count}} hónappal meghosszabbodik",
+      "renews_other": "{{count}} hónappal meghosszabbodik"
+    }
+  },
+  "passkeys": {
+    "title": "Azonosítókulcsok",
+    "intro": "Azonosítókulccsal jelszó nélkül jelentkezhetsz be – ujjlenyomattal, arcfelismeréssel vagy az eszköz PIN-kódjával feloldva. Csak ehhez a címhez érvényes; egy hamisított oldal nem tudja használni.",
+    "none": "Még nincs hozzáadott azonosítókulcs.",
+    "add": "Azonosítókulcs hozzáadása",
+    "create": "Azonosítókulcs létrehozása",
+    "name": "Név",
+    "nameHint": "Hogy később felismerd, pl. „Laptop” vagy „Jelszókezelő”.",
+    "password": "A jelszavad",
+    "passwordHint": "Aki azonosítókulcsot ad hozzá, ezentúl jelszó nélkül is be tud lépni – ezért egyszer erősítsd meg a jelszavaddal.",
+    "added": "Azonosítókulcs hozzáadva",
+    "removed": "Azonosítókulcs eltávolítva",
+    "synced": "szinkronizálva",
+    "lastUsed": "utoljára használva: {{time}}",
+    "created": "hozzáadva: {{time}}, még nem használt",
+    "unsupported": "Ez a böngésző itt nem tud azonosítókulcsot használni. Az azonosítókulcsok csak HTTPS-en keresztül (vagy localhoston) működnek.",
+    "unsupportedIp": "Az azonosítókulcsok csak HTTPS-en keresztül és névvel a címben működnek, IP-címmel nem.",
+    "remove": {
+      "label": "Azonosítókulcs eltávolítása",
+      "title": "Eltávolítod az azonosítókulcsot?",
+      "text": "A(z) „{{name}}” kulccsal ezután senki sem tud bejelentkezni. A jelszókezelőben, illetve az eszközön tárolva marad, amíg ott nem törlöd.",
+      "confirm": "Eltávolítás"
+    }
+  },
+  "documentTypes": {
+    "invoice": "Számla",
+    "quote": "Árajánlat",
+    "order": "Megrendelés",
+    "deliveryNote": "Szállítólevél",
+    "paymentReminder": "Fizetési felszólítás",
+    "contract": "Szerződés",
+    "cancellation": "Felmondás",
+    "bankStatement": "Számlakivonat",
+    "insurance": "Biztosítás",
+    "tax": "Adó",
+    "payslip": "Bérjegyzék",
+    "officialLetter": "Hivatalos levél",
+    "certificate": "Igazolás",
+    "reference": "Bizonyítvány",
+    "medicalLetter": "Orvosi lelet",
+    "letter": "Levél",
+    "report": "Jelentés",
+    "manual": "Útmutató",
+    "form": "Űrlap",
+    "other": "Egyéb"
+  },
+  "einvoice": {
+    "title": "E-számla",
+    "creditNoteTitle": "Jóváírás (e-számla)",
+    "amountDue": "Fizetendő",
+    "creditAmount": "Jóváírt összeg",
+    "dueOn": "esedékes: {{date}}",
+    "exact": "Pontosan az XML-fájlból kiolvasva, MI nélkül · {{format}}",
+    "downloadXml": "XML letöltése",
+    "copy": "{{label}} másolása",
+    "copied": "{{label}} másolva",
+    "copyFailed": "Itt nem lehet másolni.",
+    "fields": {
+      "number": "Számlaszám",
+      "issueDate": "Számla kelte",
+      "seller": "Eladó",
+      "buyer": "Vevő",
+      "vatId": "Közösségi adószám",
+      "buyerReference": "Vevői hivatkozás",
+      "allowances": "Engedmények",
+      "charges": "Pótdíjak",
+      "net": "Nettó",
+      "tax": "ÁFA {{rate}}",
+      "gross": "Bruttó",
+      "prepaid": "Már kifizetve",
+      "reference": "Közlemény",
+      "terms": "Fizetési feltételek"
+    },
+    "lines": {
+      "show_one": "{{count, number}} tétel megjelenítése",
+      "show_other": "{{count, number}} tétel megjelenítése",
+      "hide": "Tételek elrejtése",
+      "description": "Megnevezés",
+      "quantity": "Mennyiség",
+      "unitPrice": "Egységár",
+      "amount": "Összeg"
+    }
+  },
+  "license": {
+    "question": "Ki használja az AIDocuments alkalmazást?",
+    "usage": {
+      "PRIVATE": "Magánhasználat",
+      "CLUB": "Egyesület",
+      "AUTHORITY": "Hatóság",
+      "BUSINESS": "Vállalkozás"
+    },
+    "free": "ingyenes",
+    "needsCode": "feloldó kóddal",
+    "freeFor": "Ingyenes magánszemélyeknek, egyesületeknek és hatóságoknak.",
+    "businessNeedsCode": "A vállalkozások feloldó kóddal oldják fel az AIDocuments alkalmazást.",
+    "intro": "Add meg, ki használja az AIDocuments alkalmazást. A vállalkozások itt adják meg a feloldó kódjukat – ez megnevezi a céget, amelynek kiállították.",
+    "code": "Feloldó kód",
+    "codeHint": "AIDOCS- előtaggal kezdődik. Később is megadhatod a Beállítások → Licenc menüpontban; addig minden használható.",
+    "codeLaterHint": "AIDOCS- előtaggal kezdődik. Kód nélkül is minden használható, csak egy értesítés jelenik meg.",
+    "codeKeepHint": "Van tárolt kód. Hagyd üresen a megtartásához, vagy adj meg újat.",
+    "request": "Még nincs kódod? Írj a <mail>{{email}}</mail> címre – a cég nevével, ahogyan a kódban szerepelnie kell.",
+    "requestSubject": "Feloldó kód az AIDocumentshez",
+    "removeCode": "Kód eltávolítása",
+    "saved": "Licenc mentve",
+    "licensedTo": "Licenctulajdonos: {{name}}",
+    "validUntil": "érvényes eddig: {{date}}",
+    "unlimited": "határozatlan ideig érvényes",
+    "number": "Licencszám: {{id}}",
+    "expired": "A(z) {{name}} feloldó kódja lejárt ekkor: {{date}}.",
+    "storedInvalid": "A tárolt feloldó kód érvénytelen. Add meg újra.",
+    "missing": "Az AIDocuments alkalmazást itt egy vállalkozás használja, de még nincs feloldva. Add meg a feloldó kódot.",
+    "missingUser": "Ez a telepítés még nincs feloldva vállalati használatra. Fordulj a rendszergazdához.",
+    "freeState": "Ingyenes használat – {{usage}}.",
+    "unset": "Add meg, ki használja az AIDocuments alkalmazást – magánszemélyeknek, egyesületeknek és hatóságoknak ingyenes.",
+    "action": "Licenc megnyitása",
+    "sidebarFree": "Ingyenes használat · {{usage}}",
+    "sidebarUnlicensed": "Még nincs feloldva"
+  }
+}

@@ -1,0 +1,1099 @@
+{
+  "common": {
+    "save": "Salvesta",
+    "cancel": "Tühista",
+    "close": "Sulge",
+    "edit": "Muuda",
+    "delete": "Kustuta",
+    "remove": "Eemalda",
+    "add": "Lisa",
+    "back": "Tagasi",
+    "retry": "Proovi uuesti",
+    "loading": "Laadimine",
+    "language": "Keel",
+    "testConnection": "Testi ühendust",
+    "saveFirst": "Salvesta esmalt",
+    "username": "Kasutajanimi",
+    "usernameHint": "3–50 märki: tähed, numbrid, punkt, sidekriips, allkriips, @",
+    "password": "Parool",
+    "newPassword": "Uus parool",
+    "passwordHint": "Vähemalt 8 märki",
+    "passwordMismatch": "Paroolid ei kattu.",
+    "justNow": "äsja",
+    "documentCount_one": "{{count, number}} dokument",
+    "documentCount_other": "{{count, number}} dokumenti",
+    "role": {
+      "ADMIN": "Admin",
+      "USER": "Kasutaja"
+    },
+    "fileSize": {
+      "bytes": "{{value}} B",
+      "kilobytes": "{{value}} kB",
+      "megabytes": "{{value}} MB"
+    }
+  },
+  "errors": {
+    "noConnection": "Serveriga puudub ühendus",
+    "server": "Server teatas veast ({{status}}).",
+    "forbidden": "Sul pole selleks õigust.",
+    "unreachable": "Server pole kättesaadav.",
+    "unexpected": "Ootamatu viga.",
+    "languageLoad": "Keelt ei õnnestunud laadida."
+  },
+  "auth": {
+    "login": {
+      "title": "Tere tulemast tagasi",
+      "subtitle": "Logi sisse, et oma dokumentidele ligi pääseda.",
+      "submit": "Logi sisse",
+      "or": "või",
+      "passkey": "Logi sisse pääsuvõtmega"
+    },
+    "setup": {
+      "title": "AIDocumentsi seadistamine",
+      "subtitle": "Loo esmalt administraatorikonto. Teisi kasutajaid saad hiljem lisada seadetes.",
+      "code": "Seadistuskood",
+      "codeHint": "Kuvatakse käivitamisel serveri logis (Docker: docker compose logs).",
+      "adminAccount": "Administraatorikonto",
+      "repeatPassword": "Korda parooli",
+      "submit": "Loo konto ja alusta",
+      "features": {
+        "import": "PDF-id postkastist ja impordikaustast",
+        "ai": "TI teeb kokkuvõtte ja lisab märksõnad",
+        "search": "Täistekstiotsing otse dokumentide sisust"
+      }
+    },
+    "twoFactor": {
+      "title": "Kinnita sisselogimine",
+      "subtitle": "Sisesta autentimisrakenduse 6-kohaline kood.",
+      "code": "Kood",
+      "codeHint": "Rakendusele pole ligipääsu? Sisesta selle asemel üks oma taastekoodidest.",
+      "submit": "Kinnita",
+      "back": "Tagasi sisselogimisse"
+    },
+    "twoFactorRequired": {
+      "title": "Seadista kaheastmeline autentimine",
+      "subtitle": "Administraatoritele on kaheastmeline autentimine kohustuslik. Jätkamiseks seadista see kohe.",
+      "intro": "Sul on vaja telefoni autentimisrakendust (nt Google Authenticator, Microsoft Authenticator, 1Password või Aegis)."
+    }
+  },
+  "shell": {
+    "upload": "Laadi üles",
+    "theme": {
+      "light": "Hele teema",
+      "dark": "Tume teema"
+    },
+    "search": {
+      "placeholder": "Sõnaotsing: dokumendid, märksõnad, sisu…",
+      "placeholderAi": "TI-otsing: küsi oma sõnadega – nt „Kia arved aastast 2024“",
+      "labelAi": "TI",
+      "label": "Otsi dokumente",
+      "clear": "Tühjenda otsing",
+      "askFailed": "Kasutatakse sõnaotsingut."
+    },
+    "userMenu": {
+      "label": "Kasutajamenüü ({{name}})",
+      "aiActive": "TI aktiivne",
+      "aiNotConfigured": "TI seadistamata",
+      "changePassword": "Muuda parooli",
+      "licenses": "Kolmandate osapoolte litsentsid",
+      "logout": "Logi välja"
+    },
+    "passwordDialog": {
+      "current": "Praegune parool",
+      "repeat": "Korda uut parooli",
+      "changed": "Parool muudetud"
+    },
+    "dropzone": {
+      "title": "Lohista PDF-id või fotod siia",
+      "hint": "Korraga võib lisada mitu faili. Fotod (JPG, PNG, HEIC) ja e-arved (XML) teisendatakse PDF-ideks. Kõik salvestatakse, analüüsitakse ja varustatakse märksõnadega."
+    },
+    "remindersDue_one": "Tähtaeg käes: {{count, number}} meeldetuletus",
+    "remindersDue_other": "Tähtaeg käes: {{count, number}} meeldetuletust",
+    "profile": {
+      "email": "E-posti aadress",
+      "saved": "Salvestatud"
+    },
+    "notifications": {
+      "title": "E-posti teavitused",
+      "emailHint": "Siia saadetakse sulle määratud meeldetuletused, mille tähtaeg on käes, ja allpool sisse lülitatud teavitused – selles keeles, milles praegu rakendust kasutad. Jäta tühjaks, kui sa e-kirju ei soovi.",
+      "digest": "Uued dokumendid iga päev",
+      "digestHint": "Kord päevas loend dokumentidest, mis on sinu valdkondadesse lisandunud – ainult päevadel, mil on uusi dokumente.",
+      "admin": "Teated administraatoritele",
+      "adminHint": "Kui säilitustähtajad lõppevad (midagi ei kustutata automaatselt) ja kui postkasti ei õnnestu korduvalt kontrollida.",
+      "needsEmail": "Ilma aadressita e-kirju ei saadeta."
+    }
+  },
+  "upload": {
+    "onlyPdf": "Lisada saab ainult PDF-faile, fotosid (JPG, PNG, HEIC) ja e-arveid (XML).",
+    "uploadingFile": "Faili „{{name}}“ üleslaadimine…",
+    "uploadingFiles_one": "{{count, number}} faili üleslaadimine…",
+    "uploadingFiles_other": "{{count, number}} faili üleslaadimine…",
+    "created_one": "Lisatud {{count, number}} dokument",
+    "created_other": "Lisatud {{count, number}} dokumenti",
+    "processingInBackground": "Töötlemine jätkub taustal.",
+    "duplicates_one": "{{count, number}} on juba olemas",
+    "duplicates_other": "{{count, number}} on juba olemas",
+    "rejected_one": "{{count, number}} fail jäi lisamata",
+    "rejected_other": "{{count, number}} faili jäi lisamata",
+    "onlyDuplicates_one": "See dokument on juba olemas.",
+    "onlyDuplicates_other": "Need dokumendid on juba olemas.",
+    "noneValid": "Ühtegi faili ei õnnestunud lisada.",
+    "failed": "Üleslaadimine ebaõnnestus",
+    "intoArea": "Valdkond: {{area}}",
+    "combine": {
+      "title": "Kas ühendada fotod üheks dokumendiks?",
+      "text": "Valisid mitu fotot. Kui need on ühe dokumendi leheküljed – näiteks mitmeleheküljelise kirja omad –, tehakse neist failinimede järjekorras üks PDF; järjekorda saab hiljem muuta jaotises „Leheküljed“. Muidu saab igast fotost eraldi dokument.",
+      "one": "Ühe dokumendina",
+      "separate": "Iga foto eraldi",
+      "tooMuch": "Ühe dokumendi jaoks on fotosid liiga palju või need on liiga suured (kõige rohkem 100 fotot ja kokku 240 MB)."
+    }
+  },
+  "documents": {
+    "status": {
+      "pending": "Ootel",
+      "processing": "Analüüsimisel",
+      "failed": "Viga",
+      "textOnly": "Ilma TI-ta"
+    },
+    "ocrBadge": "Tekstituvastus",
+    "aiNotice": {
+      "text": "TI ei ole veel seadistatud. Uusi dokumente saab otsida teksti järgi, kuid neist ei tehta kokkuvõtet ja neile ei lisata märksõnu.",
+      "builtinOcr": "Tekstikihita skannid loeb sisseehitatud tekstituvastus, nii et ka neist saab otsida.",
+      "action": "Seadista kohe"
+    },
+    "searchResults_one": "<count>{{count, number}} tulemus</count> <query>otsingule „{{query}}“</query>",
+    "searchResults_other": "<count>{{count, number}} tulemust</count> <query>otsingule „{{query}}“</query>",
+    "progress": {
+      "inProgress": "{{documents, number}} töös",
+      "inProgressHint": "Ootavad TI-analüüsi või on parajasti analüüsimisel",
+      "remaining": "jäänud umbes {{duration}}",
+      "remainingLessThan": "jäänud alla {{duration}}",
+      "finishHint": "Eeldatav lõpp: {{time}} – hinnang viimati töödeldud dokumentide tempo põhjal"
+    },
+    "sort": {
+      "label": "Järjestus",
+      "relevance": "Parimad vasted",
+      "newest": "Uuemad eespool",
+      "date": "Dokumendi kuupäeva järgi"
+    },
+    "view": {
+      "grid": "Ruudustikvaade",
+      "list": "Loendivaade"
+    },
+    "pageSize": {
+      "label": "Kuvatavate dokumentide arv",
+      "all": "Kõik"
+    },
+    "filters": {
+      "title": "Filtrid",
+      "titleWithCount": "Filtrid ({{active, number}})",
+      "apply": "Näita",
+      "hint": "Kui dokumendid on analüüsitud, ilmuvad siia filtritena dokumendiliigid, märksõnad ja saatjad.",
+      "dateFrom": "alates",
+      "dateTo": "kuni",
+      "status": "Olek",
+      "failed": "Ebaõnnestunud",
+      "duplicates": "Võimalikud duplikaadid",
+      "showAll": "Näita kõiki",
+      "showLess": "Näita vähem",
+      "activeFrom": "alates {{date}}",
+      "activeTo": "kuni {{date}}",
+      "removeOne": "Eemalda filter „{{label}}“",
+      "removeAll": "Eemalda kõik filtrid",
+      "clear": "Eemalda filtrid",
+      "retentionExpired": "Säilitustähtaeg möödas"
+    },
+    "empty": {
+      "libraryTitle": "Dokumente veel pole",
+      "libraryHint": "Lohista PDF-failid või fotod lihtsalt sellesse aknasse või kasuta nuppu „Laadi üles“.",
+      "libraryHintAdmin": "Lohista PDF-failid või fotod lihtsalt sellesse aknasse või kasuta nuppu „Laadi üles“. Seadetes saad seadistada postkasti või impordikausta, kust uued dokumendid automaatselt imporditakse.",
+      "noResultsTitle": "Midagi ei leitud",
+      "noResultsSearch": "Sellele otsingule ei vasta ükski dokument. Otsing leiab ka sõnaosi – proovi lühemat otsisõna või vähem sõnu.",
+      "noResultsFilters": "Valitud filtritele ei vasta ükski dokument."
+    },
+    "loadingAll_one": "{{count, number}} dokumendist on laaditud {{loaded, number}}…",
+    "loadingAll_other": "{{count, number}} dokumendist on laaditud {{loaded, number}}…",
+    "loadMore": "Laadi veel ({{remaining, number}})",
+    "aiSearch": {
+      "notice": "TI-otsing: „{{question}}“. Filtrid näitavad, kuidas küsimust mõisteti."
+    },
+    "export": {
+      "label_one": "Ekspordi {{count, number}} dokument ZIP-failina",
+      "label_other": "Ekspordi kõik selle loendi {{count, number}} dokumenti ZIP-failina",
+      "started_one": "{{count, number}} dokumendi eksport algas",
+      "started_other": "{{count, number}} dokumendi eksport algas",
+      "contents": "ZIP-fail sisaldab PDF-e ning kõiki andmeid tabelina (documents.csv) ja failina documents.json.",
+      "failed": "Eksport ebaõnnestus"
+    },
+    "mailboxNotice": {
+      "text_one": "Postkasti „{{names}}“ kontrollimine on mitu korda järjest ebaõnnestunud – sealt ei saabu praegu dokumente.",
+      "text_other": "Nende postkastide kontrollimine on mitu korda järjest ebaõnnestunud: {{names}}. Neist ei saabu praegu dokumente.",
+      "action": "Vaata postkaste"
+    },
+    "backupNotice": {
+      "never": "Sinu dokumentidest pole veel ühtegi varukoopiat.",
+      "overdue": "Viimane varukoopia: {{when}}. See on vanem, kui seadetes määratud.",
+      "failed": "Automaatne varundamine ebaõnnestus: {{reason}}",
+      "action": "Ava varundus"
+    }
+  },
+  "document": {
+    "backToList": "Tagasi ülevaatesse",
+    "download": "Laadi alla",
+    "reprocess": "Analüüsi uuesti",
+    "reprocessHint": "Loe PDF uuesti sisse ja lase TI-l seda analüüsida",
+    "reprocessStarted": "Dokumenti analüüsitakse uuesti.",
+    "deleted": "Dokument kustutatud",
+    "pdfTitle": "PDF: {{title}}",
+    "pdf": {
+      "unsaved": "Salvestamata muudatused dokumendis",
+      "discard": "Loobu",
+      "save": "Salvesta muudatused",
+      "saved": "Muudatused salvestatud – originaal jääb alles.",
+      "modified": "Muudetud {{when}} – originaal on alles.",
+      "downloadOriginal": "Laadi alla originaal",
+      "restoreOriginal": "Taasta originaal",
+      "restoreTitle": "Kas taastada originaal?",
+      "restoreText": "Muudetud versioon visatakse ära. Dokument on seejärel täpselt selline, nagu see saabus.",
+      "restored": "Originaal taastatud"
+    },
+    "duplicate": {
+      "notice": "Võimalik duplikaat: selle dokumendi sisu vastab dokumendile „{{title}}“.",
+      "open": "Ava teine dokument",
+      "dismiss": "Pole duplikaat",
+      "dismissed": "Märgitud: pole duplikaat"
+    },
+    "openInNewTab": "Ava uuel vahekaardil",
+    "processingNotice": "Dokumenti töödeldakse. Kokkuvõte ja märksõnad ilmuvad siia kohe, kui analüüs on valmis.",
+    "textOnlyNotice": "Indekseeritud ilma TI-ta: dokumenti saab otsida teksti järgi, kuid sellel pole kokkuvõtet ega automaatseid märksõnu.",
+    "tabs": {
+      "overview": "Ülevaade",
+      "text": "Täistekst",
+      "chat": "Küsi"
+    },
+    "fields": {
+      "title": "Pealkiri",
+      "category": "Dokumendiliik",
+      "documentDate": "Dokumendi kuupäev",
+      "correspondent": "Saatja",
+      "tags": "Märksõnad",
+      "summary": "Kokkuvõte"
+    },
+    "tags": {
+      "allWith": "Kõik dokumendid märksõnaga „{{tag}}“",
+      "none": "Märksõnu pole. <add>Lisa</add>",
+      "inputHint": "Kinnita klahviga Enter või komaga. Soovitustena kuvatakse juba kasutusel olevaid märksõnu.",
+      "inputPlaceholder": "Sisesta märksõna…",
+      "remove": "Eemalda märksõna „{{tag}}“"
+    },
+    "keyFacts": "Põhiandmed",
+    "details": {
+      "title": "Üksikasjad",
+      "file": "Fail",
+      "size": "Maht",
+      "pageCount_one": "{{count, number}} lehekülg",
+      "pageCount_other": "{{count, number}} lehekülge",
+      "language": "Keel",
+      "source": "Allikas",
+      "mailSubject": "Teema",
+      "mailFrom": "Kellelt",
+      "mailReceived": "Saabunud",
+      "added": "Lisatud",
+      "text": "Tekst"
+    },
+    "source": {
+      "MAIL": "Postkast",
+      "FOLDER": "Impordikaust",
+      "UPLOAD": "Üles laaditud"
+    },
+    "noText": "Selle dokumendi kohta teksti ei ole – tõenäoliselt on see tekstikihita skann. Kui TI on seadistatud ja tekstituvastus sisse lülitatud, transkribeeritakse sisu analüüsi käigus.",
+    "edit": {
+      "title": "Dokumendi muutmine",
+      "saved": "Muudatused salvestatud",
+      "areaHint": "Määrab, kes dokumenti näeb.",
+      "areaMoveHint": "Pärast seda näevad seda ainult valdkonna „{{area}}“ liikmed ja administraatorid."
+    },
+    "delete": {
+      "title": "Kas kustutada dokument?",
+      "text": "„{{title}}“ kustutatakse. Ajaloos saad selle 30 päeva jooksul tagasi võtta; seejärel eemaldatakse see lõplikult.",
+      "confirm": "Kustuta"
+    },
+    "chat": {
+      "intro": "Esita küsimus selle dokumendi kohta – TI vastab selle sisu põhjal.",
+      "placeholder": "Küsi selle dokumendi kohta…",
+      "send": "Saada",
+      "thinking": "TI loeb dokumenti…",
+      "notConfigured": "Dokumendi kohta küsimiseks peab TI olema seadistatud.",
+      "restart": "Alusta uuesti",
+      "suggestions": {
+        "summary": "Millest see dokument räägib?",
+        "deadlines": "Kas on tähtaegu või kuupäevi?",
+        "amounts": "Milliseid summasid mainitakse?"
+      }
+    },
+    "versions": {
+      "title": "Versioonid",
+      "intro": "Iga PDF-i muudatus loob uue versiooni. Vanemad versioonid säilivad ning neid saab vaadata, alla laadida või taastada.",
+      "current": "praegune",
+      "view": "Vaata versiooni {{number}}",
+      "download": "Laadi alla versioon {{number}}",
+      "restore": "Taasta versioon {{number}}",
+      "restoreTitle": "Kas taastada versioon {{number}}?",
+      "restoreText": "See versioon muutub praeguseks. Praegune versioon säilib ja sammu saab ajaloos tagasi võtta.",
+      "restoreConfirm": "Taasta",
+      "restored": "Versioon {{number}} taastatud",
+      "kinds": {
+        "IMPORTED": "Imporditud",
+        "EDITED": "Muudetud",
+        "ORIGINAL_RESTORED": "Originaal taastatud",
+        "VERSION_RESTORED": "Versioon {{from}} taastatud",
+        "UNDONE": "Muudatus tagasi võetud",
+        "PAGES": "Leheküljed muudetud",
+        "MERGED": "Dokumendid liidetud"
+      }
+    },
+    "retention": {
+      "label": "Säilitamine",
+      "until": "kuni {{date}} – enne seda ei saa kustutada",
+      "expired": "tähtaeg möödus {{date}}",
+      "locked": "Tuleb säilitada kuni {{date}} – kustutada saab alles pärast seda"
+    },
+    "readOnly": "Selles valdkonnas võid seda dokumenti ainult vaadata."
+  },
+  "settings": {
+    "title": "Seaded",
+    "mailboxes": {
+      "title": "Postkastid",
+      "navHint": "IMAP-serverid, kust imporditakse PDF-manused ja fotod",
+      "intro": "Nendest IMAP-postkastidest imporditakse automaatselt PDF-manused, manustatud fotod (PDF-ina) ja e-arved (XRechnung XML-failina); e-kirjade teksti ja põimitud logosid mitte. Postkaste ainult loetakse – e-kirjad jäävad muutmata ja lugemata.",
+      "add": "Lisa postkast",
+      "emptyTitle": "Ühtegi postkasti pole veel seadistatud",
+      "emptyText": "Sisesta IMAP-postkasti juurdepääsuandmed – näiteks selle postkasti omad, kuhu sinu skanner dokumente saadab.",
+      "paused": "Peatatud",
+      "syncNow": "Kontrolli kohe",
+      "syncing": "Postkasti kontrollimine…",
+      "neverSynced": "Pole veel kontrollitud.",
+      "saved": "Postkast salvestatud",
+      "added": "Postkast lisatud",
+      "firstSyncRunning": "Esimene kontroll juba käib.",
+      "removed": "Postkast eemaldatud",
+      "delete": {
+        "title": "Kas eemaldada postkast?",
+        "text": "Postkasti „{{name}}“ enam ei kontrollita. Juba imporditud dokumendid jäävad alles."
+      },
+      "dialog": {
+        "editTitle": "Postkasti muutmine",
+        "description": "Juurdepääsuandmed saad oma e-posti teenusepakkujalt. Parool salvestatakse krüptitult.",
+        "name": "Nimi",
+        "nameHint": "Vabalt valitav, nt „Skanner“ või „Arved“",
+        "namePlaceholder": "Skanner",
+        "host": "IMAP-server",
+        "port": "Port",
+        "security": "Krüptimine",
+        "securityNone": "Puudub",
+        "securityNoneWarning": "Ilma krüptimiseta edastatakse kasutajanimi ja parool lihttekstina.",
+        "passwordKeepHint": "Jäta tühjaks, et säilitada salvestatud parool",
+        "folder": "Kaust",
+        "folderHint": "Tavaliselt {{folder}} (sisendkaust)",
+        "since": "Ainult e-kirjad alates",
+        "sinceHint": "Valikuline – vanemad e-kirjad jäetakse vahele",
+        "enabled": "Kontrolli automaatselt",
+        "enabledHint": "Postkastist otsitakse määratud intervalliga uusi manuseid.",
+        "filter": {
+          "title": "Filter",
+          "intro": "Töödeldakse ainult e-kirju, mis vastavad kõigile tingimustele. Üks termin rea kohta; suur- ja väiketähtedel pole vahet ning piisab osast tekstist. Tühjad väljad ei piira midagi.",
+          "subjectIncludes": "Teema sisaldab ühte neist terminitest",
+          "subjectExcludes": "Teema ei sisalda ühtegi neist terminitest",
+          "senderIncludes": "Saatja sisaldab ühte neist terminitest",
+          "senderExcludes": "Saatja ei sisalda ühtegi neist terminitest",
+          "senderHint": "Nimi või aadress, nt „@example.com“",
+          "newOnly": "Filter kehtib e-kirjadele, mis saabuvad pärast viimast kontrolli; juba kontrollitud e-kirju uuesti ei töödelda."
+        },
+        "interval": "Kontrollimise intervall minutites",
+        "intervalHint": "Jäta tühjaks, et kasutada üldist intervalli (praegu {{interval}}).",
+        "areaHint": "Imporditud dokumendid lähevad sellesse valdkonda."
+      },
+      "filterActive": "Filter on aktiivne",
+      "schedule": "Kontroll iga {{interval}} järel · järgmine {{when}}",
+      "scheduleSoon": "Kontroll iga {{interval}} järel · järgmine peagi"
+    },
+    "import": {
+      "title": "Ajakava ja impordikaust",
+      "navHint": "Kontrollimisintervall ja jälgitav kaust",
+      "intro": "Määrab, kui sageli rakendus uusi dokumente otsib – postkastidest ja impordikaustast.",
+      "saved": "Seaded salvestatud",
+      "interval": {
+        "title": "Kontrollimisintervall",
+        "text": "Kui sageli rakendus kontrollib impordikausta ja kõiki ilma oma intervallita postkaste uute dokumentide suhtes.",
+        "label": "Iga … minuti järel",
+        "nextRun": "Järgmine automaatne kontroll {{when}}."
+      },
+      "folder": {
+        "title": "Impordikaust",
+        "text": "Serveris asuv kaust, mida jälgitakse uute PDF-failide, fotode (JPG, PNG, HEIC) ja e-arvete (XML) leidmiseks – näiteks võrguskanneri sihtkaust. Otsitakse ka alamkaustadest.",
+        "enable": "Jälgi impordikausta",
+        "path": "Tee serveris",
+        "pathHint": "Absoluutne tee. Dockeri konteineris on see ühendatud kaust, tavaliselt {{path}}.",
+        "afterImport": "Pärast importimist",
+        "keep": "Jäta fail oma kohale",
+        "move": "Teisalda kausta „{{folder}}“",
+        "keepHint": "Failid jäävad muutmata. Rakendus peab meeles, mille ta on juba importinud.",
+        "moveHint": "Imporditud failid teisaldatakse alamkausta „{{folder}}“ – nii püsib impordikaust korras.",
+        "scanning": "Kausta kontrollimine…",
+        "neverScanned": "Pole veel kontrollitud.",
+        "scanNow": "Kontrolli kohe",
+        "scanStarted": "Impordikausta kontrollitakse.",
+        "areaHint": "Kaustast tulevad dokumendid lähevad sellesse valdkonda."
+      }
+    },
+    "ai": {
+      "title": "TI",
+      "navHint": "LLM-server, mudel ja tekstituvastus",
+      "intro": "Tehisintellekt (TI) loeb iga uut PDF-i, teeb sellest kokkuvõtte, määrab dokumendiliigi ja märksõnad ning toob välja põhiandmed, näiteks summad ja tähtajad.",
+      "configured": "Seadistatud",
+      "notConfigured": "Seadistamata",
+      "saved": "TI-seaded salvestatud",
+      "server": {
+        "title": "LLM-server",
+        "provider": "Teenusepakkuja",
+        "baseUrl": "Serveri aadress",
+        "model": "Mudel",
+        "modelPlaceholder": "Mudeli ID",
+        "compatibilityMode": "Ühilduvusrežiim kohalike mudelite jaoks",
+        "compatibilityModeHint": "Serveritele, mis kasutavad küll Anthropicu liidest, kuid ei toeta PDF-sisendit ega struktureeritud väljundeid: dokument saadetakse mudelile tekstina või skannide puhul lehekülgede piltidena. Claude API puhul jäta välja lülitatuks.",
+        "testIncomplete": "Seaded pole veel täielikud"
+      },
+      "privacy": {
+        "title": "Teenusepakkuja {{provider}} kasutamisel lahkuvad sinu dokumendid sellest arvutist",
+        "text": "Analüüsimiseks edastatakse iga PDF-i sisu interneti kaudu teenusepakkuja {{provider}} serveritesse ja töödeldakse seal – sealhulgas arved, lepingud, arstikirjad ja ametlik kirjavahetus.",
+        "recommendation": "<emphasis>Soovitus:</emphasis> kasuta kohalikku TI-d. <lmStudio>LM Studio</lmStudio> või oma võrgus asuva <compatible>OpenAI-ga ühilduva serveri</compatible> abil jääb kogu sisu sinu juurde."
+      },
+      "providers": {
+        "ANTHROPIC": {
+          "urlHint": "Anthropicu Claude API. Muuda ainult siis, kui selle ees on sinu oma lüüs.",
+          "modelHint": "Soovitatav valik on Claude Opus 5.5; Sonnet ja Haiku on kiiremad ja odavamad."
+        },
+        "OPENAI": {
+          "urlHint": "OpenAI API. Muuda ainult siis, kui selle ees on sinu oma lüüs.",
+          "modelHint": "Mudeli ID nii, nagu OpenAI seda nimetab. Pärast võtme salvestamist ilmuvad siia saadaolevad mudelid."
+        },
+        "MOONSHOT": {
+          "urlHint": "Moonshot AI (Kimi) API. Hiina platvormi kontode jaoks: {{url}}",
+          "modelHint": "Mudeli ID nii, nagu Moonshot seda nimetab. Pärast võtme salvestamist ilmuvad siia saadaolevad mudelid."
+        },
+        "LM_STUDIO": {
+          "urlHint": "LM Studio kohalik server (käivita see LM Studios jaotises „Developer“). Kui AIDocuments töötab Dockeris: {{url}}",
+          "modelHint": "LM Studios laaditud mudeli ID. Skannide jaoks on vaja pildisisendiga mudelit, analüüsiks tööriistade kasutamist (Tool Use) toetavat mudelit."
+        },
+        "OPENAI_COMPATIBLE": {
+          "urlHint": "OpenAI liidest kasutava serveri aadress – tavaliselt lõpeb see osaga /v1, nt {{url}}",
+          "modelHint": "Mudeli ID nii, nagu server seda nimetab. Pärast salvestamist ilmuvad siia serveri pakutavad mudelid."
+        }
+      },
+      "apiKey": {
+        "label": "API-võti",
+        "labelOptional": "API-võti (valikuline)",
+        "placeholderStored": "{{mask}} (salvestatud)",
+        "placeholderPreset": "{{mask}} (eelseadistatud)",
+        "placeholderNotNeeded": "pole vaja",
+        "placeholderIfRequired": "ainult siis, kui server seda nõuab",
+        "hintShown": "Eelseadistatud serveri konfiguratsioonis.",
+        "hintRemoving": "Salvestatud võti eemaldatakse salvestamisel.",
+        "hintStored": "Võti on salvestatud krüptitult. Jäta tühjaks, et see säilitada – <remove>eemalda võti</remove>",
+        "hintEnvironment": "Võti pärineb praegu serveri konfiguratsioonist (keskkonnamuutujast või konfiguratsioonifailist). Siia sisestatud võti on ülimuslik.",
+        "hintPreset": "Selle teenusepakkuja võti on serveri konfiguratsioonis eelseadistatud. Jäta tühjaks, et seda kasutada.",
+        "hintDiscardedOnSwitch": "Seni salvestatud võti kuulub teenusepakkujale {{previous}} ja see eemaldatakse vahetamisel.",
+        "hintPresetOtherProvider": "Eelseadistatud võti kehtib ainult teenusepakkuja {{previous}} puhul. Teenusepakkuja {{provider}} jaoks sisesta eraldi võti.",
+        "hintRequired": "Salvestatakse krüptitult ja seda ei kuvata enam kunagi.",
+        "hintLocal": "Kohalikud serverid tavaliselt võtit ei vaja."
+      },
+      "analysis": {
+        "title": "Analüüs",
+        "effort": "Põhjalikkus",
+        "effortLevels": {
+          "low": "Kiire",
+          "medium": "Tasakaalustatud",
+          "high": "Põhjalik"
+        },
+        "effortHint": "Põhjalikum tähendab hoolikamaid tulemusi, kuid on dokumendi kohta aeglasem ja kallim.",
+        "outputLanguage": "Tulemuste keel",
+        "outputLanguageHint": "Selles keeles kirjutab TI pealkirja, kokkuvõtte ja märksõnad.",
+        "ocr": "Skannide tekstituvastus",
+        "ocrHint": "Rakendus laseb TI-l tekstikihita skannitud PDF-id transkribeerida – alles siis leiab neid täistekstiotsinguga. Iga skann võtab rohkem aega ja maksab rohkem.",
+        "quickOcrFirst": "Esmalt kiire tekstituvastus, seejärel täpsustamine TI-ga",
+        "quickOcrFirstHint": "Uued skannid loeb esmalt sisseehitatud tekstituvastus (Tesseract) – mõne sekundi pärast saab neist otsida. Seejärel lisab TI selle teksti põhjal pealkirja, kokkuvõtte ja märksõnad."
+      },
+      "unanalyzed_one": "{{count, number}} dokument on TI-ga veel analüüsimata.",
+      "unanalyzed_other": "{{count, number}} dokumenti on TI-ga veel analüüsimata.",
+      "analyzeNow": "Analüüsi kohe",
+      "analysisStarted_one": "Nüüd analüüsitakse {{count, number}} dokumenti.",
+      "analysisStarted_other": "Nüüd analüüsitakse {{count, number}} dokumenti."
+    },
+    "users": {
+      "title": "Kasutajad",
+      "navHint": "Kontod ja rollid",
+      "intro": "Iga inimene logib sisse oma kontoga. Administraatorid haldavad rakendust, kasutajad töötavad dokumentidega.",
+      "add": "Loo kasutaja",
+      "you": "Sina",
+      "disabled": "Keelatud",
+      "lastLogin": "Viimati sisse logitud {{when}}",
+      "neverLoggedIn": "Pole kunagi sisse loginud",
+      "editUser": "Muuda kasutajat {{name}}",
+      "deleteUser": "Kustuta kasutaja {{name}}",
+      "saved": "Kasutaja salvestatud",
+      "created": "Kasutaja loodud",
+      "deleted": "Kasutaja kustutatud",
+      "delete": {
+        "title": "Kas kustutada kasutaja?",
+        "text": "Konto „{{name}}“ kustutatakse ja logitakse kohe välja. Dokumendid jäävad alles."
+      },
+      "dialog": {
+        "selfNotice": "See on sinu enda konto. Pärast salvestamist pead uuesti sisse logima.",
+        "passwordKeepHint": "Jäta tühjaks, et praegune parool säiliks. Muidu vähemalt 8 märki.",
+        "role": "Roll",
+        "roleHints": {
+          "ADMIN": "Võib teha kõike – sealhulgas muuta seadeid, hallata kasutajaid ja kustutada dokumente.",
+          "USER": "Võib dokumente vaadata, otsida ja üles laadida ning nende andmeid muuta."
+        },
+        "active": "Konto on aktiivne",
+        "activeHint": "Keelatud kontoga ei saa sisse logida; aktiivsed seansid lõpevad kohe.",
+        "create": "Loo"
+      },
+      "twoFactor": "2FA",
+      "resetTwoFactor": "Lähtesta kaheastmeline autentimine",
+      "resetTwoFactorHint": "Selle konto jaoks on kaheastmeline autentimine sees.",
+      "resetTwoFactorText": "{{name}} logib seejärel sisse ainult parooliga ja saab kaheastmelise autentimise uuesti seadistada – näiteks pärast telefoni kaotamist.",
+      "resetTwoFactorConfirm": "Lähtesta",
+      "twoFactorReset": "Kaheastmeline autentimine lähtestatud"
+    },
+    "areas": {
+      "title": "Valdkonnad",
+      "navHint": "Kes milliseid dokumente näeb",
+      "intro": "Iga dokument kuulub täpselt ühte valdkonda. Kasutajad näevad ainult nende valdkondade dokumente, mille liikmed nad on, ning kõigile avatud valdkondade dokumente.",
+      "add": "Lisa valdkond",
+      "everyone": "Kõigile",
+      "restricted": "Piiratud",
+      "visibleForAll": "nähtav kõigile sisseloginutele",
+      "members": "Liikmed: {{names}}",
+      "adminsOnly": "ainult administraatorid",
+      "adminHint": "Administraatorid näevad kõiki valdkondi ka siis, kui nad pole nende liikmed.",
+      "edit": "Muuda valdkonda {{name}}",
+      "saved": "Valdkond salvestatud",
+      "created": "Valdkond loodud",
+      "deleted": "Valdkond kustutatud",
+      "delete": {
+        "label": "Kustuta valdkond {{name}}",
+        "title": "Kas kustutada valdkond?",
+        "text": "Valdkond „{{name}}“ kustutatakse. See on võimalik ainult siis, kui seda ei kasuta ükski dokument, postkast ega impordikaust."
+      },
+      "dialog": {
+        "name": "Nimi",
+        "namePlaceholder": "nt Raamatupidamine",
+        "generalNameHint": "Jäta tühjaks, siis on valdkonna nimi igas keeles „Üldine“.",
+        "everyone": "Nähtav kõigile",
+        "everyoneHint": "Selle valdkonna dokumente näevad kõik sisseloginud kasutajad.",
+        "members": "Liikmed",
+        "membersHint": "Selle valdkonna dokumente näevad ainult liikmed ja administraatorid. Määra iga liikme jaoks, kas ta võib ainult lugeda, ka muuta või lisaks kustutada.",
+        "noUsers": "Administraatori rollita kasutajaid veel pole.",
+        "create": "Loo",
+        "everyoneAccess": "Kõigi õigus",
+        "accessOf": "Õigus: {{name}}",
+        "membersHintEveryone": "Selle valdkonna dokumente näevad kõik. Lisa siia liikmeid, kui neil peab olema rohkem õigusi kui teistel."
+      },
+      "memberWithAccess": "{{name}} ({{access}})"
+    },
+    "retention": {
+      "title": "Säilitamine",
+      "navHint": "Tähtajad ja kustutuslukk",
+      "intro": "Määra, kui kaua tuleb teatud liiki dokumente säilitada – näiteks arveid kümme aastat. Tähtaega arvestatakse selle aasta lõpust, millest dokument pärineb. Seni ei saa keegi seda kustutada.",
+      "permanent": "Lukku ei saa eemaldada – isegi mitte administraatorid. Kui reeglit lühendatakse või see kustutatakse või muutub dokumendi liik, jääb juba määratud tähtaeg kehtima.",
+      "add": "Lisa reegel",
+      "years_one": "{{count, number}} aasta",
+      "years_other": "{{count, number}} aastat",
+      "edit": "Muuda reeglit: {{category}}",
+      "saved": "Reegel salvestatud",
+      "created": "Reegel loodud",
+      "deleted": "Reegel kustutatud",
+      "emptyTitle": "Säilitusreegleid veel pole",
+      "emptyText": "Ilma reeglita saab dokumente igal ajal kustutada.",
+      "delete": {
+        "label": "Kustuta reegel: {{category}}",
+        "title": "Kas kustutada reegel?",
+        "text": "Liigi „{{category}}“ uued dokumendid ei saa enam tähtaega. Juba lukustatud dokumendid jäävad lukustatuks oma tähtaja lõpuni."
+      },
+      "dialog": {
+        "categoryHint": "Nii, nagu see on dokumendil märgitud; suur- ja väiketähtedel pole vahet.",
+        "years": "Säilitustähtaeg aastates",
+        "yearsHint": "Arvestatakse dokumendi kuupäeva aasta lõpust (kuupäeva puudumisel lisamise päevast).",
+        "shorterHint": "Lühem tähtaeg kehtib ainult dokumentidele, millel veel tähtaega pole. Juba lukustatud jäävad lukustatuks oma senise tähtaja lõpuni.",
+        "create": "Loo"
+      }
+    },
+    "mailOut": {
+      "title": "E-kirjade saatmine",
+      "navHint": "Teavitused e-postiga",
+      "intro": "Selle SMTP-serveri kaudu saadab rakendus teavitusi meeldetuletuste kohta, mille tähtaeg on käes – iga meeldetuletuse kohta ühe korra, koondatuna ühte e-kirja inimese kohta. Saaja on see, kes meeldetuletusega tegeleb ja on kasutajamenüüs oma aadressi sisestanud.",
+      "enabled": "Saada teavitusi e-postiga",
+      "enabledHint": "Väljalülitatuna on meeldetuletused näha ainult rakenduses.",
+      "host": "SMTP-server",
+      "port": "Port",
+      "security": "Krüptimine",
+      "unencrypted": "Puudub",
+      "usernameHint": "Jäta tühjaks, kui server sisselogimist ei nõua.",
+      "passwordKeepHint": "Jäta tühjaks, et säilitada salvestatud parool.",
+      "from": "Saatja aadress",
+      "fromHint": "Server peab seda sinu kontol lubama.",
+      "appUrl": "Rakenduse aadress",
+      "appUrlHint": "E-kirjades olevate linkide jaoks, nt https://docs.example.com. Tühi = linke pole.",
+      "digestHour": "Saatmine",
+      "fromHour": "alates {{hour}}",
+      "saved": "E-kirjade saatmise seaded salvestatud",
+      "test": "Testsõnum aadressile {{address}}",
+      "testNeedsAddress": "Testsõnumi jaoks sisesta kasutajamenüüs oma e-posti aadress.",
+      "testSavedHint": "Test kasutab salvestatud seadeid – salvesta palun enne."
+    },
+    "backup": {
+      "title": "Varundus ja import",
+      "navHint": "Varunda kõik korraga, impordi eksporte",
+      "intro": "Varukoopia sisaldab kõike, mida on vaja AIDocumentsi täpselt praegusel kujul taastamiseks. Import toob dokumendid üle teise paigalduse ekspordist – koos nende andmetega.",
+      "backupTitle": "Varukoopia ühe klõpsuga",
+      "backupText": "ZIP-fail andmebaasi, kõigi dokumentide koos varasemate versioonidega, eelvaatepiltide ja salvestatud paroolide võtmega. Rakendus töötab samal ajal edasi.",
+      "size": "Maht",
+      "sizeValue_one": "umbes {{size}} {{count, number}} failis",
+      "sizeValue_other": "umbes {{size}} {{count, number}} failis",
+      "last": "Viimane varukoopia",
+      "never": "pole kunagi tehtud",
+      "keyWarning": "Varukoopia ei ole krüptitud ja sisaldab salvestatud paroolide võtit (postkastid, TI, kaheastmeline autentimine). Hoia seda sama turvaliselt kui dokumente endid.",
+      "restore": "Taastamiseks peata AIDocuments, paki ZIP-faili sisu lahti tühja andmekausta ja käivita rakendus uuesti. Juhend on ZIP-failis (README.txt).",
+      "encryption": {
+        "label": "Krüptimine",
+        "configured": "Varukoopiate parooliga .env-failist",
+        "own": "Oma parooliga",
+        "none": "Krüptimata",
+        "password": "Parool",
+        "passwordHint": "Vähemalt {{min}} märki. Parooli ei salvestata kuhugi – ilma selleta ei saa varukoopiat enam avada.",
+        "repeat": "Korda parooli",
+        "mismatch": "Paroolid ei kattu.",
+        "configuredNote": "ZIP-fail krüptitakse AES-256 abil parooliga muutujast AIDOCS_BACKUP_PASSWORD. Hoia parooli ka väljaspool serverit, näiteks paroolihalduris – kui server rikki läheb, on seda taastamiseks vaja.",
+        "ownNote": "ZIP-fail krüptitakse AES-256 abil. Hoia parooli turvalises kohas, näiteks paroolihalduris.",
+        "openWith": "Seda saab avada programmiga 7-Zip (Windows, Linux), Keka või The Unarchiver (macOS) – mitte aga Windowsi või macOS-i sisseehitatud lahtipakkimisega."
+      },
+      "download": "Laadi varukoopia alla",
+      "started": "Varukoopiat laaditakse alla.",
+      "externalDatabase": "Varukoopia ühe klõpsuga on saadaval ainult sisseehitatud andmebaasiga. MariaDB puhul varunda andmebaas selle enda tööriistadega (nt mariadb-dump) ja lisaks andmekaust.",
+      "importTitle": "Impordi eksport",
+      "importText": "Dokumendiloendi funktsiooniga „Ekspordi“ loodud ZIP-fail – ka teisest paigaldusest. Pealkiri, dokumendiliik, märksõnad ja muud andmed säilivad; TI ei loe dokumente uuesti. Juba olemasolevad failid jäetakse vahele.",
+      "file": "ZIP-fail",
+      "areaHint": "Dokumendid lähevad siia – või ainult need, mille valdkonda siin pole.",
+      "matchAreas": "Paiguta samanimelistesse valdkondadesse",
+      "matchAreasHint": "Kui siin on valdkond, mille nimi on sama mis ekspordis, lähevad dokumendid sinna.",
+      "import": "Impordi",
+      "importing": "Importimine…",
+      "result": "Imporditud: {{imported, number}} · juba olemas: {{duplicates, number}} · importimata: {{failed, number}}",
+      "auto": {
+        "title": "Automaatne varundus",
+        "text": "Kord päevas salvestab AIDocuments täieliku varukoopia ZIP-failina kausta ja jätab alles uusimad. Kõige parem on, kui kaust asub teisel kettal või võrgukettal – muidu kaovad andmetega ketta rikke korral ka varukoopiad.",
+        "enable": "Varunda iga päev automaatselt",
+        "hour": "Kellaaeg",
+        "keep": "Säilita",
+        "keepHint": "Varukoopiate arv; vanemad kustutatakse.",
+        "directory": "Kaust",
+        "directoryHint": "Täielik tee serveris. Vaikekausta kasutamiseks jäta tühjaks. Dockeri konteineris peab kaust olema ühendatud.",
+        "warnAfterDays": "Hoiata pärast (päeva)",
+        "warnAfterDaysHint": "Teade dokumendiloendis, kui nii kaua pole varundatud – ei käsitsi ega automaatselt. 0 = ära hoiata kunagi.",
+        "lastRun": "Viimane käivitus",
+        "nextRun": "Järgmine käivitus",
+        "running": "Varundamine käib…",
+        "ok": "õnnestus, {{when}}",
+        "failed": "ebaõnnestus, {{when}}",
+        "stored_one": "{{count, number}} varukoopia kaustas {{directory}}",
+        "stored_other": "{{count, number}} varukoopiat kaustas {{directory}}",
+        "runNow": "Varunda kohe",
+        "saveFirst": "Salvesta esmalt muudatused.",
+        "runStarted": "Varundamine käib taustal.",
+        "done": "Varukoopia salvestatud.",
+        "saved": "Seaded salvestatud.",
+        "externalDatabase": "Automaatne varundus on saadaval ainult sisseehitatud andmebaasiga. MariaDB puhul varunda andmebaas selle enda tööriistadega (nt igal ööl käivitatava mariadb-dump-käsuga) ja lisaks andmekaust.",
+        "encrypted": "Varukoopiad krüptitakse AES-256 abil varukoopiate parooliga .env-failist (AIDOCS_BACKUP_PASSWORD).",
+        "notEncrypted": "Varukoopiaid ei krüptita. Krüptimiseks määra .env-failis AIDOCS_BACKUP_PASSWORD ja käivita AIDocuments uuesti."
+      }
+    },
+    "license": {
+      "title": "Litsents",
+      "navHint": "Kasutusviis ja aktiveerimiskood"
+    }
+  },
+  "history": {
+    "nav": "Ajalugu",
+    "title": "Ajalugu",
+    "subtitle": "Mis su dokumentidega on juhtunud – uusimad kirjed eespool.",
+    "empty": "Kirjeid veel pole.",
+    "actions": {
+      "IMPORTED": "Imporditud",
+      "EDITED": "Muudetud",
+      "DELETED": "Kustutatud"
+    },
+    "changes": {
+      "DETAILS": "Andmed muudetud",
+      "FILE": "PDF muudetud",
+      "ORIGINAL_RESTORED": "Originaal taastatud",
+      "DUPLICATE": "duplikaadina",
+      "VERSION_RESTORED": "Versioon taastatud"
+    },
+    "by": "kasutaja {{user}}",
+    "automatic": "automaatselt",
+    "more": "Laadi veel",
+    "undo": "Võta tagasi",
+    "undone": "Tagasi võetud"
+  },
+  "duplicates": {
+    "title": "Võimalik duplikaat",
+    "subtitle": "Kahe dokumendi sisu kattub. Jäta üks alles ja kustuta teine – või märgi, et need pole duplikaadid.",
+    "older": "Saabus varem",
+    "newer": "Saabus hiljem",
+    "deleteThis": "Kustuta see",
+    "compare": "Võrdle kõrvuti"
+  },
+  "twoFactor": {
+    "title": "Kaheastmeline autentimine",
+    "on": "Sees",
+    "off": "Väljas",
+    "intro": "Kaitse oma kontot teise teguriga: sisselogimisel sisestad siis ka koodi oma telefoni autentimisrakendusest (nt Google Authenticator, Microsoft Authenticator, 1Password, Aegis).",
+    "enable": "Seadista",
+    "scan": "Skanni QR-kood autentimisrakendusega või sisesta võti käsitsi. Seejärel sisesta rakenduse kood ja oma parool.",
+    "qrAlt": "QR-kood autentimisrakenduse jaoks",
+    "secret": "Võti",
+    "confirmCode": "Rakenduse kood",
+    "activate": "Aktiveeri",
+    "recoveryTitle": "Taastekoodid",
+    "recoveryText": "Hoia need taastekoodid turvalises kohas. Iga kood töötab üks kord, kui sa ei saa rakendust kasutada – näiteks kui telefon kaob. Neid näidatakse ainult praegu.",
+    "download": "Salvesta failina",
+    "done": "Valmis",
+    "enabled": "Kaheastmeline autentimine on sees",
+    "disabled": "Kaheastmeline autentimine on välja lülitatud",
+    "disableHint": "Väljalülitamiseks sisesta rakenduse kehtiv kood (või taastekood) ja oma parool.",
+    "disable": "Lülita välja",
+    "recoveryLeft": "Kasutamata taastekoode: {{count}}",
+    "adminCannotDisable": "Administraatorina ei saa sa kaheastmelist autentimist välja lülitada."
+  },
+  "confirmCode": {
+    "title": "Kinnita muudatus",
+    "text": "Kontode, postkastide ja seadete muutmiseks on vaja autentimisrakenduse kehtivat koodi. Kinnitus kehtib 10 minutit.",
+    "submit": "Kinnita",
+    "passkey": "Kinnita pääsuvõtmega"
+  },
+  "share": {
+    "button": "Jaga",
+    "title": "Jaga dokumenti",
+    "intro": "Loob lingi, millega kontota inimene saab avada just selle dokumendi.",
+    "recipient": "Kellega jagad?",
+    "recipientHint": "Inimese nimi – et hiljem näeksid, kellele lingi andsid.",
+    "permission": "Kas see inimene tohib dokumenti muuta?",
+    "viewOnly": "Ainult vaatamine",
+    "canEdit": "Tohib muuta",
+    "viewHint": "Inimene saab PDF-i vaadata, printida ja alla laadida.",
+    "editHint": "Inimene saab PDF-i ka märgistada, sinna kirjutada, allkirjastada ja salvestada. Iga salvestus on uus versioon; pealkiri, märksõnad ja muud andmed jäävad peidetuks.",
+    "validity": "Kehtib",
+    "unlimited": "Piiramatult",
+    "create": "Loo link",
+    "link": "Link",
+    "linkHint": "Igaüks, kellel see link on, saab dokumendi avada – anna see ainult inimesele {{name}}. Saad selle igal ajal dokumendivaates tühistada.",
+    "copy": "Kopeeri link",
+    "copied": "Link kopeeritud",
+    "listTitle": "Väliselt jagatud",
+    "expired": "aegunud",
+    "validUntil": "kehtib kuni {{date}}",
+    "noExpiry": "tähtajatu",
+    "lastOpened": "viimati avatud {{when}} (vaatamisi: {{views}})",
+    "neverOpened": "pole veel avatud",
+    "revoke": "Tühista link",
+    "revokeTitle": "Kas tühistada inimese {{name}} link?",
+    "revokeText": "Link lakkab kohe töötamast. Koopiad, mille inimene on juba alla laadinud, jäävad talle.",
+    "revoked": "Link tühistatud",
+    "page": {
+      "for": "Jagatud: {{name}}",
+      "invalid": "See link on vigane või aegunud või dokument on kustutatud. Pöördu inimese poole, kes selle sulle andis."
+    }
+  },
+  "areas": {
+    "general": "Üldine",
+    "unknown": "Muu valdkond",
+    "label": "Valdkond",
+    "target": "Sihtvaldkond",
+    "access": {
+      "READ": "Ainult lugemine",
+      "EDIT": "Lugemine ja muutmine",
+      "DELETE": "Muutmine ja kustutamine"
+    }
+  },
+  "reminders": {
+    "title": "Meeldetuletused",
+    "cardTitle": "Meeldetuletus",
+    "add": "Lisa meeldetuletus",
+    "edit": "Muuda meeldetuletust",
+    "create": "Loo",
+    "created": "Meeldetuletus lisatud",
+    "saved": "Meeldetuletus salvestatud",
+    "deleted": "Meeldetuletus kustutatud",
+    "markedDone": "Tehtud",
+    "dueDate": "Tähtaeg",
+    "note": "Märkus",
+    "notePlaceholder": "nt kontrolli makset",
+    "assignee": "Kes sellega tegeleb?",
+    "assigneeHint": "See inimene näeb meeldetuletust jaotises „Minu“ ja saab teavituse e-postiga. Valida saab kõigi seast, kes dokumenti näevad.",
+    "me": "{{name}} (mina)",
+    "assignedTo": "kellele: {{name}}",
+    "doneBy": "tegi {{name}}",
+    "markDone": "Märgi tehtuks",
+    "reopen": "Ava uuesti",
+    "delete": {
+      "label": "Kustuta meeldetuletus",
+      "title": "Kas kustutada meeldetuletus?",
+      "text": "Meeldetuletus eemaldatakse. Dokument jääb muutmata."
+    },
+    "accept": "Lisa",
+    "dismiss": "Loobu soovitusest",
+    "suggestionsHint": "TI leidis sellest dokumendist tähtaegu:",
+    "none": "Avatud meeldetuletusi pole.",
+    "showDone_one": "Näita {{count, number}} tehtud meeldetuletust",
+    "showDone_other": "Näita {{count, number}} tehtud meeldetuletust",
+    "hideDone": "Peida tehtud",
+    "scope": {
+      "label": "Millised meeldetuletused",
+      "mine": "Minu",
+      "all": "Kõik"
+    },
+    "dueTitle": "Tähtaeg käes",
+    "nothingDue": "Täna pole ühegi meeldetuletuse tähtaeg käes.",
+    "upcomingTitle": "Peagi",
+    "suggestionsTitle": "Soovitatud tähtajad",
+    "suggestionsPageHint": "Järgmise kuue kuu tähtajad, mille TI dokumentidest leidis. Lisa need meeldetuletusena või loobu neist.",
+    "emptyTitle": "Meeldetuletusi pole",
+    "emptyText": "Lisa dokumendile meeldetuletus – või võta üle mõni TI soovitatud tähtaeg.",
+    "repeat": {
+      "label": "Korda",
+      "hint": "Kui märgid meeldetuletuse tehtuks, luuakse järgmine sama vahega.",
+      "none": "Ühekordne",
+      "m1": "Iga kuu",
+      "m3": "Kord kvartalis",
+      "m6": "Iga poole aasta tagant",
+      "m12": "Kord aastas",
+      "m24": "Iga kahe aasta tagant",
+      "months_one": "Iga kuu",
+      "months_other": "Iga {{count}} kuu tagant"
+    },
+    "fromContract": "lepingust"
+  },
+  "pages": {
+    "button": "Leheküljed",
+    "title": "Muuda lehekülgi",
+    "intro": "Lohista lehekülgi või liiguta neid nooltega, pööra või eemalda neid. Salvestamisel luuakse uus versioon – eelmine säilib.",
+    "page": "Lehekülg {{number}}",
+    "wasPage": "varem {{number}}",
+    "moveLeft": "Ettepoole",
+    "moveRight": "Tahapoole",
+    "rotate": "Pööra 90°",
+    "remove": "Eemalda lehekülg",
+    "keep": "Jäta lehekülg alles",
+    "noneLeft": "Alles peab jääma vähemalt üks lehekülg.",
+    "saveFirst": "Salvesta esmalt muudatused",
+    "saved": "Leheküljed salvestatud",
+    "split": {
+      "here": "Siit alates eraldi dokument",
+      "title": "Kas jagada dokument?",
+      "text": "Lehekülg {{page}} ja kõik järgnevad leheküljed muutuvad samas valdkonnas eraldi dokumendiks. Seda loetakse ja liigitatakse nagu äsja saabunud dokumenti; sellesse dokumenti jäävad eelnevad leheküljed.",
+      "confirm": "Jaga",
+      "done": "Dokument jagatud",
+      "open": "Ava uus dokument"
+    },
+    "merge": {
+      "button": "Liida dokumente",
+      "title": "Liida dokumente",
+      "intro": "Valitud dokumentide leheküljed lisatakse selles järjekorras dokumendi „{{title}}“ lõppu.",
+      "search": "Otsi dokumente…",
+      "none": "Sobivaid dokumente pole.",
+      "noDeleteRight": "Sul pole õigust seda kustutada – seega ei saa sa seda ka liita.",
+      "hint": "Liidetud dokumendid viiakse seejärel prügikasti; ajaloost saab neid 30 päeva jooksul taastada.",
+      "confirm_one": "Liida {{count}} dokument",
+      "confirm_other": "Liida {{count}} dokumenti",
+      "done_one": "{{count}} dokument liidetud",
+      "done_other": "{{count}} dokumenti liidetud"
+    }
+  },
+  "contracts": {
+    "nav": "Lepingud",
+    "title": "Lepingud",
+    "pageIntro": "Kõigi sulle nähtavate lepingute kehtivusajad ja etteteatamisajad – eespool need, millega on peagi vaja midagi teha.",
+    "scope": {
+      "label": "Näita",
+      "running": "Kehtivad",
+      "all": "Kõik"
+    },
+    "emptyTitle": "Lepinguid pole veel lisatud",
+    "emptyText": "Ava dokument, näiteks elektri- või mobiilsideleping, ja sisesta seal kehtivusaeg ja etteteatamisaeg. Siis ilmub aegsasti enne tähtaega meeldetuletus.",
+    "cardTitle": "Leping",
+    "none": "Kas see on leping? Kui sisestad kehtivusaja ja etteteatamisaja, tuletab AIDocuments sulle ülesütlemist aegsasti meelde.",
+    "add": "Lisa lepinguna",
+    "edit": "Muuda lepingut",
+    "intro": "Kehtivusaja lõpust ja etteteatamisajast tuleneb kuupäev, milleks leping tuleb üles öelda. Enne seda ilmub meeldetuletus; kui lepingut kehtivusaja jooksul üles ei öelda, pikeneb see automaatselt.",
+    "saved": "Leping salvestatud",
+    "removed": "Lepingu andmed eemaldatud",
+    "remove": {
+      "label": "Eemalda lepingu andmed",
+      "title": "Kas eemaldada lepingu andmed?",
+      "text": "Kehtivusaeg, etteteatamisaeg ja nendega seotud avatud meeldetuletus eemaldatakse. Dokument ise jääb alles."
+    },
+    "openEnded": "tähtajatu",
+    "months_one": "{{count}} kuu",
+    "months_other": "{{count}} kuud",
+    "amountHint": "nt „49,90 € kuus“",
+    "endDateHint": "Praeguse kehtivusaja lõpp; tühi = tähtajatu",
+    "noticeHint": "Mitu kuud enne kehtivusaja lõppu; tühi = kuni kehtivusaja lõpuni",
+    "renewalHint": "Kui lepingut üles ei öelda, pikeneb see nii mitme kuu võrra; 0 = leping lõpeb",
+    "cancelledHint": "Siis leping enam ei pikene ja meeldetuletusi enam ei tule.",
+    "fields": {
+      "partner": "Lepingupartner",
+      "amount": "Summa",
+      "startDate": "Lepingu algus",
+      "endDate": "Kehtib kuni",
+      "notice": "Etteteatamisaeg (kuud)",
+      "renewal": "Pikenemine (kuud)",
+      "deadline": "Üles öelda hiljemalt",
+      "reminderDays": "Meeldetuletus (päeva enne)",
+      "cancelled": "Üles öeldud"
+    },
+    "status": {
+      "ACTIVE": "Kehtib",
+      "DUE_SOON": "Tähtaeg läheneb",
+      "NOTICE_MISSED": "Tähtaeg möödas",
+      "CANCELLED": "Üles öeldud",
+      "ENDED": "Lõppenud",
+      "OPEN_ENDED": "Tähtajatu"
+    },
+    "row": {
+      "cancelBy": "üles öelda hiljemalt {{date}}",
+      "endsOn": "lõpeb {{date}}",
+      "term": "kehtib kuni {{date}}",
+      "renews_one": "pikeneb {{count}} kuu võrra",
+      "renews_other": "pikeneb {{count}} kuu võrra"
+    }
+  },
+  "passkeys": {
+    "title": "Pääsuvõtmed",
+    "intro": "Pääsuvõtmega logid sisse ilma paroolita – see avatakse sõrmejälje, näotuvastuse või seadme PIN-koodiga. See töötab ainult sellel aadressil; võltsitud sait ei saa seda kasutada.",
+    "none": "Pääsuvõtmeid pole veel lisatud.",
+    "add": "Lisa pääsuvõti",
+    "create": "Loo pääsuvõti",
+    "name": "Nimi",
+    "nameHint": "Et see hiljem ära tunda, nt „Sülearvuti“ või „Paroolihaldur“.",
+    "password": "Sinu parool",
+    "passwordHint": "Kes pääsuvõtme lisab, pääseb edaspidi sisse ilma paroolita – seepärast kinnita see üks kord parooliga.",
+    "added": "Pääsuvõti lisatud",
+    "removed": "Pääsuvõti eemaldatud",
+    "synced": "sünkroonitud",
+    "lastUsed": "viimati kasutatud {{time}}",
+    "created": "lisatud {{time}}, pole veel kasutatud",
+    "unsupported": "See brauser ei saa siin pääsuvõtmeid kasutada. Pääsuvõtmed töötavad ainult HTTPS-i kaudu (või localhostis).",
+    "unsupportedIp": "Pääsuvõtmed töötavad ainult HTTPS-i kaudu ja siis, kui aadressis on nimi – IP-aadressiga mitte.",
+    "remove": {
+      "label": "Eemalda pääsuvõti",
+      "title": "Kas eemaldada pääsuvõti?",
+      "text": "Pääsuvõtmega „{{name}}“ ei saa pärast seda keegi enam sisse logida. See jääb paroolihaldurisse või seadmesse salvestatuks, kuni sa selle sealt kustutad.",
+      "confirm": "Eemalda"
+    }
+  },
+  "documentTypes": {
+    "invoice": "Arve",
+    "quote": "Pakkumine",
+    "order": "Tellimus",
+    "deliveryNote": "Saateleht",
+    "paymentReminder": "Maksemeeldetuletus",
+    "contract": "Leping",
+    "cancellation": "Ülesütlemine",
+    "bankStatement": "Kontoväljavõte",
+    "insurance": "Kindlustus",
+    "tax": "Maks",
+    "payslip": "Palgateatis",
+    "officialLetter": "Ametlik kiri",
+    "certificate": "Tõend",
+    "reference": "Tunnistus",
+    "medicalLetter": "Arsti kiri",
+    "letter": "Kiri",
+    "report": "Aruanne",
+    "manual": "Juhend",
+    "form": "Vorm",
+    "other": "Muu"
+  },
+  "einvoice": {
+    "title": "E-arve",
+    "creditNoteTitle": "Kreeditarve (e-arve)",
+    "amountDue": "Tasuda",
+    "creditAmount": "Kreediteeritud summa",
+    "dueOn": "tähtaeg {{date}}",
+    "exact": "Loetud täpselt XML-failist, ilma TI-ta · {{format}}",
+    "downloadXml": "Laadi alla XML",
+    "copy": "Kopeeri {{label}}",
+    "copied": "{{label}} kopeeritud",
+    "copyFailed": "Siin ei saa kopeerida.",
+    "fields": {
+      "number": "Arve number",
+      "issueDate": "Arve kuupäev",
+      "seller": "Müüja",
+      "buyer": "Ostja",
+      "vatId": "KMKR nr",
+      "buyerReference": "Ostja viide",
+      "allowances": "Allahindlused",
+      "charges": "Lisatasud",
+      "net": "Neto",
+      "tax": "Käibemaks {{rate}}",
+      "gross": "Bruto",
+      "prepaid": "Juba makstud",
+      "reference": "Makse selgitus",
+      "terms": "Maksetingimused"
+    },
+    "lines": {
+      "show_one": "Näita {{count, number}} rida",
+      "show_other": "Näita {{count, number}} rida",
+      "hide": "Peida read",
+      "description": "Kirjeldus",
+      "quantity": "Kogus",
+      "unitPrice": "Ühiku hind",
+      "amount": "Summa"
+    }
+  },
+  "license": {
+    "question": "Kes kasutab AIDocuments’i?",
+    "usage": {
+      "PRIVATE": "Era",
+      "CLUB": "Ühing",
+      "AUTHORITY": "Asutus",
+      "BUSINESS": "Ettevõte"
+    },
+    "free": "tasuta",
+    "needsCode": "aktiveerimiskoodiga",
+    "freeFor": "Tasuta eraisikutele, ühingutele ja avalikele asutustele.",
+    "businessNeedsCode": "Ettevõtted aktiveerivad AIDocuments’i aktiveerimiskoodiga.",
+    "intro": "Anna meile teada, kes AIDocuments’i kasutab. Ettevõtted sisestavad siia oma aktiveerimiskoodi – see nimetab ettevõtte, kellele see on välja antud.",
+    "code": "Aktiveerimiskood",
+    "codeHint": "Algab AIDOCS-iga. Võid selle sisestada ka hiljem jaotises Seaded → Litsents; seni on kõik kasutatav.",
+    "codeLaterHint": "Algab AIDOCS-iga. Ilma koodita on kõik kasutatav; kuvatakse vaid teade.",
+    "codeKeepHint": "Kood on salvestatud. Jäta väli tühjaks, et see alles jätta, või sisesta uus.",
+    "request": "Koodi veel pole? Kirjuta aadressile <mail>{{email}}</mail> – koos ettevõtte nimega, nii nagu see peab koodis olema.",
+    "requestSubject": "Aktiveerimiskood AIDocuments’ile",
+    "removeCode": "Eemalda kood",
+    "saved": "Litsents salvestatud",
+    "licensedTo": "Litsentsi omanik: {{name}}",
+    "validUntil": "kehtib kuni {{date}}",
+    "unlimited": "kehtib tähtajatult",
+    "number": "Litsents nr {{id}}",
+    "expired": "Ettevõtte {{name}} aktiveerimiskood aegus {{date}}.",
+    "storedInvalid": "Salvestatud aktiveerimiskood ei kehti. Sisesta see uuesti.",
+    "missing": "AIDocuments’i kasutab siin ettevõte, kuid see pole veel aktiveeritud. Sisesta aktiveerimiskood.",
+    "missingUser": "See paigaldus pole veel äriliseks kasutuseks aktiveeritud. Pöördu oma administraatori poole.",
+    "freeState": "Tasuta kasutus – {{usage}}.",
+    "unset": "Anna meile teada, kes AIDocuments’i kasutab – see on tasuta eraisikutele, ühingutele ja avalikele asutustele.",
+    "action": "Ava litsents",
+    "sidebarFree": "Tasuta kasutus · {{usage}}",
+    "sidebarUnlicensed": "Pole veel aktiveeritud"
+  }
+}

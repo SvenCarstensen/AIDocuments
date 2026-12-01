@@ -1,0 +1,129 @@
+{
+  "nav": {
+    "documents": "Dokumente",
+    "account": "Konto",
+    "reminders": "Termine"
+  },
+  "server": {
+    "title": "Server verbinden",
+    "subtitle": "Die Adresse, unter der AIDocuments läuft – dieselbe wie im Browser.",
+    "url": "Serveradresse",
+    "urlHint": "Zum Beispiel https://docs.example.com oder http://192.168.1.20:8080 im eigenen Netz.",
+    "connect": "Verbinden",
+    "notFound": "Unter dieser Adresse antwortet kein AIDocuments-Server: {{reason}}",
+    "invalid": "Bitte eine gültige Adresse eingeben, z. B. https://docs.example.com.",
+    "change": "Anderen Server wählen",
+    "current": "Server"
+  },
+  "setup": {
+    "text": "Dieser Server ist noch nicht eingerichtet. Legen Sie das Administratorkonto bitte im Browser an und kommen Sie dann hierher zurück.",
+    "done": "Erledigt – erneut prüfen"
+  },
+  "twoFactor": {
+    "scanMobile": "Auf diesem Gerät: Öffnen Sie den Schlüssel direkt in Ihrer Authenticator-App oder geben Sie ihn dort ein.",
+    "openApp": "In Authenticator-App öffnen"
+  },
+  "theme": {
+    "title": "Darstellung",
+    "system": "Wie das System"
+  },
+  "scan": {
+    "title": "Dokument scannen",
+    "menuHint": "Mit der Kamera, eine oder mehrere Seiten, gerade gerückt",
+    "intro": "Fotografieren Sie das Dokument Seite für Seite. Die App erkennt die Blattränder, rückt jede Seite gerade (Trapezkorrektur) und lädt alle Seiten zusammen als ein Dokument hoch.",
+    "takePhoto": "Seite fotografieren",
+    "takePhotoHint": "Ecken prüfen und bei Bedarf verschieben – dann wird die Seite entzerrt.",
+    "systemScanner": "Automatischer Scanner",
+    "systemScannerHint": "Der Dokumentenscanner des Geräts: erkennt und entzerrt die Seiten selbst.",
+    "fromGallery": "Fotos aus der Mediathek",
+    "corners": "Ecken festlegen",
+    "cornersHint": "Die Blattecken wurden erkannt. Ziehen Sie die Punkte, wenn sie nicht genau sitzen.",
+    "cornersManual": "Ziehen Sie die vier Punkte auf die Ecken des Blattes.",
+    "cornersInvalid": "Die Ecken überkreuzen sich – bitte so anordnen, dass ein Viereck entsteht.",
+    "wholeImage": "Ganzes Bild verwenden",
+    "resetCorners": "Ecken zurücksetzen",
+    "filter": {
+      "color": "Farbe",
+      "gray": "Graustufen",
+      "document": "Dokument"
+    },
+    "accept": "Übernehmen",
+    "acceptNext": "Übernehmen und nächste Seite",
+    "preparing": "Foto wird vorbereitet …",
+    "straightening": "Seite wird entzerrt …",
+    "finishing": "Seiten werden zusammengestellt …",
+    "pages_one": "{{count}} Seite",
+    "pages_other": "{{count}} Seiten",
+    "listHint": "Alle Seiten werden ein Dokument. Zum Umsortieren am Griff ziehen.",
+    "addPage": "Weitere Seite",
+    "upload": "Hochladen",
+    "recrop": "Ecken anpassen",
+    "removeTitle": "Seite entfernen?",
+    "removeText": "Die Seite wird nicht hochgeladen.",
+    "discardTitle": "Scan verwerfen?",
+    "discardText_one": "Die gescannte Seite wird nicht hochgeladen.",
+    "discardText_other": "Die {{count}} gescannten Seiten werden nicht hochgeladen.",
+    "discard": "Verwerfen",
+    "noCamera": "Kein Zugriff auf die Kamera. Bitte in den Einstellungen des Geräts erlauben.",
+    "cameraUnavailable": "Die Kamera ist auf diesem Gerät nicht verfügbar."
+  },
+  "upload": {
+    "photos": "Fotos auswählen",
+    "files": "Dateien auswählen",
+    "filesHint": "PDF, Bilder oder E-Rechnungen (XML)"
+  },
+  "search": {
+    "placeholder": "Dokumente durchsuchen",
+    "placeholderAi": "Frage stellen, z. B. „Rechnungen von Telekom 2025“"
+  },
+  "empty": {
+    "libraryHint": "Tippen Sie auf +, um ein Dokument zu scannen oder hochzuladen."
+  },
+  "tags": {
+    "none": "Keine Schlagwörter"
+  },
+  "pdf": {
+    "fullscreen": "Vollbild"
+  },
+  "share": {
+    "send": "Senden"
+  },
+  "validity": {
+    "days_one": "{{count}} Tag",
+    "days_other": "{{count}} Tage",
+    "year": "1 Jahr"
+  },
+  "relative": {
+    "today": "heute",
+    "tomorrow": "morgen",
+    "yesterday": "gestern",
+    "ago": {
+      "minute_one": "vor {{count}} Minute",
+      "minute_other": "vor {{count}} Minuten",
+      "hour_one": "vor {{count}} Stunde",
+      "hour_other": "vor {{count}} Stunden",
+      "day_one": "vor {{count}} Tag",
+      "day_other": "vor {{count}} Tagen",
+      "week_one": "vor {{count}} Woche",
+      "week_other": "vor {{count}} Wochen"
+    },
+    "in": {
+      "minute_one": "in {{count}} Minute",
+      "minute_other": "in {{count}} Minuten",
+      "hour_one": "in {{count}} Stunde",
+      "hour_other": "in {{count}} Stunden",
+      "day_one": "in {{count}} Tag",
+      "day_other": "in {{count}} Tagen",
+      "week_one": "in {{count}} Woche",
+      "week_other": "in {{count}} Wochen"
+    }
+  },
+  "duration": {
+    "minutes_one": "{{count}} Min.",
+    "minutes_other": "{{count}} Min.",
+    "hours_one": "{{count}} Std.",
+    "hours_other": "{{count}} Std.",
+    "days_one": "{{count}} Tag",
+    "days_other": "{{count}} Tage"
+  }
+}

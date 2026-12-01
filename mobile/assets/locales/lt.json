@@ -1,0 +1,1149 @@
+{
+  "common": {
+    "save": "Išsaugoti",
+    "cancel": "Atšaukti",
+    "close": "Uždaryti",
+    "edit": "Redaguoti",
+    "delete": "Ištrinti",
+    "remove": "Pašalinti",
+    "add": "Pridėti",
+    "back": "Atgal",
+    "retry": "Bandyti dar kartą",
+    "loading": "Įkeliama",
+    "language": "Kalba",
+    "testConnection": "Tikrinti ryšį",
+    "saveFirst": "Pirmiausia išsaugokite",
+    "username": "Naudotojo vardas",
+    "usernameHint": "3–50 simbolių: raidės, skaitmenys, taškas, brūkšnelis, pabraukimo brūkšnys, @",
+    "password": "Slaptažodis",
+    "newPassword": "Naujas slaptažodis",
+    "passwordHint": "Bent 8 simboliai",
+    "passwordMismatch": "Slaptažodžiai nesutampa.",
+    "justNow": "ką tik",
+    "documentCount_one": "{{count, number}} dokumentas",
+    "documentCount_few": "{{count, number}} dokumentai",
+    "documentCount_many": "{{count, number}} dokumento",
+    "documentCount_other": "{{count, number}} dokumentų",
+    "role": {
+      "ADMIN": "Administratorius",
+      "USER": "Naudotojas"
+    },
+    "fileSize": {
+      "bytes": "{{value}} B",
+      "kilobytes": "{{value}} kB",
+      "megabytes": "{{value}} MB"
+    }
+  },
+  "errors": {
+    "noConnection": "Nėra ryšio su serveriu",
+    "server": "Serveris pranešė apie klaidą ({{status}}).",
+    "forbidden": "Neturite teisės atlikti šio veiksmo.",
+    "unreachable": "Serveris nepasiekiamas.",
+    "unexpected": "Netikėta klaida.",
+    "languageLoad": "Nepavyko įkelti kalbos."
+  },
+  "auth": {
+    "login": {
+      "title": "Sveiki sugrįžę",
+      "subtitle": "Prisijunkite, kad pasiektumėte savo dokumentus.",
+      "submit": "Prisijungti",
+      "or": "arba",
+      "passkey": "Prisijungti su slaptarakčiu"
+    },
+    "setup": {
+      "title": "AIDocuments sąranka",
+      "subtitle": "Pirmiausia sukurkite administratoriaus paskyrą. Daugiau naudotojų galėsite pridėti vėliau nustatymuose.",
+      "code": "Sąrankos kodas",
+      "codeHint": "Rodomas serverio žurnale paleidžiant (Docker: docker compose logs).",
+      "adminAccount": "Administratoriaus paskyra",
+      "repeatPassword": "Pakartokite slaptažodį",
+      "submit": "Sukurti paskyrą ir pradėti",
+      "features": {
+        "import": "PDF failai iš pašto dėžutės ir importavimo aplanko",
+        "ai": "DI juos apibendrina ir priskiria žymas",
+        "search": "Viso teksto paieška pačiuose dokumentuose"
+      }
+    },
+    "twoFactor": {
+      "title": "Patvirtinti prisijungimą",
+      "subtitle": "Įveskite 6 skaitmenų kodą iš autentifikavimo programėlės.",
+      "code": "Kodas",
+      "codeHint": "Negalite pasiekti programėlės? Vietoj to įveskite vieną iš savo atkūrimo kodų.",
+      "submit": "Patvirtinti",
+      "back": "Atgal į prisijungimą"
+    },
+    "twoFactorRequired": {
+      "title": "Nustatyti dviejų veiksnių autentifikavimą",
+      "subtitle": "Administratoriams dviejų veiksnių autentifikavimas yra privalomas. Nustatykite jį dabar, kad galėtumėte tęsti.",
+      "intro": "Jums reikės autentifikavimo programėlės telefone (pvz., Google Authenticator, Microsoft Authenticator, 1Password arba Aegis)."
+    }
+  },
+  "shell": {
+    "upload": "Įkelti",
+    "theme": {
+      "light": "Šviesi tema",
+      "dark": "Tamsi tema"
+    },
+    "search": {
+      "placeholder": "Paieška pagal raktažodžius: dokumentai, žymos, turinys…",
+      "placeholderAi": "DI paieška: klauskite savais žodžiais – pvz., „Kia sąskaitos iš 2024 m.“",
+      "labelAi": "DI",
+      "label": "Ieškoti dokumentų",
+      "clear": "Išvalyti paiešką",
+      "askFailed": "Ieškoma pagal raktažodžius."
+    },
+    "userMenu": {
+      "label": "Naudotojo meniu ({{name}})",
+      "aiActive": "DI aktyvus",
+      "aiNotConfigured": "DI nesukonfigūruotas",
+      "changePassword": "Keisti slaptažodį",
+      "licenses": "Trečiųjų šalių licencijos",
+      "logout": "Atsijungti"
+    },
+    "passwordDialog": {
+      "current": "Dabartinis slaptažodis",
+      "repeat": "Pakartokite naują slaptažodį",
+      "changed": "Slaptažodis pakeistas"
+    },
+    "dropzone": {
+      "title": "Nutempkite PDF failus ar nuotraukas čia",
+      "hint": "Vienu metu galima nutempti kelis failus. Nuotraukos (JPG, PNG, HEIC) ir e. sąskaitos faktūros (XML) paverčiamos PDF failais. Viskas išsaugoma, analizuojama ir pažymima žymomis."
+    },
+    "remindersDue_one": "{{count, number}} aktualus priminimas",
+    "remindersDue_few": "{{count, number}} aktualūs priminimai",
+    "remindersDue_many": "{{count, number}} aktualaus priminimo",
+    "remindersDue_other": "{{count, number}} aktualių priminimų",
+    "profile": {
+      "email": "El. pašto adresas",
+      "saved": "Išsaugota"
+    },
+    "notifications": {
+      "title": "Pranešimai el. paštu",
+      "emailHint": "Čia siunčiami jums priskirti aktualūs priminimai ir toliau įjungti pranešimai – ta kalba, kuria dabar naudojatės programa. Palikite tuščią, jei nenorite gauti el. laiškų.",
+      "digest": "Nauji dokumentai kasdien",
+      "digestHint": "Kartą per dieną – sąrašas dokumentų, kurie atsirado jūsų srityse; tik tomis dienomis, kai yra naujų dokumentų.",
+      "admin": "Pranešimai administratoriams",
+      "adminHint": "Kai baigiasi saugojimo terminai (niekas neištrinama automatiškai) ir kai pašto dėžutės kelis kartus iš eilės nepavyksta patikrinti.",
+      "needsEmail": "Be adreso el. laiškai nesiunčiami."
+    }
+  },
+  "upload": {
+    "onlyPdf": "Galima pridėti tik PDF failus, nuotraukas (JPG, PNG, HEIC) ir e. sąskaitas faktūras (XML).",
+    "uploadingFile": "Įkeliama „{{name}}“…",
+    "uploadingFiles_one": "Įkeliamas {{count, number}} failas…",
+    "uploadingFiles_few": "Įkeliami {{count, number}} failai…",
+    "uploadingFiles_many": "Įkeliama {{count, number}} failo…",
+    "uploadingFiles_other": "Įkeliama {{count, number}} failų…",
+    "created_one": "Pridėtas {{count, number}} dokumentas",
+    "created_few": "Pridėti {{count, number}} dokumentai",
+    "created_many": "Pridėta {{count, number}} dokumento",
+    "created_other": "Pridėta {{count, number}} dokumentų",
+    "processingInBackground": "Apdorojimas tęsiamas fone.",
+    "duplicates_one": "{{count, number}} jau yra",
+    "duplicates_few": "{{count, number}} jau yra",
+    "duplicates_many": "{{count, number}} jau yra",
+    "duplicates_other": "{{count, number}} jau yra",
+    "rejected_one": "{{count, number}} failas nepridėtas",
+    "rejected_few": "{{count, number}} failai nepridėti",
+    "rejected_many": "{{count, number}} failo nepridėta",
+    "rejected_other": "{{count, number}} failų nepridėta",
+    "onlyDuplicates_one": "Tai, ką įkėlėte, jau yra.",
+    "onlyDuplicates_few": "Šie dokumentai jau yra.",
+    "onlyDuplicates_many": "Šie dokumentai jau yra.",
+    "onlyDuplicates_other": "Šie dokumentai jau yra.",
+    "noneValid": "Nepavyko pridėti nė vieno failo.",
+    "failed": "Įkelti nepavyko",
+    "intoArea": "Sritis: {{area}}",
+    "combine": {
+      "title": "Sujungti nuotraukas į vieną dokumentą?",
+      "text": "Pasirinkote kelias nuotraukas. Jei tai vieno dokumento puslapiai – pavyzdžiui, kelių puslapių laiško, – iš jų failų pavadinimų tvarka sudaromas vienas PDF; tvarką vėliau galėsite pakeisti skiltyje „Puslapiai“. Kitu atveju kiekviena nuotrauka tampa atskiru dokumentu.",
+      "one": "Kaip vieną dokumentą",
+      "separate": "Kiekvieną nuotrauką atskirai",
+      "tooMuch": "Vienam dokumentui nuotraukų per daug arba jos per didelės (daugiausia 100 nuotraukų ir iš viso 240 MB)."
+    }
+  },
+  "documents": {
+    "status": {
+      "pending": "Laukia",
+      "processing": "Analizuojama",
+      "failed": "Klaida",
+      "textOnly": "Be DI"
+    },
+    "ocrBadge": "Teksto atpažinimas",
+    "aiNotice": {
+      "text": "DI dar nesukonfigūruotas. Naujų dokumentų galima ieškoti pagal jų tekstą, tačiau jie neapibendrinami ir jiems nepriskiriamos žymos.",
+      "builtinOcr": "Skenuotus dokumentus be teksto sluoksnio nuskaito įtaisytasis teksto atpažinimas, todėl juose taip pat galima ieškoti.",
+      "action": "Konfigūruoti dabar"
+    },
+    "searchResults_one": "<count>{{count, number}} rezultatas</count> <query>pagal užklausą „{{query}}“</query>",
+    "searchResults_few": "<count>{{count, number}} rezultatai</count> <query>pagal užklausą „{{query}}“</query>",
+    "searchResults_many": "<count>{{count, number}} rezultato</count> <query>pagal užklausą „{{query}}“</query>",
+    "searchResults_other": "<count>{{count, number}} rezultatų</count> <query>pagal užklausą „{{query}}“</query>",
+    "progress": {
+      "inProgress": "Apdorojama: {{documents, number}}",
+      "inProgressHint": "Laukia DI analizės arba šiuo metu analizuojami",
+      "remaining": "liko apie {{duration}}",
+      "remainingLessThan": "liko mažiau nei {{duration}}",
+      "finishHint": "Numatoma pabaiga: {{time}} – įvertinta pagal paskutinių apdorotų dokumentų tempą"
+    },
+    "sort": {
+      "label": "Rikiavimas",
+      "relevance": "Geriausi atitikmenys",
+      "newest": "Naujausi viršuje",
+      "date": "Pagal dokumento datą"
+    },
+    "view": {
+      "grid": "Tinklelio rodinys",
+      "list": "Sąrašo rodinys"
+    },
+    "pageSize": {
+      "label": "Rodomų dokumentų skaičius",
+      "all": "Visi"
+    },
+    "filters": {
+      "title": "Filtrai",
+      "titleWithCount": "Filtrai ({{active, number}})",
+      "apply": "Rodyti",
+      "hint": "Kai dokumentai bus išanalizuoti, čia kaip filtrai atsiras dokumentų tipai, žymos ir siuntėjai.",
+      "dateFrom": "nuo",
+      "dateTo": "iki",
+      "status": "Būsena",
+      "failed": "Nepavyko",
+      "duplicates": "Galimi dublikatai",
+      "showAll": "Rodyti visus",
+      "showLess": "Rodyti mažiau",
+      "activeFrom": "nuo {{date}}",
+      "activeTo": "iki {{date}}",
+      "removeOne": "Pašalinti filtrą „{{label}}“",
+      "removeAll": "Pašalinti visus filtrus",
+      "clear": "Pašalinti filtrus",
+      "retentionExpired": "Saugojimo terminas baigėsi"
+    },
+    "empty": {
+      "libraryTitle": "Dokumentų dar nėra",
+      "libraryHint": "Tiesiog nutempkite PDF failus ar nuotraukas į šį langą arba spustelėkite „Įkelti“.",
+      "libraryHintAdmin": "Tiesiog nutempkite PDF failus ar nuotraukas į šį langą arba spustelėkite „Įkelti“. Nustatymuose galite sukonfigūruoti pašto dėžutę arba importavimo aplanką, iš kurio nauji dokumentai bus importuojami automatiškai.",
+      "noResultsTitle": "Nieko nerasta",
+      "noResultsSearch": "Šios paieškos neatitinka joks dokumentas. Paieška randa ir žodžių dalis – pabandykite trumpesnį žodį arba mažiau žodžių.",
+      "noResultsFilters": "Pasirinktų filtrų neatitinka joks dokumentas."
+    },
+    "loadingAll_one": "Įkelta {{loaded, number}} iš {{count, number}} dokumento…",
+    "loadingAll_few": "Įkelta {{loaded, number}} iš {{count, number}} dokumentų…",
+    "loadingAll_many": "Įkelta {{loaded, number}} iš {{count, number}} dokumento…",
+    "loadingAll_other": "Įkelta {{loaded, number}} iš {{count, number}} dokumentų…",
+    "loadMore": "Įkelti daugiau ({{remaining, number}})",
+    "aiSearch": {
+      "notice": "DI paieška: „{{question}}“. Filtrai rodo, kaip klausimas buvo suprastas."
+    },
+    "export": {
+      "label_one": "Eksportuoti {{count, number}} dokumentą kaip ZIP",
+      "label_few": "Eksportuoti visus {{count, number}} šio sąrašo dokumentus kaip ZIP",
+      "label_many": "Eksportuoti {{count, number}} šio sąrašo dokumento kaip ZIP",
+      "label_other": "Eksportuoti visus {{count, number}} šio sąrašo dokumentų kaip ZIP",
+      "started_one": "Pradėtas {{count, number}} dokumento eksportas",
+      "started_few": "Pradėtas {{count, number}} dokumentų eksportas",
+      "started_many": "Pradėtas {{count, number}} dokumento eksportas",
+      "started_other": "Pradėtas {{count, number}} dokumentų eksportas",
+      "contents": "ZIP faile yra PDF failai ir visi duomenys lentelės pavidalu (documents.csv) bei kaip documents.json.",
+      "failed": "Eksportuoti nepavyko"
+    },
+    "mailboxNotice": {
+      "text_one": "Jau kelis kartus iš eilės nepavyksta patikrinti pašto: {{names}}. Iš ten šiuo metu negaunama dokumentų.",
+      "text_few": "Šių pašto dėžučių jau kelis kartus iš eilės nepavyksta patikrinti: {{names}}. Iš jų šiuo metu negaunama dokumentų.",
+      "text_many": "Šių pašto dėžučių jau kelis kartus iš eilės nepavyksta patikrinti: {{names}}. Iš jų šiuo metu negaunama dokumentų.",
+      "text_other": "Šių pašto dėžučių jau kelis kartus iš eilės nepavyksta patikrinti: {{names}}. Iš jų šiuo metu negaunama dokumentų.",
+      "action": "Peržiūrėti pašto dėžutes"
+    },
+    "backupNotice": {
+      "never": "Jūsų dokumentų atsarginės kopijos dar nėra.",
+      "overdue": "Paskutinė atsarginė kopija: {{when}}. Tai buvo seniau, nei nustatyta.",
+      "failed": "Nepavyko sukurti automatinės atsarginės kopijos: {{reason}}",
+      "action": "Atsarginės kopijos nustatymai"
+    }
+  },
+  "document": {
+    "backToList": "Atgal į apžvalgą",
+    "download": "Atsisiųsti",
+    "reprocess": "Analizuoti iš naujo",
+    "reprocessHint": "Iš naujo nuskaityti PDF ir pateikti DI analizuoti",
+    "reprocessStarted": "Dokumentas analizuojamas iš naujo.",
+    "deleted": "Dokumentas ištrintas",
+    "pdfTitle": "PDF: {{title}}",
+    "pdf": {
+      "unsaved": "Dokumente yra neišsaugotų pakeitimų",
+      "discard": "Atmesti",
+      "save": "Išsaugoti pakeitimus",
+      "saved": "Pakeitimai išsaugoti – originalas išlieka.",
+      "modified": "Pakeista {{when}} – originalas išsaugotas.",
+      "downloadOriginal": "Atsisiųsti originalą",
+      "restoreOriginal": "Atkurti originalą",
+      "restoreTitle": "Atkurti originalą?",
+      "restoreText": "Pakeista versija bus atmesta. Tada dokumentas bus lygiai toks, koks buvo gautas.",
+      "restored": "Originalas atkurtas"
+    },
+    "duplicate": {
+      "notice": "Galimas dublikatas: šio dokumento turinys atitinka „{{title}}“.",
+      "open": "Į kitą dokumentą",
+      "dismiss": "Ne dublikatas",
+      "dismissed": "Pažymėta: ne dublikatas"
+    },
+    "openInNewTab": "Atidaryti naujame skirtuke",
+    "processingNotice": "Dokumentas apdorojamas. Santrauka ir žymos atsiras čia, kai tik analizė bus baigta.",
+    "textOnlyNotice": "Indeksuota be DI: dokumento galima ieškoti pagal jo tekstą, tačiau jis neturi santraukos ir automatinių žymų.",
+    "tabs": {
+      "overview": "Apžvalga",
+      "text": "Visas tekstas",
+      "chat": "Klausti"
+    },
+    "fields": {
+      "title": "Pavadinimas",
+      "category": "Dokumento tipas",
+      "documentDate": "Dokumento data",
+      "correspondent": "Siuntėjas",
+      "tags": "Žymos",
+      "summary": "Santrauka"
+    },
+    "tags": {
+      "allWith": "Visi dokumentai su žyma „{{tag}}“",
+      "none": "Žymų nėra. <add>Pridėti</add>",
+      "inputHint": "Patvirtinkite klavišu „Enter“ arba kableliu. Siūlomos jau naudojamos žymos.",
+      "inputPlaceholder": "Įveskite žymą…",
+      "remove": "Pašalinti žymą „{{tag}}“"
+    },
+    "keyFacts": "Pagrindiniai duomenys",
+    "details": {
+      "title": "Išsami informacija",
+      "file": "Failas",
+      "size": "Apimtis",
+      "pageCount_one": "{{count, number}} puslapis",
+      "pageCount_few": "{{count, number}} puslapiai",
+      "pageCount_many": "{{count, number}} puslapio",
+      "pageCount_other": "{{count, number}} puslapių",
+      "language": "Kalba",
+      "source": "Šaltinis",
+      "mailSubject": "Tema",
+      "mailFrom": "Nuo",
+      "mailReceived": "Gauta",
+      "added": "Pridėta",
+      "text": "Tekstas"
+    },
+    "source": {
+      "MAIL": "Pašto dėžutė",
+      "FOLDER": "Importavimo aplankas",
+      "UPLOAD": "Įkelta"
+    },
+    "noText": "Šis dokumentas neturi teksto – tikriausiai tai skenuota kopija be teksto sluoksnio. Kai DI sukonfigūruotas ir įjungtas teksto atpažinimas, turinys transkribuojamas analizės metu.",
+    "edit": {
+      "title": "Redaguoti dokumentą",
+      "saved": "Pakeitimai išsaugoti",
+      "areaHint": "Nustato, kas mato dokumentą.",
+      "areaMoveHint": "Po to jį matys tik srities „{{area}}“ nariai ir administratoriai."
+    },
+    "delete": {
+      "title": "Ištrinti dokumentą?",
+      "text": "„{{title}}“ bus ištrintas. Istorijoje tai galima atšaukti 30 dienų; po to jis pašalinamas visam laikui.",
+      "confirm": "Ištrinti"
+    },
+    "chat": {
+      "intro": "Užduokite klausimą apie šį dokumentą – DI atsakys pagal jo turinį.",
+      "placeholder": "Paklauskite ko nors apie šį dokumentą…",
+      "send": "Siųsti",
+      "thinking": "DI skaito dokumentą…",
+      "notConfigured": "Norint užduoti klausimų apie dokumentą, turi būti sukonfigūruotas DI.",
+      "restart": "Pradėti iš naujo",
+      "suggestions": {
+        "summary": "Apie ką šis dokumentas?",
+        "deadlines": "Ar yra terminų ar datų?",
+        "amounts": "Kokios sumos minimos?"
+      }
+    },
+    "versions": {
+      "title": "Versijos",
+      "intro": "Kiekvienas PDF pakeitimas sukuria naują versiją. Senesnės versijos išsaugomos, jas galima peržiūrėti, atsisiųsti arba atkurti.",
+      "current": "dabartinė",
+      "view": "Peržiūrėti {{number}} versiją",
+      "download": "Atsisiųsti {{number}} versiją",
+      "restore": "Atkurti {{number}} versiją",
+      "restoreTitle": "Atkurti {{number}} versiją?",
+      "restoreText": "Ši versija taps dabartine. Dabartinė versija išsaugoma, o veiksmą galima atšaukti istorijoje.",
+      "restoreConfirm": "Atkurti",
+      "restored": "{{number}} versija atkurta",
+      "kinds": {
+        "IMPORTED": "Importuota",
+        "EDITED": "Redaguota",
+        "ORIGINAL_RESTORED": "Originalas atkurtas",
+        "VERSION_RESTORED": "{{from}} versija atkurta",
+        "UNDONE": "Pakeitimas atšauktas",
+        "PAGES": "Puslapiai pakeisti",
+        "MERGED": "Dokumentai prijungti"
+      }
+    },
+    "retention": {
+      "label": "Saugojimas",
+      "until": "iki {{date}} – iki tol ištrinti negalima",
+      "expired": "terminas baigėsi {{date}}",
+      "locked": "Privaloma saugoti iki {{date}} – ištrinti galima tik po to"
+    },
+    "readOnly": "Šioje srityje šį dokumentą galite tik peržiūrėti."
+  },
+  "settings": {
+    "title": "Nustatymai",
+    "mailboxes": {
+      "title": "Pašto dėžutės",
+      "navHint": "IMAP serveriai, iš kurių importuojami PDF priedai ir nuotraukos",
+      "intro": "Iš šių IMAP pašto dėžučių automatiškai importuojami PDF priedai, pridėtos nuotraukos (kaip PDF) ir e. sąskaitos faktūros (XRechnung kaip XML); el. laiškų tekstas ir įterpti logotipai – ne. Pašto dėžutės tik skaitomos – el. laiškai lieka nepakeisti ir neskaityti.",
+      "add": "Pridėti pašto dėžutę",
+      "emptyTitle": "Dar nesukonfigūruota nė viena pašto dėžutė",
+      "emptyText": "Įveskite IMAP pašto dėžutės prisijungimo duomenis – pavyzdžiui, dėžutės, į kurią jūsų skeneris siunčia dokumentus.",
+      "paused": "Pristabdyta",
+      "syncNow": "Tikrinti dabar",
+      "syncing": "Tikrinama pašto dėžutė…",
+      "neverSynced": "Dar netikrinta.",
+      "saved": "Pašto dėžutė išsaugota",
+      "added": "Pašto dėžutė pridėta",
+      "firstSyncRunning": "Pirmasis tikrinimas jau vyksta.",
+      "removed": "Pašto dėžutė pašalinta",
+      "delete": {
+        "title": "Pašalinti pašto dėžutę?",
+        "text": "„{{name}}“ nebebus tikrinama. Jau importuoti dokumentai išliks."
+      },
+      "dialog": {
+        "editTitle": "Redaguoti pašto dėžutę",
+        "description": "Prisijungimo duomenis gausite iš savo el. pašto paslaugų teikėjo. Slaptažodis saugomas užšifruotas.",
+        "name": "Pavadinimas",
+        "nameHint": "Bet koks, pvz., „Skeneris“ arba „Sąskaitos“",
+        "namePlaceholder": "Skeneris",
+        "host": "IMAP serveris",
+        "port": "Prievadas",
+        "security": "Šifravimas",
+        "securityNone": "Nėra",
+        "securityNoneWarning": "Be šifravimo naudotojo vardas ir slaptažodis perduodami atviruoju tekstu.",
+        "passwordKeepHint": "Palikite tuščią, jei norite palikti išsaugotą slaptažodį",
+        "folder": "Aplankas",
+        "folderHint": "Dažniausiai {{folder}} (gautieji)",
+        "since": "Tik el. laiškai nuo",
+        "sinceHint": "Neprivaloma – senesni el. laiškai praleidžiami",
+        "enabled": "Tikrinti automatiškai",
+        "enabledHint": "Nustatytu intervalu tikrinama, ar pašto dėžutėje yra naujų priedų.",
+        "filter": {
+          "title": "Filtras",
+          "intro": "Apdorojami tik tie el. laiškai, kurie atitinka visas sąlygas. Po vieną žodį ar frazę eilutėje; didžiosios ir mažosios raidės nesvarbu, pakanka teksto dalies. Tušti laukai nieko neriboja.",
+          "subjectIncludes": "Temoje yra bent vienas iš šių žodžių",
+          "subjectExcludes": "Temoje nėra nė vieno iš šių žodžių",
+          "senderIncludes": "Siuntėjo lauke yra bent vienas iš šių žodžių",
+          "senderExcludes": "Siuntėjo lauke nėra nė vieno iš šių žodžių",
+          "senderHint": "Vardas arba adresas, pvz., „@example.com“",
+          "newOnly": "Filtras taikomas el. laiškams, gautiems po paskutinio tikrinimo; jau patikrinti laiškai iš naujo neapdorojami."
+        },
+        "interval": "Tikrinimo intervalas minutėmis",
+        "intervalHint": "Palikite tuščią, kad būtų naudojamas bendras intervalas (dabar {{interval}}).",
+        "areaHint": "Importuoti dokumentai patenka į šią sritį."
+      },
+      "filterActive": "Filtras įjungtas",
+      "schedule": "Tikrinama kas {{interval}} · kitas: {{when}}",
+      "scheduleSoon": "Tikrinama kas {{interval}} · kitas netrukus"
+    },
+    "import": {
+      "title": "Tikrinimas ir importavimo aplankas",
+      "navHint": "Tikrinimo intervalas ir stebimas aplankas",
+      "intro": "Nustato, kaip dažnai programa ieško naujų dokumentų – pašto dėžutėse ir importavimo aplanke.",
+      "saved": "Nustatymai išsaugoti",
+      "interval": {
+        "title": "Tikrinimo intervalas",
+        "text": "Kaip dažnai programa tikrina importavimo aplanką ir visas pašto dėžutes be savo intervalo, ar nėra naujų dokumentų.",
+        "label": "Kas … min.",
+        "nextRun": "Kitas automatinis tikrinimas {{when}}."
+      },
+      "folder": {
+        "title": "Importavimo aplankas",
+        "text": "Serverio aplankas, kuriame stebima, ar atsirado naujų PDF failų, nuotraukų (JPG, PNG, HEIC) ir e. sąskaitų faktūrų (XML) – pavyzdžiui, tinklo skenerio paskirties aplankas. Ieškoma ir poaplankiuose.",
+        "enable": "Stebėti importavimo aplanką",
+        "path": "Kelias serveryje",
+        "pathHint": "Absoliutusis kelias. Docker konteineryje tai prijungtas aplankas, dažniausiai {{path}}.",
+        "afterImport": "Po importavimo",
+        "keep": "Palikti failą vietoje",
+        "move": "Perkelti į „{{folder}}“",
+        "keepHint": "Failai lieka nepakeisti. Programa įsimena, ką jau importavo.",
+        "moveHint": "Importuoti failai perkeliami į poaplankį „{{folder}}“ – importavimo aplankas lieka tvarkingas.",
+        "scanning": "Tikrinamas aplankas…",
+        "neverScanned": "Dar netikrinta.",
+        "scanNow": "Tikrinti dabar",
+        "scanStarted": "Importavimo aplankas tikrinamas.",
+        "areaHint": "Dokumentai iš aplanko patenka į šią sritį."
+      }
+    },
+    "ai": {
+      "title": "DI",
+      "navHint": "LLM serveris, modelis ir teksto atpažinimas",
+      "intro": "Dirbtinis intelektas (DI) perskaito kiekvieną naują PDF failą, jį apibendrina, priskiria dokumento tipą bei žymas ir išrenka pagrindinius duomenis, pavyzdžiui, sumas ar terminus.",
+      "configured": "Sukonfigūruota",
+      "notConfigured": "Nesukonfigūruota",
+      "saved": "DI nustatymai išsaugoti",
+      "server": {
+        "title": "LLM serveris",
+        "provider": "Teikėjas",
+        "baseUrl": "Serverio adresas",
+        "model": "Modelis",
+        "modelPlaceholder": "Modelio ID",
+        "compatibilityMode": "Suderinamumo režimas vietiniams modeliams",
+        "compatibilityModeHint": "Skirta serveriams, kurie naudoja Anthropic sąsają, bet nepalaiko nei PDF įvesties, nei struktūrizuotų išvesčių: dokumentas modeliui siunčiamas kaip tekstas arba, jei tai skenuota kopija, kaip puslapių vaizdai. Naudodami Claude API palikite išjungtą.",
+        "testIncomplete": "Nustatymai dar neišsamūs"
+      },
+      "privacy": {
+        "title": "Naudojant {{provider}}, jūsų dokumentai palieka šį kompiuterį",
+        "text": "Analizei kiekvieno PDF failo turinys perduodamas į {{provider}} serverius internete ir ten apdorojamas – įskaitant sąskaitas, sutartis, gydytojų išrašus ir institucijų raštus.",
+        "recommendation": "<emphasis>Rekomendacija:</emphasis> naudokite vietinį DI. Su <lmStudio>LM Studio</lmStudio> arba <compatible>su OpenAI suderinamu serveriu</compatible> savo tinkle visas turinys lieka pas jus."
+      },
+      "providers": {
+        "ANTHROPIC": {
+          "urlHint": "Anthropic Claude API. Keiskite tik tada, jei prieš ją naudojate savo tinklų sietuvą.",
+          "modelHint": "Rekomenduojamas pasirinkimas – Claude Opus 5.5; Sonnet ir Haiku yra greitesni ir pigesni."
+        },
+        "OPENAI": {
+          "urlHint": "OpenAI API. Keiskite tik tada, jei prieš ją naudojate savo tinklų sietuvą.",
+          "modelHint": "Modelio ID, kaip jį vadina OpenAI. Išsaugojus raktą, čia atsiras galimi modeliai."
+        },
+        "MOONSHOT": {
+          "urlHint": "Moonshot AI (Kimi) API. Kinijos platformos paskyroms: {{url}}",
+          "modelHint": "Modelio ID, kaip jį vadina Moonshot. Išsaugojus raktą, čia atsiras galimi modeliai."
+        },
+        "LM_STUDIO": {
+          "urlHint": "Vietinis LM Studio serveris (paleiskite jį LM Studio skiltyje „Developer“). Jei AIDocuments veikia Docker aplinkoje: {{url}}",
+          "modelHint": "Į LM Studio įkelto modelio ID. Skenuotoms kopijoms reikia modelio su vaizdų įvestimi, analizei – modelio, palaikančio įrankių naudojimą (Tool Use)."
+        },
+        "OPENAI_COMPATIBLE": {
+          "urlHint": "Serverio, naudojančio OpenAI sąsają, adresas – dažniausiai baigiasi /v1, pvz., {{url}}",
+          "modelHint": "Modelio ID, kaip jį vadina serveris. Išsaugojus čia atsiras jo siūlomi modeliai."
+        }
+      },
+      "apiKey": {
+        "label": "API raktas",
+        "labelOptional": "API raktas (neprivalomas)",
+        "placeholderStored": "{{mask}} (išsaugotas)",
+        "placeholderPreset": "{{mask}} (iš anksto nustatytas)",
+        "placeholderNotNeeded": "nereikalingas",
+        "placeholderIfRequired": "tik jei serveris jo reikalauja",
+        "hintShown": "Iš anksto nustatytas serverio konfigūracijoje.",
+        "hintRemoving": "Išsaugotas raktas bus pašalintas išsaugant.",
+        "hintStored": "Raktas saugomas užšifruotas. Palikite tuščią, jei norite jį palikti – <remove>pašalinti raktą</remove>",
+        "hintEnvironment": "Raktas šiuo metu imamas iš serverio konfigūracijos (aplinkos kintamojo arba konfigūracijos failo). Čia įvestas raktas turi pirmenybę.",
+        "hintPreset": "Šio teikėjo raktas iš anksto nustatytas serverio konfigūracijoje. Palikite tuščią, jei norite jį naudoti.",
+        "hintDiscardedOnSwitch": "Iki šiol saugotas raktas priklauso teikėjui {{previous}} ir keičiant teikėją bus atmestas.",
+        "hintPresetOtherProvider": "Iš anksto nustatytas raktas galioja tik teikėjui {{previous}}. Teikėjui {{provider}} įveskite atskirą raktą.",
+        "hintRequired": "Saugomas užšifruotas ir daugiau niekada nerodomas.",
+        "hintLocal": "Vietiniams serveriams rakto dažniausiai nereikia."
+      },
+      "analysis": {
+        "title": "Analizė",
+        "effort": "Kruopštumas",
+        "effortLevels": {
+          "low": "Greitai",
+          "medium": "Subalansuotai",
+          "high": "Kruopščiai"
+        },
+        "effortHint": "Kruopščiau reiškia tikslesnius rezultatus, bet lėčiau ir brangiau vienam dokumentui.",
+        "outputLanguage": "Rezultatų kalba",
+        "outputLanguageHint": "Šia kalba DI rašo pavadinimą, santrauką ir žymas.",
+        "ocr": "Skenuotų kopijų teksto atpažinimas",
+        "ocrHint": "Programa paveda DI transkribuoti skenuotus PDF failus be teksto sluoksnio – tik tada juos galima rasti viso teksto paieška. Kiekviena skenuota kopija užtrunka ilgiau ir kainuoja daugiau.",
+        "quickOcrFirst": "Pirmiausia greitas teksto atpažinimas, tada patikslinimas su DI",
+        "quickOcrFirstHint": "Naujus skenuotus dokumentus pirmiausia nuskaito įtaisytasis teksto atpažinimas (Tesseract) – po kelių sekundžių juose galima ieškoti. Tada DI pagal šį tekstą prideda pavadinimą, santrauką ir žymas."
+      },
+      "unanalyzed_one": "DI dar neišanalizavo {{count, number}} dokumento.",
+      "unanalyzed_few": "DI dar neišanalizavo {{count, number}} dokumentų.",
+      "unanalyzed_many": "DI dar neišanalizavo {{count, number}} dokumento.",
+      "unanalyzed_other": "DI dar neišanalizavo {{count, number}} dokumentų.",
+      "analyzeNow": "Analizuoti dabar",
+      "analysisStarted_one": "Dabar analizuojamas {{count, number}} dokumentas.",
+      "analysisStarted_few": "Dabar analizuojami {{count, number}} dokumentai.",
+      "analysisStarted_many": "Dabar analizuojama {{count, number}} dokumento.",
+      "analysisStarted_other": "Dabar analizuojama {{count, number}} dokumentų."
+    },
+    "users": {
+      "title": "Naudotojai",
+      "navHint": "Paskyros ir vaidmenys",
+      "intro": "Kiekvienas asmuo prisijungia su savo paskyra. Administratoriai valdo programą, naudotojai dirba su dokumentais.",
+      "add": "Sukurti naudotoją",
+      "you": "Jūs",
+      "disabled": "Išjungta",
+      "lastLogin": "Paskutinį kartą prisijungta {{when}}",
+      "neverLoggedIn": "Dar niekada neprisijungta",
+      "editUser": "Redaguoti naudotoją {{name}}",
+      "deleteUser": "Ištrinti naudotoją {{name}}",
+      "saved": "Naudotojas išsaugotas",
+      "created": "Naudotojas sukurtas",
+      "deleted": "Naudotojas ištrintas",
+      "delete": {
+        "title": "Ištrinti naudotoją?",
+        "text": "Paskyra „{{name}}“ bus ištrinta ir iškart atjungta. Dokumentai išliks."
+      },
+      "dialog": {
+        "selfNotice": "Tai jūsų paskyra. Išsaugojus reikės prisijungti iš naujo.",
+        "passwordKeepHint": "Palikite tuščią, jei nenorite keisti slaptažodžio. Kitu atveju – bent 8 simboliai.",
+        "role": "Vaidmuo",
+        "roleHints": {
+          "ADMIN": "Gali viską – taip pat keisti nustatymus, valdyti naudotojus ir trinti dokumentus.",
+          "USER": "Gali peržiūrėti dokumentus, jų ieškoti, juos įkelti ir redaguoti jų duomenis."
+        },
+        "active": "Paskyra aktyvi",
+        "activeHint": "Su išjungtomis paskyromis prisijungti negalima; aktyvūs seansai nutraukiami iškart.",
+        "create": "Sukurti"
+      },
+      "twoFactor": "2FA",
+      "resetTwoFactor": "Iš naujo nustatyti dviejų veiksnių autentifikavimą",
+      "resetTwoFactorHint": "Šiai paskyrai įjungtas dviejų veiksnių autentifikavimas.",
+      "resetTwoFactorText": "{{name}} po to jungsis tik slaptažodžiu ir galės iš naujo nustatyti dviejų veiksnių autentifikavimą – pavyzdžiui, pametus telefoną.",
+      "resetTwoFactorConfirm": "Nustatyti iš naujo",
+      "twoFactorReset": "Dviejų veiksnių autentifikavimas nustatytas iš naujo"
+    },
+    "areas": {
+      "title": "Sritys",
+      "navHint": "Kas mato kuriuos dokumentus",
+      "intro": "Kiekvienas dokumentas priklauso lygiai vienai sričiai. Naudotojai mato tik tų sričių, kurių nariai jie yra, dokumentus ir visiems atvirų sričių dokumentus.",
+      "add": "Pridėti sritį",
+      "everyone": "Visiems",
+      "restricted": "Ribota",
+      "visibleForAll": "matoma visiems prisijungusiems",
+      "members": "Nariai: {{names}}",
+      "adminsOnly": "tik administratoriai",
+      "adminHint": "Administratoriai mato visas sritis, net jei nėra jų nariai.",
+      "edit": "Redaguoti: {{name}}",
+      "saved": "Sritis išsaugota",
+      "created": "Sritis sukurta",
+      "deleted": "Sritis ištrinta",
+      "delete": {
+        "label": "Ištrinti: {{name}}",
+        "title": "Ištrinti sritį?",
+        "text": "Sritis „{{name}}“ bus ištrinta. Tai įmanoma tik tol, kol jos nenaudoja jokie dokumentai, pašto dėžutė ar importavimo aplankas."
+      },
+      "dialog": {
+        "name": "Pavadinimas",
+        "namePlaceholder": "pvz., Buhalterija",
+        "generalNameHint": "Palikite tuščią, ir sritis visomis kalbomis vadinsis „Bendra“.",
+        "everyone": "Matoma visiems",
+        "everyoneHint": "Šios srities dokumentus mato visi prisijungę naudotojai.",
+        "members": "Nariai",
+        "membersHint": "Šios srities dokumentus mato tik nariai ir administratoriai. Kiekvienam nariui nustatykite, ar jis gali tik peržiūrėti, dar ir redaguoti, ar ir ištrinti.",
+        "noUsers": "Kol kas nėra naudotojų be administratoriaus vaidmens.",
+        "create": "Sukurti",
+        "everyoneAccess": "Visi gali",
+        "accessOf": "Naudotojo {{name}} teisės",
+        "membersHintEveryone": "Šios srities dokumentus mato visi. Narius čia pridėkite, jei jiems turi būti leidžiama daugiau nei kitiems."
+      },
+      "memberWithAccess": "{{name}} ({{access}})"
+    },
+    "retention": {
+      "title": "Saugojimas",
+      "navHint": "Terminai ir ištrynimo blokavimas",
+      "intro": "Nustatykite, kiek laiko turi būti saugomi tam tikro tipo dokumentai – pavyzdžiui, sąskaitos dešimt metų. Terminas skaičiuojamas nuo metų, kuriems priklauso dokumentas, pabaigos. Iki tol niekas negali jo ištrinti.",
+      "permanent": "Blokavimo atšaukti negalima – net administratoriams. Jei taisyklė sutrumpinama ar ištrinama arba pasikeičia dokumento tipas, jau nustatytas terminas lieka galioti.",
+      "add": "Pridėti taisyklę",
+      "years_one": "{{count, number}} metai",
+      "years_few": "{{count, number}} metai",
+      "years_many": "{{count, number}} metų",
+      "years_other": "{{count, number}} metų",
+      "edit": "Redaguoti taisyklę: {{category}}",
+      "saved": "Taisyklė išsaugota",
+      "created": "Taisyklė sukurta",
+      "deleted": "Taisyklė ištrinta",
+      "emptyTitle": "Saugojimo taisyklių dar nėra",
+      "emptyText": "Be taisyklės dokumentus galima ištrinti bet kada.",
+      "delete": {
+        "label": "Ištrinti taisyklę: {{category}}",
+        "title": "Ištrinti taisyklę?",
+        "text": "Nauji „{{category}}“ tipo dokumentai nebegaus saugojimo termino. Jau užblokuoti dokumentai liks užblokuoti iki jų termino pabaigos."
+      },
+      "dialog": {
+        "categoryHint": "Taip, kaip nurodyta prie dokumento; didžiosios ir mažosios raidės nesvarbu.",
+        "years": "Saugojimo terminas metais",
+        "yearsHint": "Skaičiuojama nuo dokumento datos metų pabaigos (jei datos nėra – nuo pridėjimo dienos).",
+        "shorterHint": "Trumpesnis terminas taikomas tik dokumentams, kurie dar neturi termino. Jau užblokuoti lieka užblokuoti iki dabartinio termino pabaigos.",
+        "create": "Sukurti"
+      }
+    },
+    "mailOut": {
+      "title": "El. laiškų siuntimas",
+      "navHint": "Priminimai el. paštu",
+      "intro": "Per šį SMTP serverį programa siunčia pranešimus apie aktualius priminimus – po vieną kartą dėl kiekvieno priminimo, sujungtus į vieną el. laišką kiekvienam asmeniui. Gavėjas – tas, kuris atsakingas už priminimą ir naudotojo meniu nurodė savo adresą.",
+      "enabled": "Siųsti priminimus el. paštu",
+      "enabledHint": "Išjungus priminimai rodomi tik programoje.",
+      "host": "SMTP serveris",
+      "port": "Prievadas",
+      "security": "Šifravimas",
+      "unencrypted": "Nėra",
+      "usernameHint": "Palikite tuščią, jei serveriui nereikia prisijungimo.",
+      "passwordKeepHint": "Palikite tuščią, jei norite palikti išsaugotą slaptažodį.",
+      "from": "Siuntėjo adresas",
+      "fromHint": "Serveris turi leisti jį naudoti jūsų paskyrai.",
+      "appUrl": "Programos adresas",
+      "appUrlHint": "Nuorodoms el. laiškuose, pvz., https://docs.example.com. Tuščia – be nuorodų.",
+      "digestHour": "Siuntimas",
+      "fromHour": "nuo {{hour}}",
+      "saved": "El. laiškų siuntimo nustatymai išsaugoti",
+      "test": "Bandomasis laiškas adresu {{address}}",
+      "testNeedsAddress": "Kad gautumėte bandomąjį laišką, naudotojo meniu nurodykite savo el. pašto adresą.",
+      "testSavedHint": "Bandymui naudojami išsaugoti nustatymai – pirmiausia išsaugokite."
+    },
+    "backup": {
+      "title": "Atsarginė kopija ir importas",
+      "navHint": "Visko atsarginė kopija, eksportų importas",
+      "intro": "Atsarginėje kopijoje yra viskas, ko reikia, kad AIDocuments būtų atkurta lygiai tokia, kokia yra. Importuojant perimami dokumentai iš kitos įdiegties eksporto – kartu su jų duomenimis.",
+      "backupTitle": "Atsarginė kopija vienu spustelėjimu",
+      "backupText": "ZIP failas su duomenų baze, visais dokumentais kartu su ankstesnėmis versijomis, peržiūros vaizdais ir išsaugotų slaptažodžių raktu. Programa tuo metu toliau veikia.",
+      "size": "Apimtis",
+      "sizeValue_one": "apie {{size}}, {{count, number}} failas",
+      "sizeValue_few": "apie {{size}}, {{count, number}} failai",
+      "sizeValue_many": "apie {{size}}, {{count, number}} failo",
+      "sizeValue_other": "apie {{size}}, {{count, number}} failų",
+      "last": "Paskutinė atsarginė kopija",
+      "never": "niekada",
+      "keyWarning": "Atsarginė kopija neužšifruota, joje yra išsaugotų slaptažodžių (pašto dėžučių, DI, dviejų veiksnių autentifikavimo) raktas. Saugokite ją taip pat patikimai kaip ir pačius dokumentus.",
+      "restore": "Kaip atkurti: sustabdykite AIDocuments, išpakuokite ZIP failo turinį į tuščią duomenų aplanką ir vėl paleiskite. Instrukcija yra ZIP faile (README.txt).",
+      "encryption": {
+        "label": "Šifravimas",
+        "configured": "Su atsarginės kopijos slaptažodžiu iš .env failo",
+        "own": "Su savo slaptažodžiu",
+        "none": "Be šifravimo",
+        "password": "Slaptažodis",
+        "passwordHint": "Ne mažiau kaip {{min}} simbolių. Jis niekur neišsaugomas – be jo atsarginės kopijos nebebus galima atidaryti.",
+        "repeat": "Pakartokite slaptažodį",
+        "mismatch": "Slaptažodžiai nesutampa.",
+        "configuredNote": "ZIP failas šifruojamas AES-256 ir slaptažodžiu iš AIDOCS_BACKUP_PASSWORD. Papildomai saugokite jį ne serveryje, pavyzdžiui, slaptažodžių tvarkyklėje – jei serveris suges, jo reikės atkuriant.",
+        "ownNote": "ZIP failas šifruojamas AES-256. Saugiai laikykite slaptažodį, pavyzdžiui, slaptažodžių tvarkyklėje.",
+        "openWith": "Jį galima atidaryti su 7-Zip (Windows, Linux), Keka arba The Unarchiver (macOS) – ne su įtaisytuoju Windows ar macOS išpakavimo įrankiu."
+      },
+      "download": "Atsisiųsti atsarginę kopiją",
+      "started": "Atsarginė kopija atsisiunčiama.",
+      "externalDatabase": "Atsarginė kopija vienu spustelėjimu galima tik su įtaisytąja duomenų baze. Naudodami MariaDB, duomenų bazės atsarginę kopiją darykite jos įrankiais (pvz., mariadb-dump) ir papildomai išsaugokite duomenų aplanką.",
+      "importTitle": "Importuoti eksportą",
+      "importText": "ZIP failas, sukurtas dokumentų sąraše mygtuku „Eksportuoti“, – taip pat iš kitos įdiegties. Pavadinimas, dokumento tipas, žymos ir kiti duomenys išlieka; DI dokumentų iš naujo neskaito. Jau esami failai praleidžiami.",
+      "file": "ZIP failas",
+      "areaHint": "Dokumentai pateks čia – arba tik tie, kurių srities čia nėra.",
+      "matchAreas": "Dėti į to paties pavadinimo sritis",
+      "matchAreasHint": "Jei čia yra sritis tokiu pačiu pavadinimu kaip eksporte, dokumentai pateks į ją.",
+      "import": "Importuoti",
+      "importing": "Importuojama…",
+      "result": "Importuota: {{imported, number}} · jau buvo: {{duplicates, number}} · neimportuota: {{failed, number}}",
+      "auto": {
+        "title": "Automatinė atsarginė kopija",
+        "text": "Kartą per dieną AIDocuments įrašo visą atsarginę kopiją kaip ZIP failą į aplanką ir saugo naujausias kopijas. Geriausia, kad aplankas būtų kitame diske arba tinklo diske – jei sugestų diskas su duomenimis, kitaip būtų prarastos ir atsarginės kopijos.",
+        "enable": "Kasdien automatiškai daryti atsarginę kopiją",
+        "hour": "Laikas",
+        "keep": "Saugoti",
+        "keepHint": "Atsarginių kopijų skaičius; senesnės ištrinamos.",
+        "directory": "Aplankas",
+        "directoryHint": "Visas kelias serveryje. Palikite tuščią, kad būtų naudojamas numatytasis aplankas. Docker konteineryje aplankas turi būti prijungtas.",
+        "warnAfterDays": "Įspėti po (dienų)",
+        "warnAfterDaysHint": "Pranešimas dokumentų sąraše, jei tiek laiko nebuvo sukurta atsarginė kopija – nei rankiniu būdu, nei automatiškai. 0 = niekada neįspėti.",
+        "lastRun": "Paskutinis vykdymas",
+        "nextRun": "Kitas vykdymas",
+        "running": "Kuriama atsarginė kopija…",
+        "ok": "pavyko, {{when}}",
+        "failed": "nepavyko, {{when}}",
+        "stored_one": "{{count, number}} atsarginė kopija aplanke {{directory}}",
+        "stored_few": "{{count, number}} atsarginės kopijos aplanke {{directory}}",
+        "stored_many": "{{count, number}} atsarginės kopijos aplanke {{directory}}",
+        "stored_other": "{{count, number}} atsarginių kopijų aplanke {{directory}}",
+        "runNow": "Kurti kopiją dabar",
+        "saveFirst": "Pirmiausia išsaugokite pakeitimus.",
+        "runStarted": "Atsarginė kopija kuriama fone.",
+        "done": "Atsarginė kopija įrašyta.",
+        "saved": "Nustatymai išsaugoti.",
+        "externalDatabase": "Automatinė atsarginė kopija galima tik su įtaisytąja duomenų baze. Naudodami MariaDB, duomenų bazės atsarginę kopiją darykite jos įrankiais (pvz., kas naktį paleisdami mariadb-dump) ir kartu išsaugokite duomenų aplanką.",
+        "encrypted": "Atsarginės kopijos šifruojamos AES-256 ir atsarginės kopijos slaptažodžiu iš .env failo (AIDOCS_BACKUP_PASSWORD).",
+        "notEncrypted": "Atsarginės kopijos nešifruojamos. Norėdami jas šifruoti, .env faile nustatykite AIDOCS_BACKUP_PASSWORD ir iš naujo paleiskite AIDocuments."
+      }
+    },
+    "license": {
+      "title": "Licencija",
+      "navHint": "Naudojimo tipas ir atrakinimo kodas"
+    }
+  },
+  "history": {
+    "nav": "Istorija",
+    "title": "Istorija",
+    "subtitle": "Kas nutiko jūsų dokumentams – naujausi įrašai pirmiausia.",
+    "empty": "Įrašų dar nėra.",
+    "actions": {
+      "IMPORTED": "Importuota",
+      "EDITED": "Redaguota",
+      "DELETED": "Ištrinta"
+    },
+    "changes": {
+      "DETAILS": "Duomenys pakeisti",
+      "FILE": "PDF pakeistas",
+      "ORIGINAL_RESTORED": "Originalas atkurtas",
+      "DUPLICATE": "kaip dublikatas",
+      "VERSION_RESTORED": "Versija atkurta"
+    },
+    "by": "naudotojas {{user}}",
+    "automatic": "automatiškai",
+    "more": "Įkelti daugiau",
+    "undo": "Atšaukti",
+    "undone": "Atšaukta"
+  },
+  "duplicates": {
+    "title": "Galimas dublikatas",
+    "subtitle": "Abiejų dokumentų turinys sutampa. Palikite vieną ir ištrinkite kitą – arba pažymėkite, kad tai ne dublikatai.",
+    "older": "Gautas anksčiau",
+    "newer": "Gautas vėliau",
+    "deleteThis": "Ištrinti šį",
+    "compare": "Palyginti greta"
+  },
+  "twoFactor": {
+    "title": "Dviejų veiksnių autentifikavimas",
+    "on": "Įjungta",
+    "off": "Išjungta",
+    "intro": "Apsaugokite paskyrą antruoju veiksniu: prisijungdami papildomai įvesite kodą iš telefono autentifikavimo programėlės (pvz., Google Authenticator, Microsoft Authenticator, 1Password, Aegis).",
+    "enable": "Nustatyti",
+    "scan": "Nuskaitykite QR kodą autentifikavimo programėle arba įveskite raktą rankiniu būdu. Tada įveskite programėlės kodą ir savo slaptažodį.",
+    "qrAlt": "QR kodas autentifikavimo programėlei",
+    "secret": "Raktas",
+    "confirmCode": "Kodas iš programėlės",
+    "activate": "Aktyvinti",
+    "recoveryTitle": "Atkūrimo kodai",
+    "recoveryText": "Laikykite šiuos atkūrimo kodus saugioje vietoje. Kiekvienas veikia vieną kartą, jei negalite naudotis programėle – pavyzdžiui, pametę telefoną. Jie rodomi tik dabar.",
+    "download": "Išsaugoti kaip failą",
+    "done": "Baigta",
+    "enabled": "Dviejų veiksnių autentifikavimas įjungtas",
+    "disabled": "Dviejų veiksnių autentifikavimas išjungtas",
+    "disableHint": "Norėdami išjungti, įveskite dabartinį programėlės kodą (arba atkūrimo kodą) ir savo slaptažodį.",
+    "disable": "Išjungti",
+    "recoveryLeft": "Nepanaudoti atkūrimo kodai: {{count}}",
+    "adminCannotDisable": "Būdami administratorius, negalite išjungti dviejų veiksnių autentifikavimo."
+  },
+  "confirmCode": {
+    "title": "Patvirtinti pakeitimą",
+    "text": "Paskyrų, pašto dėžučių ir nustatymų pakeitimams reikia galiojančio autentifikavimo programėlės kodo. Patvirtinimas galioja 10 minučių.",
+    "submit": "Patvirtinti",
+    "passkey": "Patvirtinti slaptarakčiu"
+  },
+  "share": {
+    "button": "Bendrinti",
+    "title": "Bendrinti dokumentą",
+    "intro": "Sukuria nuorodą, kuria asmuo be paskyros gali atidaryti būtent šį dokumentą.",
+    "recipient": "Su kuo bendrinate?",
+    "recipientHint": "Asmens vardas – kad vėliau matytumėte, kam davėte nuorodą.",
+    "permission": "Ar šis asmuo gali redaguoti dokumentą?",
+    "viewOnly": "Tik peržiūra",
+    "canEdit": "Gali redaguoti",
+    "viewHint": "Asmuo gali peržiūrėti, spausdinti ir atsisiųsti PDF.",
+    "editHint": "Asmuo taip pat gali žymėti, rašyti, pasirašyti ir išsaugoti PDF. Kiekvienas išsaugojimas tampa nauja versija; pavadinimas, žymos ir kiti duomenys lieka paslėpti.",
+    "validity": "Galioja",
+    "unlimited": "Neribotai",
+    "create": "Sukurti nuorodą",
+    "link": "Nuoroda",
+    "linkHint": "Kiekvienas, turintis šią nuorodą, gali atidaryti dokumentą – perduokite ją tik asmeniui {{name}}. Bet kada galite ją atšaukti dokumento peržiūroje.",
+    "copy": "Kopijuoti nuorodą",
+    "copied": "Nuoroda nukopijuota",
+    "listTitle": "Bendrinama išorėje",
+    "expired": "nebegalioja",
+    "validUntil": "galioja iki {{date}}",
+    "noExpiry": "be galiojimo pabaigos",
+    "lastOpened": "paskutinį kartą atidaryta {{when}} (peržiūros: {{views}})",
+    "neverOpened": "dar neatidaryta",
+    "revoke": "Atšaukti nuorodą",
+    "revokeTitle": "Atšaukti nuorodą, skirtą {{name}}?",
+    "revokeText": "Nuoroda iškart nustoja veikti. Asmens jau atsisiųstos kopijos lieka jam.",
+    "revoked": "Nuoroda atšaukta",
+    "page": {
+      "for": "Bendrinama su: {{name}}",
+      "invalid": "Ši nuoroda negalioja arba baigėsi jos galiojimas, arba dokumentas ištrintas. Kreipkitės į asmenį, kuris jums ją davė."
+    }
+  },
+  "areas": {
+    "general": "Bendra",
+    "unknown": "Kita sritis",
+    "label": "Sritis",
+    "target": "Paskirties sritis",
+    "access": {
+      "READ": "Tik peržiūrėti",
+      "EDIT": "Peržiūrėti ir redaguoti",
+      "DELETE": "Redaguoti ir ištrinti"
+    }
+  },
+  "reminders": {
+    "title": "Priminimai",
+    "cardTitle": "Priminimas",
+    "add": "Pridėti priminimą",
+    "edit": "Redaguoti priminimą",
+    "create": "Sukurti",
+    "created": "Priminimas pridėtas",
+    "saved": "Priminimas išsaugotas",
+    "deleted": "Priminimas ištrintas",
+    "markedDone": "Atlikta",
+    "dueDate": "Terminas",
+    "note": "Pastaba",
+    "notePlaceholder": "pvz., patikrinti mokėjimą",
+    "assignee": "Kas tuo pasirūpins?",
+    "assigneeHint": "Šis asmuo matys priminimą skiltyje „Mano“ ir gaus pranešimą el. paštu. Pasirinkti galima bet kurį, kas mato dokumentą.",
+    "me": "{{name}} (aš)",
+    "assignedTo": "kam: {{name}}",
+    "doneBy": "atliko {{name}}",
+    "markDone": "Pažymėti kaip atliktą",
+    "reopen": "Atidaryti iš naujo",
+    "delete": {
+      "label": "Ištrinti priminimą",
+      "title": "Ištrinti priminimą?",
+      "text": "Priminimas bus pašalintas. Dokumentas liks nepakeistas."
+    },
+    "accept": "Pridėti",
+    "dismiss": "Atmesti pasiūlymą",
+    "suggestionsHint": "DI šiame dokumente rado terminų:",
+    "none": "Atvirų priminimų nėra.",
+    "showDone_one": "Rodyti {{count, number}} atliktą priminimą",
+    "showDone_few": "Rodyti {{count, number}} atliktus priminimus",
+    "showDone_many": "Rodyti {{count, number}} atlikto priminimo",
+    "showDone_other": "Rodyti {{count, number}} atliktų priminimų",
+    "hideDone": "Slėpti atliktus",
+    "scope": {
+      "label": "Kurie priminimai",
+      "mine": "Mano",
+      "all": "Visi"
+    },
+    "dueTitle": "Aktualūs",
+    "nothingDue": "Šiandien aktualių priminimų nėra.",
+    "upcomingTitle": "Artėjantys",
+    "suggestionsTitle": "Siūlomi terminai",
+    "suggestionsPageHint": "Artimiausių šešių mėnesių terminai, kuriuos DI rado dokumentuose. Pridėkite juos kaip priminimą arba atmeskite.",
+    "emptyTitle": "Priminimų nėra",
+    "emptyText": "Pridėkite priminimą prie dokumento – arba priimkite DI pasiūlytą.",
+    "repeat": {
+      "label": "Kartoti",
+      "hint": "Pažymėjus priminimą kaip atliktą, kitas sukuriamas tokiu pačiu intervalu.",
+      "none": "Vieną kartą",
+      "m1": "Kas mėnesį",
+      "m3": "Kas ketvirtį",
+      "m6": "Kas pusmetį",
+      "m12": "Kasmet",
+      "m24": "Kas dvejus metus",
+      "months_one": "Kas {{count}} mėnesį",
+      "months_few": "Kas {{count}} mėnesius",
+      "months_many": "Kas {{count}} mėnesio",
+      "months_other": "Kas {{count}} mėnesių"
+    },
+    "fromContract": "iš sutarties"
+  },
+  "pages": {
+    "button": "Puslapiai",
+    "title": "Redaguoti puslapius",
+    "intro": "Vilkite puslapius arba perkelkite juos rodyklėmis, pasukite ar pašalinkite. Išsaugojus sukuriama nauja versija – ankstesnė išlieka.",
+    "page": "{{number}} puslapis",
+    "wasPage": "buvo {{number}}",
+    "moveLeft": "Perkelti į priekį",
+    "moveRight": "Perkelti atgal",
+    "rotate": "Pasukti 90°",
+    "remove": "Pašalinti puslapį",
+    "keep": "Palikti puslapį",
+    "noneLeft": "Turi likti bent vienas puslapis.",
+    "saveFirst": "Pirmiausia išsaugokite pakeitimus",
+    "saved": "Puslapiai išsaugoti",
+    "split": {
+      "here": "Nuo čia – atskiras dokumentas",
+      "title": "Padalyti dokumentą?",
+      "text": "{{page}} puslapis ir visi tolesni taps atskiru dokumentu toje pačioje srityje. Jis bus nuskaitytas ir priskirtas kaip naujai gautas; šiame dokumente liks ankstesni puslapiai.",
+      "confirm": "Padalyti",
+      "done": "Dokumentas padalytas",
+      "open": "Atidaryti naują dokumentą"
+    },
+    "merge": {
+      "button": "Prijungti dokumentus",
+      "title": "Prijungti dokumentus",
+      "intro": "Pasirinktų dokumentų puslapiai šia tvarka bus pridėti „{{title}}“ pabaigoje.",
+      "search": "Ieškoti dokumentų…",
+      "none": "Tinkamų dokumentų nėra.",
+      "noDeleteRight": "Negalite jo ištrinti – todėl negalite ir prijungti.",
+      "hint": "Prijungti dokumentai po to perkeliami į šiukšlinę; 30 dienų juos galima atkurti istorijoje.",
+      "confirm_one": "Prijungti {{count}} dokumentą",
+      "confirm_few": "Prijungti {{count}} dokumentus",
+      "confirm_many": "Prijungti {{count}} dokumento",
+      "confirm_other": "Prijungti {{count}} dokumentų",
+      "done_one": "Prijungtas {{count}} dokumentas",
+      "done_few": "Prijungti {{count}} dokumentai",
+      "done_many": "Prijungta {{count}} dokumento",
+      "done_other": "Prijungta {{count}} dokumentų"
+    }
+  },
+  "contracts": {
+    "nav": "Sutartys",
+    "title": "Sutartys",
+    "pageIntro": "Visų jums matomų sutarčių galiojimo laikotarpiai ir įspėjimo terminai – pirmiausia tos, dėl kurių netrukus reikės ką nors daryti.",
+    "scope": {
+      "label": "Rodyti",
+      "running": "Galiojančias",
+      "all": "Visas"
+    },
+    "emptyTitle": "Sutarčių dar neįvesta",
+    "emptyText": "Atidarykite dokumentą, pavyzdžiui, elektros ar mobiliojo ryšio sutartį, ir įveskite jos galiojimo laikotarpį bei įspėjimo terminą. Tada likus pakankamai laiko iki termino pabaigos atsiras priminimas.",
+    "cardTitle": "Sutartis",
+    "none": "Ar tai sutartis? Nurodžius galiojimo laikotarpį ir įspėjimo terminą, AIDocuments laiku primins ją nutraukti.",
+    "add": "Įvesti kaip sutartį",
+    "edit": "Redaguoti sutartį",
+    "intro": "Pagal galiojimo pabaigą ir įspėjimo terminą apskaičiuojama, iki kada reikia nutraukti sutartį. Prieš tai atsiras priminimas; jei sutartis nenutraukiama iki galiojimo pabaigos, ji pratęsiama automatiškai.",
+    "saved": "Sutartis išsaugota",
+    "removed": "Sutarties duomenys pašalinti",
+    "remove": {
+      "label": "Pašalinti sutarties duomenis",
+      "title": "Pašalinti sutarties duomenis?",
+      "text": "Galiojimo laikotarpis, įspėjimo terminas ir su jais susijęs atviras priminimas bus pašalinti. Pats dokumentas išliks."
+    },
+    "openEnded": "neterminuota",
+    "months_one": "{{count}} mėnuo",
+    "months_few": "{{count}} mėnesiai",
+    "months_many": "{{count}} mėnesio",
+    "months_other": "{{count}} mėnesių",
+    "amountHint": "pvz., „49,90 € per mėnesį“",
+    "endDateHint": "Dabartinio galiojimo laikotarpio pabaiga; tuščia = neterminuota",
+    "noticeHint": "Mėnesiai iki galiojimo pabaigos; tuščia = iki galiojimo pabaigos",
+    "renewalHint": "Jei sutartis nenutraukiama, ji pratęsiama tiek mėnesių; 0 = ji baigiasi",
+    "cancelledHint": "Tada ji nebepratęsiama ir priminimai nebeatsiranda.",
+    "fields": {
+      "partner": "Sutarties šalis",
+      "amount": "Suma",
+      "startDate": "Sutarties pradžia",
+      "endDate": "Galioja iki",
+      "notice": "Įspėjimo terminas (mėn.)",
+      "renewal": "Pratęsimas (mėn.)",
+      "deadline": "Nutraukti iki",
+      "reminderDays": "Priminti (prieš kiek dienų)",
+      "cancelled": "Nutraukta"
+    },
+    "status": {
+      "ACTIVE": "Galioja",
+      "DUE_SOON": "Artėja terminas",
+      "NOTICE_MISSED": "Terminas praleistas",
+      "CANCELLED": "Nutraukta",
+      "ENDED": "Pasibaigė",
+      "OPEN_ENDED": "Neterminuota"
+    },
+    "row": {
+      "cancelBy": "nutraukti iki {{date}}",
+      "endsOn": "baigiasi {{date}}",
+      "term": "galioja iki {{date}}",
+      "renews_one": "pratęsiama {{count}} mėnesiui",
+      "renews_few": "pratęsiama {{count}} mėnesiams",
+      "renews_many": "pratęsiama {{count}} mėnesio",
+      "renews_other": "pratęsiama {{count}} mėnesių"
+    }
+  },
+  "passkeys": {
+    "title": "Slaptarakčiai",
+    "intro": "Su slaptarakčiu prisijungiate be slaptažodžio – atrakinę jį piršto atspaudu, veidu arba įrenginio PIN kodu. Jis veikia tik šiuo adresu; suklastota svetainė negali juo pasinaudoti.",
+    "none": "Slaptarakčių dar nepridėta.",
+    "add": "Pridėti slaptaraktį",
+    "create": "Sukurti slaptaraktį",
+    "name": "Pavadinimas",
+    "nameHint": "Kad vėliau jį atpažintumėte, pvz., „Nešiojamasis kompiuteris“ arba „Slaptažodžių tvarkyklė“.",
+    "password": "Jūsų slaptažodis",
+    "passwordHint": "Kas prideda slaptaraktį, nuo tada gali prisijungti be slaptažodžio – todėl vieną kartą patvirtinkite.",
+    "added": "Slaptaraktis pridėtas",
+    "removed": "Slaptaraktis pašalintas",
+    "synced": "sinchronizuotas",
+    "lastUsed": "paskutinį kartą naudotas {{time}}",
+    "created": "pridėtas {{time}}, dar nenaudotas",
+    "unsupported": "Ši naršyklė čia negali naudoti slaptarakčių. Slaptarakčiai veikia tik per HTTPS (arba localhost).",
+    "unsupportedIp": "Slaptarakčiai veikia tik per HTTPS ir tik tada, kai adrese yra pavadinimas, o ne IP adresas.",
+    "remove": {
+      "label": "Pašalinti slaptaraktį",
+      "title": "Pašalinti slaptaraktį?",
+      "text": "Po to niekas nebegalės prisijungti su „{{name}}“. Jis liks išsaugotas slaptažodžių tvarkyklėje arba įrenginyje, kol jo ten neištrinsite.",
+      "confirm": "Pašalinti"
+    }
+  },
+  "documentTypes": {
+    "invoice": "Sąskaita faktūra",
+    "quote": "Pasiūlymas",
+    "order": "Užsakymas",
+    "deliveryNote": "Važtaraštis",
+    "paymentReminder": "Priminimas apie mokėjimą",
+    "contract": "Sutartis",
+    "cancellation": "Nutraukimas",
+    "bankStatement": "Sąskaitos išrašas",
+    "insurance": "Draudimas",
+    "tax": "Mokestis",
+    "payslip": "Atlyginimo lapelis",
+    "officialLetter": "Oficialus raštas",
+    "certificate": "Pažyma",
+    "reference": "Rekomendacija",
+    "medicalLetter": "Gydytojo išrašas",
+    "letter": "Laiškas",
+    "report": "Ataskaita",
+    "manual": "Instrukcija",
+    "form": "Forma",
+    "other": "Kita"
+  },
+  "einvoice": {
+    "title": "E. sąskaita faktūra",
+    "creditNoteTitle": "Kreditinė sąskaita faktūra (e. sąskaita)",
+    "amountDue": "Mokėtina suma",
+    "creditAmount": "Kredituojama suma",
+    "dueOn": "apmokėti iki {{date}}",
+    "exact": "Tiksliai nuskaityta iš XML failo, be DI · {{format}}",
+    "downloadXml": "Atsisiųsti XML",
+    "copy": "Kopijuoti: {{label}}",
+    "copied": "Nukopijuota: {{label}}",
+    "copyFailed": "Čia kopijuoti negalima.",
+    "fields": {
+      "number": "Sąskaitos numeris",
+      "issueDate": "Sąskaitos data",
+      "seller": "Pardavėjas",
+      "buyer": "Pirkėjas",
+      "vatId": "PVM kodas",
+      "buyerReference": "Pirkėjo nuoroda",
+      "allowances": "Nuolaidos",
+      "charges": "Antkainiai",
+      "net": "Neto",
+      "tax": "PVM {{rate}}",
+      "gross": "Bruto",
+      "prepaid": "Jau sumokėta",
+      "reference": "Mokėjimo paskirtis",
+      "terms": "Mokėjimo sąlygos"
+    },
+    "lines": {
+      "show_one": "Rodyti {{count, number}} eilutę",
+      "show_few": "Rodyti {{count, number}} eilutes",
+      "show_many": "Rodyti {{count, number}} eilutės",
+      "show_other": "Rodyti {{count, number}} eilučių",
+      "hide": "Slėpti eilutes",
+      "description": "Aprašymas",
+      "quantity": "Kiekis",
+      "unitPrice": "Vieneto kaina",
+      "amount": "Suma"
+    }
+  },
+  "license": {
+    "question": "Kas naudoja AIDocuments?",
+    "usage": {
+      "PRIVATE": "Asmeninis",
+      "CLUB": "Asociacija",
+      "AUTHORITY": "Institucija",
+      "BUSINESS": "Verslas"
+    },
+    "free": "nemokamai",
+    "needsCode": "su atrakinimo kodu",
+    "freeFor": "Nemokama privatiems asmenims, asociacijoms ir valdžios institucijoms.",
+    "businessNeedsCode": "Įmonės AIDocuments atrakina atrakinimo kodu.",
+    "intro": "Nurodykite, kas naudoja AIDocuments. Įmonės čia įveda savo atrakinimo kodą – jame nurodyta įmonė, kuriai jis išduotas.",
+    "code": "Atrakinimo kodas",
+    "codeHint": "Prasideda AIDOCS-. Galite jį įvesti ir vėliau skiltyje Nustatymai → Licencija; iki tol viskas veikia.",
+    "codeLaterHint": "Prasideda AIDOCS-. Be kodo viskas veikia, tik rodomas pranešimas.",
+    "codeKeepHint": "Kodas išsaugotas. Palikite tuščią, kad jį paliktumėte, arba įveskite naują.",
+    "request": "Dar neturite kodo? Rašykite adresu <mail>{{email}}</mail> – nurodydami įmonės pavadinimą tokį, koks turi būti kode.",
+    "requestSubject": "AIDocuments atrakinimo kodas",
+    "removeCode": "Pašalinti kodą",
+    "saved": "Licencija išsaugota",
+    "licensedTo": "Licencijos turėtojas: {{name}}",
+    "validUntil": "galioja iki {{date}}",
+    "unlimited": "galioja neterminuotai",
+    "number": "Licencijos Nr. {{id}}",
+    "expired": "Atrakinimo kodo, skirto {{name}}, galiojimas pasibaigė {{date}}.",
+    "storedInvalid": "Išsaugotas atrakinimo kodas negalioja. Įveskite jį iš naujo.",
+    "missing": "Čia AIDocuments naudoja įmonė, bet jis dar neatrakintas. Įveskite atrakinimo kodą.",
+    "missingUser": "Ši įdiegtis dar neatrakinta verslo naudojimui. Kreipkitės į administratorių.",
+    "freeState": "Nemokamas naudojimas – {{usage}}.",
+    "unset": "Nurodykite, kas naudoja AIDocuments – privatiems asmenims, asociacijoms ir valdžios institucijoms jis nemokamas.",
+    "action": "Atidaryti licenciją",
+    "sidebarFree": "Naudojama nemokamai · {{usage}}",
+    "sidebarUnlicensed": "Dar neatrakinta"
+  }
+}

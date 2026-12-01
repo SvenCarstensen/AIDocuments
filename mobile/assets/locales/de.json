@@ -1,0 +1,1099 @@
+{
+  "common": {
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "remove": "Entfernen",
+    "add": "Hinzufügen",
+    "back": "Zurück",
+    "retry": "Erneut versuchen",
+    "loading": "Lädt",
+    "language": "Sprache",
+    "testConnection": "Verbindung testen",
+    "saveFirst": "Bitte zuerst speichern",
+    "username": "Benutzername",
+    "usernameHint": "3–50 Zeichen: Buchstaben, Ziffern, Punkt, Bindestrich, Unterstrich, @",
+    "password": "Passwort",
+    "newPassword": "Neues Passwort",
+    "passwordHint": "Mindestens 8 Zeichen",
+    "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+    "justNow": "gerade eben",
+    "documentCount_one": "{{count, number}} Dokument",
+    "documentCount_other": "{{count, number}} Dokumente",
+    "role": {
+      "ADMIN": "Admin",
+      "USER": "Benutzer"
+    },
+    "fileSize": {
+      "bytes": "{{value}} B",
+      "kilobytes": "{{value}} KB",
+      "megabytes": "{{value}} MB"
+    }
+  },
+  "errors": {
+    "noConnection": "Keine Verbindung zum Server",
+    "server": "Der Server meldet einen Fehler ({{status}}).",
+    "forbidden": "Dafür fehlt die Berechtigung.",
+    "unreachable": "Der Server ist nicht erreichbar.",
+    "unexpected": "Unerwarteter Fehler.",
+    "languageLoad": "Die Sprache konnte nicht geladen werden."
+  },
+  "auth": {
+    "login": {
+      "title": "Willkommen zurück",
+      "subtitle": "Melde dich an, um auf deine Dokumente zuzugreifen.",
+      "submit": "Anmelden",
+      "or": "oder",
+      "passkey": "Mit Passkey anmelden"
+    },
+    "setup": {
+      "title": "AIDocuments einrichten",
+      "subtitle": "Lege zuerst das Administratorkonto an. Weitere Benutzer kannst du danach in den Einstellungen hinzufügen.",
+      "code": "Einrichtungscode",
+      "codeHint": "Steht beim Start im Protokoll des Servers (Docker: docker compose logs).",
+      "adminAccount": "Administratorkonto",
+      "repeatPassword": "Passwort wiederholen",
+      "submit": "Konto anlegen und starten",
+      "features": {
+        "import": "PDFs aus Postfach und Eingangsordner",
+        "ai": "KI fasst zusammen und verschlagwortet",
+        "search": "Volltextsuche bis ins Dokument"
+      }
+    },
+    "twoFactor": {
+      "title": "Anmeldung bestätigen",
+      "subtitle": "Gib den 6-stelligen Code aus deiner Authenticator-App ein.",
+      "code": "Code",
+      "codeHint": "Kein Zugriff auf die App? Gib stattdessen einen deiner Wiederherstellungscodes ein.",
+      "submit": "Bestätigen",
+      "back": "Zurück zur Anmeldung"
+    },
+    "twoFactorRequired": {
+      "title": "Zwei-Faktor-Anmeldung einrichten",
+      "subtitle": "Für Administratoren ist die Zwei-Faktor-Anmeldung Pflicht. Richte sie jetzt ein, um fortzufahren.",
+      "intro": "Du brauchst dafür eine Authenticator-App auf deinem Handy (z. B. Google Authenticator, Microsoft Authenticator, 1Password oder Aegis)."
+    }
+  },
+  "shell": {
+    "upload": "Hochladen",
+    "theme": {
+      "light": "Helles Design",
+      "dark": "Dunkles Design"
+    },
+    "search": {
+      "placeholder": "Stichwortsuche: Dokumente, Schlagworte, Inhalte …",
+      "placeholderAi": "KI-Suche: Frag in eigenen Worten – z. B. „Rechnungen von Kia aus 2024“",
+      "labelAi": "KI",
+      "label": "Dokumente durchsuchen",
+      "clear": "Suche leeren",
+      "askFailed": "Es wird nach Stichworten gesucht."
+    },
+    "userMenu": {
+      "label": "Benutzermenü ({{name}})",
+      "aiActive": "KI aktiv",
+      "aiNotConfigured": "KI nicht eingerichtet",
+      "changePassword": "Passwort ändern",
+      "licenses": "Lizenzen von Drittanbietern",
+      "logout": "Abmelden"
+    },
+    "passwordDialog": {
+      "current": "Aktuelles Passwort",
+      "repeat": "Neues Passwort wiederholen",
+      "changed": "Passwort geändert"
+    },
+    "dropzone": {
+      "title": "PDFs oder Fotos hier ablegen",
+      "hint": "Mehrere Dateien auf einmal sind möglich. Fotos (JPG, PNG, HEIC) und E-Rechnungen (XML) werden zu PDFs. Alles wird gespeichert, analysiert und verschlagwortet."
+    },
+    "remindersDue_one": "{{count, number}} Wiedervorlage fällig",
+    "remindersDue_other": "{{count, number}} Wiedervorlagen fällig",
+    "profile": {
+      "email": "E-Mail-Adresse",
+      "saved": "Gespeichert"
+    },
+    "notifications": {
+      "title": "E-Mail-Benachrichtigungen",
+      "emailHint": "Hierher gehen fällige Wiedervorlagen, die dir zugewiesen sind, und die Benachrichtigungen, die du unten einschaltest – in der Sprache, in der du die Anwendung gerade nutzt. Leer lassen, wenn du keine E-Mails möchtest.",
+      "digest": "Täglich neue Dokumente",
+      "digestHint": "Einmal am Tag eine Liste der Dokumente, die in deinen Bereichen hinzugekommen sind – nur an Tagen mit neuen Dokumenten.",
+      "admin": "Hinweise für Admins",
+      "adminHint": "Wenn Aufbewahrungsfristen ablaufen (gelöscht wird nichts von selbst) und wenn sich ein Postfach wiederholt nicht abrufen lässt.",
+      "needsEmail": "Ohne Adresse gehen keine E-Mails hinaus."
+    }
+  },
+  "upload": {
+    "onlyPdf": "Es können nur PDFs, Fotos (JPG, PNG, HEIC) und E-Rechnungen (XML) hinzugefügt werden.",
+    "uploadingFile": "„{{name}}“ wird hochgeladen …",
+    "uploadingFiles_one": "{{count, number}} Datei wird hochgeladen …",
+    "uploadingFiles_other": "{{count, number}} Dateien werden hochgeladen …",
+    "created_one": "{{count, number}} Dokument hinzugefügt",
+    "created_other": "{{count, number}} Dokumente hinzugefügt",
+    "processingInBackground": "Die Verarbeitung läuft im Hintergrund.",
+    "duplicates_one": "{{count, number}} bereits vorhanden",
+    "duplicates_other": "{{count, number}} bereits vorhanden",
+    "rejected_one": "{{count, number}} Datei nicht übernommen",
+    "rejected_other": "{{count, number}} Dateien nicht übernommen",
+    "onlyDuplicates_one": "Dieses Dokument ist bereits vorhanden.",
+    "onlyDuplicates_other": "Diese Dokumente sind bereits vorhanden.",
+    "noneValid": "Keine der Dateien konnte übernommen werden.",
+    "failed": "Hochladen fehlgeschlagen",
+    "intoArea": "Bereich: {{area}}",
+    "combine": {
+      "title": "Fotos zu einem Dokument zusammenfassen?",
+      "text": "Du hast mehrere Fotos ausgewählt. Sind es die Seiten eines Dokuments – etwa eines mehrseitigen Briefs –, werden sie in der Reihenfolge ihrer Dateinamen zu einem PDF; die Reihenfolge lässt sich danach unter „Seiten“ ändern. Sonst wird jedes Foto ein eigenes Dokument.",
+      "one": "Als ein Dokument",
+      "separate": "Jedes Foto einzeln",
+      "tooMuch": "Für ein Dokument sind es zu viele oder zu große Fotos (höchstens 100 Fotos und zusammen 240 MB)."
+    }
+  },
+  "documents": {
+    "status": {
+      "pending": "Wartet",
+      "processing": "Wird analysiert",
+      "failed": "Fehler",
+      "textOnly": "Ohne KI"
+    },
+    "ocrBadge": "Texterkennung",
+    "aiNotice": {
+      "text": "Die KI ist noch nicht eingerichtet. Neue Dokumente sind über ihren Text durchsuchbar, werden aber nicht zusammengefasst und verschlagwortet.",
+      "builtinOcr": "Scans ohne Textebene liest die eingebaute Texterkennung – so sind auch sie durchsuchbar.",
+      "action": "Jetzt einrichten"
+    },
+    "searchResults_one": "<count>{{count, number}} Treffer</count> <query>für „{{query}}“</query>",
+    "searchResults_other": "<count>{{count, number}} Treffer</count> <query>für „{{query}}“</query>",
+    "progress": {
+      "inProgress": "{{documents, number}} in Bearbeitung",
+      "inProgressHint": "Warten auf die KI-Analyse oder werden gerade analysiert",
+      "remaining": "noch ca. {{duration}}",
+      "remainingLessThan": "noch unter {{duration}}",
+      "finishHint": "Voraussichtlich fertig: {{time}} Uhr – geschätzt aus dem Tempo der zuletzt bearbeiteten Dokumente"
+    },
+    "sort": {
+      "label": "Sortierung",
+      "relevance": "Beste Treffer",
+      "newest": "Neueste zuerst",
+      "date": "Nach Dokumentdatum"
+    },
+    "view": {
+      "grid": "Kachelansicht",
+      "list": "Listenansicht"
+    },
+    "pageSize": {
+      "label": "Anzahl sichtbarer Dokumente",
+      "all": "Alle"
+    },
+    "filters": {
+      "title": "Filter",
+      "titleWithCount": "Filter ({{active, number}})",
+      "apply": "Anzeigen",
+      "hint": "Sobald Dokumente analysiert sind, erscheinen hier Dokumentarten, Schlagworte und Absender zum Filtern.",
+      "dateFrom": "von",
+      "dateTo": "bis",
+      "status": "Status",
+      "failed": "Fehlgeschlagen",
+      "duplicates": "Mögliche Duplikate",
+      "showAll": "Alle anzeigen",
+      "showLess": "Weniger anzeigen",
+      "activeFrom": "ab {{date}}",
+      "activeTo": "bis {{date}}",
+      "removeOne": "Filter „{{label}}“ entfernen",
+      "removeAll": "Alle Filter entfernen",
+      "clear": "Filter entfernen",
+      "retentionExpired": "Frist abgelaufen"
+    },
+    "empty": {
+      "libraryTitle": "Noch keine Dokumente",
+      "libraryHint": "Ziehe PDFs oder Fotos einfach in dieses Fenster oder nutze „Hochladen“.",
+      "libraryHintAdmin": "Ziehe PDFs oder Fotos einfach in dieses Fenster oder nutze „Hochladen“. Unter Einstellungen richtest du ein Postfach oder einen Eingangsordner ein, aus dem neue Dokumente automatisch übernommen werden.",
+      "noResultsTitle": "Nichts gefunden",
+      "noResultsSearch": "Kein Dokument passt zu dieser Suche. Die Suche findet auch Wortteile – versuche es mit einem kürzeren Begriff oder weniger Wörtern.",
+      "noResultsFilters": "Kein Dokument passt zu den gewählten Filtern."
+    },
+    "loadingAll_one": "{{loaded, number}} von {{count, number}} Dokument geladen …",
+    "loadingAll_other": "{{loaded, number}} von {{count, number}} Dokumenten geladen …",
+    "loadMore": "Weitere laden ({{remaining, number}})",
+    "aiSearch": {
+      "notice": "KI-Suche: „{{question}}“. Die Filter zeigen, wie die Frage verstanden wurde."
+    },
+    "export": {
+      "label_one": "{{count, number}} Dokument als ZIP exportieren",
+      "label_other": "Alle {{count, number}} Dokumente dieser Liste als ZIP exportieren",
+      "started_one": "Export von {{count, number}} Dokument gestartet",
+      "started_other": "Export von {{count, number}} Dokumenten gestartet",
+      "contents": "Die ZIP-Datei enthält die PDFs sowie alle Angaben als Tabelle (documents.csv) und als documents.json.",
+      "failed": "Export fehlgeschlagen"
+    },
+    "mailboxNotice": {
+      "text_one": "Das Postfach „{{names}}“ lässt sich seit mehreren Versuchen nicht abrufen – von dort kommen gerade keine Dokumente an.",
+      "text_other": "Diese Postfächer lassen sich seit mehreren Versuchen nicht abrufen: {{names}}. Von dort kommen gerade keine Dokumente an.",
+      "action": "Postfächer ansehen"
+    },
+    "backupNotice": {
+      "never": "Es gibt noch keine Sicherung deiner Dokumente.",
+      "overdue": "Zuletzt gesichert: {{when}}. Das ist länger her als eingestellt.",
+      "failed": "Die automatische Sicherung ist fehlgeschlagen: {{reason}}",
+      "action": "Zur Sicherung"
+    }
+  },
+  "document": {
+    "backToList": "Zur Übersicht",
+    "download": "Herunterladen",
+    "reprocess": "Neu analysieren",
+    "reprocessHint": "PDF erneut auslesen und von der KI analysieren lassen",
+    "reprocessStarted": "Das Dokument wird neu analysiert.",
+    "deleted": "Dokument gelöscht",
+    "pdfTitle": "PDF: {{title}}",
+    "pdf": {
+      "unsaved": "Ungespeicherte Änderungen am Dokument",
+      "discard": "Verwerfen",
+      "save": "Änderungen speichern",
+      "saved": "Änderungen gespeichert – das Original bleibt erhalten.",
+      "modified": "Geändert am {{when}} – das Original ist aufbewahrt.",
+      "downloadOriginal": "Original herunterladen",
+      "restoreOriginal": "Original wiederherstellen",
+      "restoreTitle": "Original wiederherstellen?",
+      "restoreText": "Die geänderte Fassung wird verworfen. Das Dokument ist danach wieder genau so wie beim Eingang.",
+      "restored": "Original wiederhergestellt"
+    },
+    "duplicate": {
+      "notice": "Möglicherweise doppelt: Dieses Dokument gleicht inhaltlich „{{title}}“.",
+      "open": "Zum anderen Dokument",
+      "dismiss": "Kein Duplikat",
+      "dismissed": "Vermerkt: kein Duplikat"
+    },
+    "openInNewTab": "In neuem Tab öffnen",
+    "processingNotice": "Das Dokument wird gerade verarbeitet. Zusammenfassung und Schlagworte erscheinen hier, sobald die Analyse fertig ist.",
+    "textOnlyNotice": "Ohne KI erschlossen: Das Dokument ist über seinen Text durchsuchbar, hat aber keine Zusammenfassung und keine automatischen Schlagworte.",
+    "tabs": {
+      "overview": "Übersicht",
+      "text": "Volltext",
+      "chat": "Fragen"
+    },
+    "fields": {
+      "title": "Titel",
+      "category": "Dokumentart",
+      "documentDate": "Dokumentdatum",
+      "correspondent": "Absender",
+      "tags": "Schlagworte",
+      "summary": "Zusammenfassung"
+    },
+    "tags": {
+      "allWith": "Alle Dokumente mit „{{tag}}“",
+      "none": "Keine Schlagworte. <add>Hinzufügen</add>",
+      "inputHint": "Mit Enter oder Komma bestätigen. Vorschläge sind bereits verwendete Schlagworte.",
+      "inputPlaceholder": "Schlagwort eingeben …",
+      "remove": "Schlagwort „{{tag}}“ entfernen"
+    },
+    "keyFacts": "Kerndaten",
+    "details": {
+      "title": "Details",
+      "file": "Datei",
+      "size": "Umfang",
+      "pageCount_one": "{{count, number}} Seite",
+      "pageCount_other": "{{count, number}} Seiten",
+      "language": "Sprache",
+      "source": "Herkunft",
+      "mailSubject": "Betreff",
+      "mailFrom": "Von",
+      "mailReceived": "Empfangen",
+      "added": "Hinzugefügt",
+      "text": "Text"
+    },
+    "source": {
+      "MAIL": "E-Mail-Postfach",
+      "FOLDER": "Eingangsordner",
+      "UPLOAD": "Hochgeladen"
+    },
+    "noText": "Für dieses Dokument liegt kein Text vor – vermutlich ein Scan ohne Textebene. Mit eingerichteter KI und aktivierter Texterkennung wird der Inhalt beim Analysieren transkribiert.",
+    "edit": {
+      "title": "Dokument bearbeiten",
+      "saved": "Änderungen gespeichert",
+      "areaHint": "Bestimmt, wer das Dokument sieht.",
+      "areaMoveHint": "Danach sehen es nur noch Mitglieder von „{{area}}“ und Administratoren."
+    },
+    "delete": {
+      "title": "Dokument löschen?",
+      "text": "„{{title}}“ wird gelöscht. In der Historie lässt sich das 30 Tage lang rückgängig machen, danach wird es endgültig entfernt.",
+      "confirm": "Löschen"
+    },
+    "chat": {
+      "intro": "Stell eine Frage zu diesem Dokument – die KI antwortet anhand seines Inhalts.",
+      "placeholder": "Frag etwas zu diesem Dokument …",
+      "send": "Senden",
+      "thinking": "Die KI liest das Dokument …",
+      "notConfigured": "Für Fragen an das Dokument muss eine KI eingerichtet sein.",
+      "restart": "Neu beginnen",
+      "suggestions": {
+        "summary": "Worum geht es in diesem Dokument?",
+        "deadlines": "Gibt es Fristen oder Termine?",
+        "amounts": "Welche Beträge werden genannt?"
+      }
+    },
+    "versions": {
+      "title": "Fassungen",
+      "intro": "Jede Änderung am PDF ergibt eine neue Fassung. Ältere Fassungen bleiben erhalten und lassen sich ansehen, herunterladen oder wiederherstellen.",
+      "current": "aktuell",
+      "view": "Fassung {{number}} ansehen",
+      "download": "Fassung {{number}} herunterladen",
+      "restore": "Fassung {{number}} wiederherstellen",
+      "restoreTitle": "Fassung {{number}} wiederherstellen?",
+      "restoreText": "Die Fassung wird zur aktuellen. Die jetzige Fassung bleibt erhalten, und der Schritt lässt sich in der Historie rückgängig machen.",
+      "restoreConfirm": "Wiederherstellen",
+      "restored": "Fassung {{number}} wiederhergestellt",
+      "kinds": {
+        "IMPORTED": "Importiert",
+        "EDITED": "Bearbeitet",
+        "ORIGINAL_RESTORED": "Original wiederhergestellt",
+        "VERSION_RESTORED": "Fassung {{from}} wiederhergestellt",
+        "UNDONE": "Änderung rückgängig gemacht",
+        "PAGES": "Seiten geändert",
+        "MERGED": "Dokumente angehängt"
+      }
+    },
+    "retention": {
+      "label": "Aufbewahrung",
+      "until": "bis {{date}} – bis dahin nicht löschbar",
+      "expired": "Frist am {{date}} abgelaufen",
+      "locked": "Aufzubewahren bis {{date}} – erst danach löschbar"
+    },
+    "readOnly": "In diesem Bereich darfst du das Dokument nur ansehen."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "mailboxes": {
+      "title": "Postfächer",
+      "navHint": "IMAP-Server, aus denen PDF- und Foto-Anhänge übernommen werden",
+      "intro": "Aus diesen IMAP-Postfächern werden PDF-Anhänge, angehängte Fotos (als PDF) und E-Rechnungen (XRechnung als XML) automatisch übernommen; der Text der E-Mails und eingebettete Logos nicht. Die Postfächer werden nur gelesen – E-Mails bleiben unverändert und ungelesen.",
+      "add": "Postfach hinzufügen",
+      "emptyTitle": "Noch kein Postfach eingerichtet",
+      "emptyText": "Trage die Zugangsdaten eines IMAP-Postfachs ein – zum Beispiel das Postfach, an das dein Scanner Dokumente schickt.",
+      "paused": "Pausiert",
+      "syncNow": "Jetzt abrufen",
+      "syncing": "Postfach wird abgerufen …",
+      "neverSynced": "Noch nicht abgerufen.",
+      "saved": "Postfach gespeichert",
+      "added": "Postfach hinzugefügt",
+      "firstSyncRunning": "Der erste Abruf läuft bereits.",
+      "removed": "Postfach entfernt",
+      "delete": {
+        "title": "Postfach entfernen?",
+        "text": "„{{name}}“ wird nicht mehr abgerufen. Bereits übernommene Dokumente bleiben erhalten."
+      },
+      "dialog": {
+        "editTitle": "Postfach bearbeiten",
+        "description": "Die Zugangsdaten bekommst du von deinem E-Mail-Anbieter. Das Passwort wird verschlüsselt gespeichert.",
+        "name": "Bezeichnung",
+        "nameHint": "Frei wählbar, z. B. „Scanner“ oder „Rechnungen“",
+        "namePlaceholder": "Scanner",
+        "host": "IMAP-Server",
+        "port": "Port",
+        "security": "Verschlüsselung",
+        "securityNone": "Keine",
+        "securityNoneWarning": "Ohne Verschlüsselung werden Benutzername und Passwort im Klartext übertragen.",
+        "passwordKeepHint": "Leer lassen, um das gespeicherte Passwort zu behalten",
+        "folder": "Ordner",
+        "folderHint": "Meist {{folder}} (Posteingang)",
+        "since": "Nur E-Mails ab",
+        "sinceHint": "Optional – ältere E-Mails werden übersprungen",
+        "enabled": "Automatisch abrufen",
+        "enabledHint": "Das Postfach wird im eingestellten Intervall auf neue Anhänge geprüft.",
+        "filter": {
+          "title": "Filter",
+          "intro": "Ausgewertet werden nur E-Mails, die alle Bedingungen erfüllen. Ein Begriff pro Zeile; Groß- und Kleinschreibung spielen keine Rolle, ein Teil des Textes genügt. Leere Felder schränken nichts ein.",
+          "subjectIncludes": "Betreff enthält einen dieser Begriffe",
+          "subjectExcludes": "Betreff enthält keinen dieser Begriffe",
+          "senderIncludes": "Absender enthält einen dieser Begriffe",
+          "senderExcludes": "Absender enthält keinen dieser Begriffe",
+          "senderHint": "Name oder Adresse, z. B. „@example.com“",
+          "newOnly": "Der Filter gilt für E-Mails, die nach dem letzten Abruf eingehen; schon geprüfte E-Mails werden nicht erneut ausgewertet."
+        },
+        "interval": "Abrufintervall in Minuten",
+        "intervalHint": "Leer lassen für das allgemeine Intervall (zurzeit {{interval}}).",
+        "areaHint": "In diesen Bereich kommen die übernommenen Dokumente."
+      },
+      "filterActive": "Filter aktiv",
+      "schedule": "Abruf alle {{interval}} · nächster {{when}}",
+      "scheduleSoon": "Abruf alle {{interval}} · nächster in Kürze"
+    },
+    "import": {
+      "title": "Abruf & Eingangsordner",
+      "navHint": "Abrufintervall und überwachtes Verzeichnis",
+      "intro": "Legt fest, wie oft nach neuen Dokumenten gesucht wird – in den Postfächern und im Eingangsordner.",
+      "saved": "Einstellungen gespeichert",
+      "interval": {
+        "title": "Abrufintervall",
+        "text": "So oft prüft die Anwendung den Eingangsordner und alle Postfächer ohne eigenes Intervall auf neue Dokumente.",
+        "label": "Alle … Minuten",
+        "nextRun": "Nächster automatischer Abruf {{when}}."
+      },
+      "folder": {
+        "title": "Eingangsordner",
+        "text": "Ein Verzeichnis auf dem Server, das auf neue PDFs, Fotos (JPG, PNG, HEIC) und E-Rechnungen (XML) überwacht wird – etwa das Ziel eines Netzwerkscanners. Unterordner werden mit durchsucht.",
+        "enable": "Eingangsordner überwachen",
+        "path": "Pfad auf dem Server",
+        "pathHint": "Absoluter Pfad. Im Docker-Container ist das der eingebundene Ordner, üblicherweise {{path}}.",
+        "afterImport": "Nach der Übernahme",
+        "keep": "Datei liegen lassen",
+        "move": "In „{{folder}}“ verschieben",
+        "keepHint": "Die Dateien bleiben unverändert. Die Anwendung merkt sich, was sie bereits übernommen hat.",
+        "moveHint": "Übernommene Dateien wandern in den Unterordner „{{folder}}“ – der Eingangsordner bleibt aufgeräumt.",
+        "scanning": "Ordner wird geprüft …",
+        "neverScanned": "Noch nicht geprüft.",
+        "scanNow": "Jetzt prüfen",
+        "scanStarted": "Der Eingangsordner wird geprüft.",
+        "areaHint": "In diesen Bereich kommen die Dokumente aus dem Ordner."
+      }
+    },
+    "ai": {
+      "title": "KI",
+      "navHint": "LLM-Server, Modell und Texterkennung",
+      "intro": "Die KI liest jedes neue PDF, fasst es zusammen, vergibt Dokumentart und Schlagworte und zieht Kerndaten wie Beträge oder Fristen heraus.",
+      "configured": "Eingerichtet",
+      "notConfigured": "Nicht eingerichtet",
+      "saved": "KI-Einstellungen gespeichert",
+      "server": {
+        "title": "LLM-Server",
+        "provider": "Anbieter",
+        "baseUrl": "Server-Adresse",
+        "model": "Modell",
+        "modelPlaceholder": "Modell-ID",
+        "compatibilityMode": "Kompatibilitätsmodus für lokale Modelle",
+        "compatibilityModeHint": "Für Server, die zwar die Anthropic-Schnittstelle sprechen, aber keine PDF-Eingabe und keine strukturierten Ausgaben kennen: Das Dokument geht als Text bzw. bei Scans als Seitenbilder an das Modell. Bei der Claude API ausgeschaltet lassen.",
+        "testIncomplete": "Die Angaben sind noch nicht vollständig"
+      },
+      "privacy": {
+        "title": "Deine Dokumente verlassen bei {{provider}} diesen Rechner",
+        "text": "Zur Analyse wird der Inhalt jedes PDFs an die Server von {{provider}} im Internet übertragen und dort verarbeitet – auch Rechnungen, Verträge, Arztbriefe und Behördenpost.",
+        "recommendation": "<emphasis>Empfehlung:</emphasis> eine lokale KI verwenden. Mit <lmStudio>LM Studio</lmStudio> oder einem <compatible>OpenAI-kompatiblen Server</compatible> im eigenen Netz bleiben alle Inhalte bei dir."
+      },
+      "providers": {
+        "ANTHROPIC": {
+          "urlHint": "Die Claude API von Anthropic. Nur ändern, wenn ein eigenes Gateway davorsteht.",
+          "modelHint": "Claude Opus 5.5 ist die empfohlene Wahl; Sonnet und Haiku sind schneller und günstiger."
+        },
+        "OPENAI": {
+          "urlHint": "Die API von OpenAI. Nur ändern, wenn ein eigenes Gateway davorsteht.",
+          "modelHint": "Die Modell-ID, wie OpenAI sie nennt. Nach dem Speichern des Schlüssels erscheinen hier die verfügbaren Modelle."
+        },
+        "MOONSHOT": {
+          "urlHint": "Die API von Moonshot AI (Kimi). Für Konten der chinesischen Plattform: {{url}}",
+          "modelHint": "Die Modell-ID, wie Moonshot sie nennt. Nach dem Speichern des Schlüssels erscheinen hier die verfügbaren Modelle."
+        },
+        "LM_STUDIO": {
+          "urlHint": "Der lokale Server von LM Studio (in LM Studio unter „Developer“ starten). Läuft AIDocuments in Docker: {{url}}",
+          "modelHint": "Die ID des in LM Studio geladenen Modells. Für Scans braucht es ein Modell mit Bildeingabe, für die Erschließung eines mit Werkzeugaufrufen (Tool Use)."
+        },
+        "OPENAI_COMPATIBLE": {
+          "urlHint": "Adresse eines Servers, der die OpenAI-Schnittstelle spricht – üblicherweise mit /v1 am Ende, z. B. {{url}}",
+          "modelHint": "Die Modell-ID, wie der Server sie nennt. Nach dem Speichern erscheinen hier die Modelle, die er anbietet."
+        }
+      },
+      "apiKey": {
+        "label": "API-Schlüssel",
+        "labelOptional": "API-Schlüssel (optional)",
+        "placeholderStored": "{{mask}} (gespeichert)",
+        "placeholderPreset": "{{mask}} (vorbelegt)",
+        "placeholderNotNeeded": "nicht nötig",
+        "placeholderIfRequired": "nur falls der Server einen verlangt",
+        "hintShown": "Aus der Server-Konfiguration vorbelegt.",
+        "hintRemoving": "Der gespeicherte Schlüssel wird beim Speichern entfernt.",
+        "hintStored": "Ein Schlüssel ist verschlüsselt gespeichert. Leer lassen, um ihn zu behalten – <remove>Schlüssel entfernen</remove>",
+        "hintEnvironment": "Der Schlüssel kommt derzeit aus der Server-Konfiguration (Umgebungsvariable bzw. Konfigurationsdatei). Ein hier eingetragener Schlüssel hat Vorrang.",
+        "hintPreset": "Für diesen Anbieter ist in der Server-Konfiguration ein Schlüssel vorbelegt. Leer lassen, um ihn zu verwenden.",
+        "hintDiscardedOnSwitch": "Der bisher gespeicherte Schlüssel gehört zu {{previous}} und wird beim Wechsel verworfen.",
+        "hintPresetOtherProvider": "Der vorbelegte Schlüssel gilt nur für {{previous}}. Für {{provider}} bitte einen eigenen eintragen.",
+        "hintRequired": "Wird verschlüsselt gespeichert und nie wieder angezeigt.",
+        "hintLocal": "Lokale Server brauchen meist keinen Schlüssel."
+      },
+      "analysis": {
+        "title": "Analyse",
+        "effort": "Gründlichkeit",
+        "effortLevels": {
+          "low": "Schnell",
+          "medium": "Ausgewogen",
+          "high": "Gründlich"
+        },
+        "effortHint": "Gründlicher bedeutet: sorgfältigere Ergebnisse, aber langsamer und teurer je Dokument.",
+        "outputLanguage": "Sprache der Ergebnisse",
+        "outputLanguageHint": "In dieser Sprache schreibt die KI Titel, Zusammenfassung und Schlagworte.",
+        "ocr": "Texterkennung für Scans",
+        "ocrHint": "Gescannte PDFs ohne Textebene lässt die Anwendung von der KI transkribieren – erst dadurch werden sie im Volltext durchsuchbar. Braucht je Scan mehr Zeit bzw. Kosten.",
+        "quickOcrFirst": "Zuerst schnelle Texterkennung, dann mit der KI verfeinern",
+        "quickOcrFirstHint": "Neue Scans liest zuerst die eingebaute Texterkennung (Tesseract) – nach Sekunden sind sie durchsuchbar. Titel, Zusammenfassung und Schlagworte ergänzt die KI danach anhand dieses Textes."
+      },
+      "unanalyzed_one": "{{count, number}} Dokument ist noch nicht von der KI erschlossen.",
+      "unanalyzed_other": "{{count, number}} Dokumente sind noch nicht von der KI erschlossen.",
+      "analyzeNow": "Jetzt analysieren",
+      "analysisStarted_one": "{{count, number}} Dokument wird jetzt analysiert.",
+      "analysisStarted_other": "{{count, number}} Dokumente werden jetzt analysiert."
+    },
+    "users": {
+      "title": "Benutzer",
+      "navHint": "Konten und Rollen",
+      "intro": "Jede Person meldet sich mit einem eigenen Konto an. Administratoren verwalten die Anwendung, Benutzer arbeiten mit den Dokumenten.",
+      "add": "Benutzer anlegen",
+      "you": "Du",
+      "disabled": "Deaktiviert",
+      "lastLogin": "Zuletzt angemeldet {{when}}",
+      "neverLoggedIn": "Noch nie angemeldet",
+      "editUser": "{{name}} bearbeiten",
+      "deleteUser": "{{name}} löschen",
+      "saved": "Benutzer gespeichert",
+      "created": "Benutzer angelegt",
+      "deleted": "Benutzer gelöscht",
+      "delete": {
+        "title": "Benutzer löschen?",
+        "text": "Das Konto „{{name}}“ wird gelöscht und sofort abgemeldet. Dokumente bleiben erhalten."
+      },
+      "dialog": {
+        "selfNotice": "Das ist dein eigenes Konto. Nach dem Speichern musst du dich neu anmelden.",
+        "passwordKeepHint": "Leer lassen, um das Passwort nicht zu ändern. Sonst mindestens 8 Zeichen.",
+        "role": "Rolle",
+        "roleHints": {
+          "ADMIN": "Darf alles – auch Einstellungen ändern, Benutzer verwalten und Dokumente löschen.",
+          "USER": "Darf Dokumente ansehen, durchsuchen, hochladen und ihre Angaben bearbeiten."
+        },
+        "active": "Konto aktiv",
+        "activeHint": "Deaktivierte Konten können sich nicht anmelden; laufende Sitzungen enden sofort.",
+        "create": "Anlegen"
+      },
+      "twoFactor": "2FA",
+      "resetTwoFactor": "Zwei-Faktor-Anmeldung zurücksetzen",
+      "resetTwoFactorHint": "Für dieses Konto ist die Zwei-Faktor-Anmeldung aktiv.",
+      "resetTwoFactorText": "{{name}} meldet sich danach nur mit dem Passwort an und kann die Zwei-Faktor-Anmeldung neu einrichten – etwa nach dem Verlust des Handys mit der App.",
+      "resetTwoFactorConfirm": "Zurücksetzen",
+      "twoFactorReset": "Zwei-Faktor-Anmeldung zurückgesetzt"
+    },
+    "areas": {
+      "title": "Bereiche",
+      "navHint": "Wer welche Dokumente sieht",
+      "intro": "Jedes Dokument liegt in genau einem Bereich. Benutzer sehen nur die Dokumente der Bereiche, in denen sie Mitglied sind, und die der Bereiche für alle.",
+      "add": "Bereich anlegen",
+      "everyone": "Für alle",
+      "restricted": "Eingeschränkt",
+      "visibleForAll": "sichtbar für alle Angemeldeten",
+      "members": "Mitglieder: {{names}}",
+      "adminsOnly": "nur Administratoren",
+      "adminHint": "Administratoren sehen alle Bereiche, auch ohne Mitgliedschaft.",
+      "edit": "{{name}} bearbeiten",
+      "saved": "Bereich gespeichert",
+      "created": "Bereich angelegt",
+      "deleted": "Bereich gelöscht",
+      "delete": {
+        "label": "{{name}} löschen",
+        "title": "Bereich löschen?",
+        "text": "Der Bereich „{{name}}“ wird gelöscht. Das geht nur, solange keine Dokumente, kein Postfach und kein Eingangsordner ihn verwenden."
+      },
+      "dialog": {
+        "name": "Name",
+        "namePlaceholder": "z. B. Buchhaltung",
+        "generalNameHint": "Leer lassen, dann heißt der Bereich in jeder Sprache „Allgemein“.",
+        "everyone": "Für alle sichtbar",
+        "everyoneHint": "Alle angemeldeten Benutzer sehen die Dokumente dieses Bereichs.",
+        "members": "Mitglieder",
+        "membersHint": "Nur Mitglieder und Administratoren sehen die Dokumente dieses Bereichs. Je Mitglied legst du fest, ob es nur lesen, auch bearbeiten oder zusätzlich löschen darf.",
+        "noUsers": "Es gibt noch keine Benutzer ohne Administratorrolle.",
+        "create": "Anlegen",
+        "everyoneAccess": "Alle dürfen",
+        "accessOf": "Recht von {{name}}",
+        "membersHintEveryone": "Alle sehen die Dokumente dieses Bereichs. Mitglieder kannst du hier eintragen, wenn sie mehr dürfen sollen als alle anderen."
+      },
+      "memberWithAccess": "{{name}} ({{access}})"
+    },
+    "retention": {
+      "title": "Aufbewahrung",
+      "navHint": "Fristen und Löschsperre",
+      "intro": "Lege fest, wie lange Dokumente einer Kategorie aufbewahrt werden müssen – etwa Rechnungen zehn Jahre. Gezählt wird ab dem Ende des Jahres, aus dem das Dokument stammt. Bis dahin kann es niemand löschen.",
+      "permanent": "Eine Sperre lässt sich nicht aufheben – auch nicht von Administratoren. Wird eine Regel verkürzt oder gelöscht oder ändert sich die Kategorie eines Dokuments, bleibt die bereits gesetzte Frist bestehen.",
+      "add": "Regel anlegen",
+      "years_one": "{{count, number}} Jahr",
+      "years_other": "{{count, number}} Jahre",
+      "edit": "Regel für {{category}} bearbeiten",
+      "saved": "Regel gespeichert",
+      "created": "Regel angelegt",
+      "deleted": "Regel gelöscht",
+      "emptyTitle": "Noch keine Aufbewahrungsregeln",
+      "emptyText": "Ohne Regel lassen sich Dokumente jederzeit löschen.",
+      "delete": {
+        "label": "Regel für {{category}} löschen",
+        "title": "Regel löschen?",
+        "text": "Neue Dokumente der Kategorie „{{category}}“ bekommen danach keine Frist mehr. Bereits gesperrte Dokumente bleiben bis zum Ende ihrer Frist gesperrt."
+      },
+      "dialog": {
+        "categoryHint": "So, wie sie am Dokument steht; Groß- und Kleinschreibung spielt keine Rolle.",
+        "years": "Aufbewahrungsdauer in Jahren",
+        "yearsHint": "Gezählt ab dem Ende des Jahres des Dokumentdatums (ohne Datum: des Tages der Übernahme).",
+        "shorterHint": "Kürzer gilt nur für Dokumente, die noch keine Frist haben. Bereits gesperrte bleiben es bis zum Ende ihrer bisherigen Frist.",
+        "create": "Anlegen"
+      }
+    },
+    "mailOut": {
+      "title": "E-Mail-Versand",
+      "navHint": "Erinnerungen per E-Mail",
+      "intro": "Über diesen SMTP-Server verschickt die Anwendung Erinnerungen an fällige Wiedervorlagen – einmal je Termin, gesammelt in einer E-Mail je Person. Empfänger ist, wer sich um den Termin kümmert und im Benutzermenü eine Adresse hinterlegt hat.",
+      "enabled": "Erinnerungen per E-Mail verschicken",
+      "enabledHint": "Ausgeschaltet gibt es die Wiedervorlage nur in der Anwendung.",
+      "host": "SMTP-Server",
+      "port": "Port",
+      "security": "Verschlüsselung",
+      "unencrypted": "Keine",
+      "usernameHint": "Leer lassen, wenn der Server keine Anmeldung verlangt.",
+      "passwordKeepHint": "Leer lassen, um das gespeicherte Passwort zu behalten.",
+      "from": "Absenderadresse",
+      "fromHint": "Muss der Server für dein Konto zulassen.",
+      "appUrl": "Adresse der Anwendung",
+      "appUrlHint": "Für Links in den E-Mails, z. B. https://docs.example.com. Leer = ohne Links.",
+      "digestHour": "Versand",
+      "fromHour": "ab {{hour}} Uhr",
+      "saved": "E-Mail-Versand gespeichert",
+      "test": "Testnachricht an {{address}}",
+      "testNeedsAddress": "Für die Testnachricht hinterlege im Benutzermenü deine eigene E-Mail-Adresse.",
+      "testSavedHint": "Der Test verwendet die gespeicherten Einstellungen – bitte vorher speichern."
+    },
+    "backup": {
+      "title": "Sicherung & Import",
+      "navHint": "Alles auf einmal sichern, Exporte übernehmen",
+      "intro": "Eine Sicherung enthält alles, um AIDocuments genau so wiederherzustellen. Ein Import übernimmt Dokumente aus dem Export einer anderen Installation – mit ihren Angaben.",
+      "backupTitle": "Sicherung per Knopfdruck",
+      "backupText": "Ein ZIP mit der Datenbank, allen Dokumenten samt früheren Fassungen, den Vorschaubildern und dem Schlüssel für gespeicherte Kennwörter. Die Anwendung läuft währenddessen weiter.",
+      "size": "Umfang",
+      "sizeValue_one": "etwa {{size}} in {{count, number}} Datei",
+      "sizeValue_other": "etwa {{size}} in {{count, number}} Dateien",
+      "last": "Zuletzt gesichert",
+      "never": "noch nie",
+      "keyWarning": "Die Sicherung ist nicht verschlüsselt und enthält den Schlüssel zu den gespeicherten Kennwörtern (Postfächer, KI, Zwei-Faktor-Anmeldung). Bewahre sie so sicher auf wie die Dokumente selbst.",
+      "restore": "Wiederherstellen: AIDocuments beenden, den Inhalt des ZIPs in ein leeres Datenverzeichnis entpacken und neu starten. Eine Anleitung liegt im ZIP (README.txt).",
+      "encryption": {
+        "label": "Verschlüsselung",
+        "configured": "Mit dem Sicherungspasswort aus der .env",
+        "own": "Mit eigenem Passwort",
+        "none": "Unverschlüsselt",
+        "password": "Passwort",
+        "passwordHint": "Mindestens {{min}} Zeichen. Es wird nirgends gespeichert – ohne es lässt sich die Sicherung nicht mehr öffnen.",
+        "repeat": "Passwort wiederholen",
+        "mismatch": "Die Passwörter stimmen nicht überein.",
+        "configuredNote": "Das ZIP wird mit AES-256 und dem Passwort aus AIDOCS_BACKUP_PASSWORD verschlüsselt. Bewahre es zusätzlich außerhalb des Servers auf, etwa in einem Passwortmanager – fällt der Server aus, brauchst du es zum Wiederherstellen.",
+        "ownNote": "Das ZIP wird mit AES-256 verschlüsselt. Bewahre das Passwort sicher auf, etwa in einem Passwortmanager.",
+        "openWith": "Öffnen lässt es sich mit 7-Zip (Windows, Linux), Keka oder The Unarchiver (macOS) – nicht mit dem eingebauten Entpacken von Windows oder macOS."
+      },
+      "download": "Sicherung herunterladen",
+      "started": "Die Sicherung wird heruntergeladen.",
+      "externalDatabase": "Die Sicherung per Knopfdruck gibt es nur mit der eingebauten Datenbank. Mit MariaDB sicherst du die Datenbank mit deren Werkzeugen (etwa mariadb-dump) und dazu das Datenverzeichnis.",
+      "importTitle": "Export importieren",
+      "importText": "Ein ZIP aus „Exportieren“ in der Dokumentliste – auch aus einer anderen Installation. Titel, Kategorie, Schlagworte und übrige Angaben bleiben, die KI liest die Dokumente nicht noch einmal. Schon vorhandene Dateien werden übersprungen.",
+      "file": "ZIP-Datei",
+      "areaHint": "Hierhin kommen die Dokumente – oder nur die, deren Bereich es hier nicht gibt.",
+      "matchAreas": "In gleichnamige Bereiche legen",
+      "matchAreasHint": "Gibt es hier einen Bereich mit demselben Namen wie im Export, kommen die Dokumente dorthin.",
+      "import": "Importieren",
+      "importing": "Wird importiert …",
+      "result": "Übernommen: {{imported, number}} · schon vorhanden: {{duplicates, number}} · nicht übernommen: {{failed, number}}",
+      "auto": {
+        "title": "Automatische Sicherung",
+        "text": "Einmal am Tag legt AIDocuments eine vollständige Sicherung als ZIP in einen Ordner und behält davon die neuesten Stände. Am besten liegt der Ordner auf einer anderen Platte oder einem Netzlaufwerk – fällt die Platte mit den Daten aus, sind sonst auch die Sicherungen weg.",
+        "enable": "Täglich automatisch sichern",
+        "hour": "Uhrzeit",
+        "keep": "Aufbewahren",
+        "keepHint": "Anzahl der Stände; ältere werden gelöscht.",
+        "directory": "Ordner",
+        "directoryHint": "Vollständiger Pfad auf dem Server. Leer lassen für die Vorgabe. Im Docker-Container muss der Ordner eingebunden sein.",
+        "warnAfterDays": "Warnen nach (Tagen)",
+        "warnAfterDaysHint": "Hinweis in der Dokumentliste, wenn so lange nicht gesichert wurde – von Hand oder automatisch. 0 = nie warnen.",
+        "lastRun": "Letzter Lauf",
+        "nextRun": "Nächster Lauf",
+        "running": "Sicherung läuft …",
+        "ok": "gelungen, {{when}}",
+        "failed": "fehlgeschlagen, {{when}}",
+        "stored_one": "{{count, number}} Stand in {{directory}}",
+        "stored_other": "{{count, number}} Stände in {{directory}}",
+        "runNow": "Jetzt sichern",
+        "saveFirst": "Erst die Änderungen speichern.",
+        "runStarted": "Die Sicherung läuft im Hintergrund.",
+        "done": "Sicherung geschrieben.",
+        "saved": "Einstellungen gespeichert.",
+        "externalDatabase": "Die automatische Sicherung gibt es nur mit der eingebauten Datenbank. Mit MariaDB sicherst du die Datenbank mit deren Werkzeugen (etwa ein nächtliches mariadb-dump) und dazu das Datenverzeichnis.",
+        "encrypted": "Die Stände werden mit AES-256 und dem Sicherungspasswort aus der .env (AIDOCS_BACKUP_PASSWORD) verschlüsselt.",
+        "notEncrypted": "Die Stände werden nicht verschlüsselt. Zum Verschlüsseln AIDOCS_BACKUP_PASSWORD in der .env setzen und AIDocuments neu starten."
+      }
+    },
+    "license": {
+      "title": "Lizenz",
+      "navHint": "Nutzungsart und Freischaltcode"
+    }
+  },
+  "history": {
+    "nav": "Historie",
+    "title": "Historie",
+    "subtitle": "Was mit deinen Dokumenten passiert ist – neueste Einträge zuerst.",
+    "empty": "Noch keine Einträge.",
+    "actions": {
+      "IMPORTED": "Importiert",
+      "EDITED": "Bearbeitet",
+      "DELETED": "Gelöscht"
+    },
+    "changes": {
+      "DETAILS": "Angaben geändert",
+      "FILE": "PDF geändert",
+      "ORIGINAL_RESTORED": "Original wiederhergestellt",
+      "DUPLICATE": "als Duplikat",
+      "VERSION_RESTORED": "Fassung wiederhergestellt"
+    },
+    "by": "von {{user}}",
+    "automatic": "automatisch",
+    "more": "Weitere laden",
+    "undo": "Rückgängig machen",
+    "undone": "Rückgängig gemacht"
+  },
+  "duplicates": {
+    "title": "Mögliches Duplikat",
+    "subtitle": "Die beiden Dokumente gleichen sich inhaltlich. Behalte eines und lösche das andere – oder vermerke, dass es keine Duplikate sind.",
+    "older": "Früher eingegangen",
+    "newer": "Später eingegangen",
+    "deleteThis": "Dieses löschen",
+    "compare": "Nebeneinander vergleichen"
+  },
+  "twoFactor": {
+    "title": "Zwei-Faktor-Anmeldung",
+    "on": "Aktiv",
+    "off": "Aus",
+    "intro": "Schütze dein Konto mit einem zweiten Faktor: Bei der Anmeldung gibst du dann zusätzlich einen Code aus einer Authenticator-App auf deinem Handy ein (z. B. Google Authenticator, Microsoft Authenticator, 1Password, Aegis).",
+    "enable": "Einrichten",
+    "scan": "Scanne den QR-Code mit deiner Authenticator-App oder gib den Schlüssel von Hand ein. Gib dann den Code aus der App und dein Passwort ein.",
+    "qrAlt": "QR-Code für die Authenticator-App",
+    "secret": "Schlüssel",
+    "confirmCode": "Code aus der App",
+    "activate": "Aktivieren",
+    "recoveryTitle": "Wiederherstellungscodes",
+    "recoveryText": "Bewahre diese Wiederherstellungscodes sicher auf. Jeder funktioniert einmal, falls du die App nicht nutzen kannst – etwa wenn dein Handy verloren geht. Sie werden nur jetzt angezeigt.",
+    "download": "Als Datei speichern",
+    "done": "Fertig",
+    "enabled": "Zwei-Faktor-Anmeldung ist aktiv",
+    "disabled": "Zwei-Faktor-Anmeldung ist abgeschaltet",
+    "disableHint": "Zum Abschalten einen aktuellen Code aus der App (oder einen Wiederherstellungscode) und dein Passwort eingeben.",
+    "disable": "Abschalten",
+    "recoveryLeft": "Unbenutzte Wiederherstellungscodes: {{count}}",
+    "adminCannotDisable": "Als Administrator kannst du die Zwei-Faktor-Anmeldung nicht abschalten."
+  },
+  "confirmCode": {
+    "title": "Änderung bestätigen",
+    "text": "Änderungen an Konten, Postfächern und Einstellungen brauchen einen aktuellen Code aus deiner Authenticator-App. Die Bestätigung gilt 10 Minuten.",
+    "submit": "Bestätigen",
+    "passkey": "Mit Passkey bestätigen"
+  },
+  "share": {
+    "button": "Teilen",
+    "title": "Dokument teilen",
+    "intro": "Erstellt einen Link, mit dem eine Person ohne Konto genau dieses Dokument öffnen kann.",
+    "recipient": "Mit wem teilst du?",
+    "recipientHint": "Name der Person – damit du später siehst, wem du den Link gegeben hast.",
+    "permission": "Darf die Person das Dokument bearbeiten?",
+    "viewOnly": "Nur ansehen",
+    "canEdit": "Darf bearbeiten",
+    "viewHint": "Die Person kann das PDF ansehen, drucken und herunterladen.",
+    "editHint": "Die Person kann das PDF zusätzlich markieren, beschriften, unterschreiben und speichern. Jede Speicherung wird eine neue Fassung; Titel, Schlagworte und andere Angaben sieht sie nicht.",
+    "validity": "Gültig für",
+    "unlimited": "Unbegrenzt",
+    "create": "Link erstellen",
+    "link": "Link",
+    "linkHint": "Wer diesen Link hat, kann das Dokument öffnen – gib ihn nur an {{name}} weiter. Entziehen kannst du ihn jederzeit in der Dokumentansicht.",
+    "copy": "Link kopieren",
+    "copied": "Link kopiert",
+    "listTitle": "Extern geteilt",
+    "expired": "abgelaufen",
+    "validUntil": "gültig bis {{date}}",
+    "noExpiry": "unbegrenzt gültig",
+    "lastOpened": "zuletzt geöffnet {{when}} (Aufrufe: {{views}})",
+    "neverOpened": "noch nicht geöffnet",
+    "revoke": "Link entziehen",
+    "revokeTitle": "Link für {{name}} entziehen?",
+    "revokeText": "Der Link funktioniert sofort nicht mehr. Kopien, die die Person schon heruntergeladen hat, bleiben bei ihr.",
+    "revoked": "Link entzogen",
+    "page": {
+      "for": "Geteilt mit {{name}}",
+      "invalid": "Dieser Link ist ungültig oder abgelaufen, oder das Dokument wurde gelöscht. Bitte wende dich an die Person, die ihn dir gegeben hat."
+    }
+  },
+  "areas": {
+    "general": "Allgemein",
+    "unknown": "Anderer Bereich",
+    "label": "Bereich",
+    "target": "Zielbereich",
+    "access": {
+      "READ": "Nur lesen",
+      "EDIT": "Lesen und bearbeiten",
+      "DELETE": "Bearbeiten und löschen"
+    }
+  },
+  "reminders": {
+    "title": "Wiedervorlage",
+    "cardTitle": "Wiedervorlage",
+    "add": "Termin anlegen",
+    "edit": "Termin bearbeiten",
+    "create": "Anlegen",
+    "created": "Termin angelegt",
+    "saved": "Termin gespeichert",
+    "deleted": "Termin gelöscht",
+    "markedDone": "Erledigt",
+    "dueDate": "Fällig am",
+    "note": "Notiz",
+    "notePlaceholder": "z. B. Zahlung prüfen",
+    "assignee": "Wer kümmert sich?",
+    "assigneeHint": "Diese Person sieht den Termin unter „Meine“ und bekommt die Erinnerung per E-Mail. Zur Wahl stehen alle, die das Dokument sehen.",
+    "me": "{{name}} (ich)",
+    "assignedTo": "für {{name}}",
+    "doneBy": "erledigt von {{name}}",
+    "markDone": "Als erledigt markieren",
+    "reopen": "Wieder öffnen",
+    "delete": {
+      "label": "Termin löschen",
+      "title": "Termin löschen?",
+      "text": "Der Termin wird entfernt. Das Dokument bleibt unverändert."
+    },
+    "accept": "Übernehmen",
+    "dismiss": "Vorschlag verwerfen",
+    "suggestionsHint": "Die KI hat in diesem Dokument Termine gefunden:",
+    "none": "Keine offenen Termine.",
+    "showDone_one": "{{count, number}} erledigter Termin anzeigen",
+    "showDone_other": "{{count, number}} erledigte Termine anzeigen",
+    "hideDone": "Erledigte ausblenden",
+    "scope": {
+      "label": "Welche Termine",
+      "mine": "Meine",
+      "all": "Alle"
+    },
+    "dueTitle": "Fällig",
+    "nothingDue": "Heute ist nichts fällig.",
+    "upcomingTitle": "Demnächst",
+    "suggestionsTitle": "Vorgeschlagene Termine",
+    "suggestionsPageHint": "Fristen, die die KI in den Dokumenten der nächsten sechs Monate gefunden hat. Übernimm sie als Termin oder verwirf sie.",
+    "emptyTitle": "Keine Wiedervorlagen",
+    "emptyText": "Lege an einem Dokument einen Termin an – oder übernimm einen, den die KI vorschlägt.",
+    "repeat": {
+      "label": "Wiederholen",
+      "hint": "Hakst du den Termin ab, entsteht der nächste im selben Abstand.",
+      "none": "Einmalig",
+      "m1": "Monatlich",
+      "m3": "Vierteljährlich",
+      "m6": "Halbjährlich",
+      "m12": "Jährlich",
+      "m24": "Alle zwei Jahre",
+      "months_one": "Jeden Monat",
+      "months_other": "Alle {{count}} Monate"
+    },
+    "fromContract": "aus dem Vertrag"
+  },
+  "pages": {
+    "button": "Seiten",
+    "title": "Seiten bearbeiten",
+    "intro": "Seiten ziehen oder mit den Pfeilen verschieben, drehen oder entfernen. Gespeichert wird als neue Fassung – die bisherige bleibt erhalten.",
+    "page": "Seite {{number}}",
+    "wasPage": "bisher {{number}}",
+    "moveLeft": "Nach vorn",
+    "moveRight": "Nach hinten",
+    "rotate": "Um 90° drehen",
+    "remove": "Seite entfernen",
+    "keep": "Seite behalten",
+    "noneLeft": "Mindestens eine Seite muss bleiben.",
+    "saveFirst": "Erst die Änderungen speichern",
+    "saved": "Seiten gespeichert",
+    "split": {
+      "here": "Ab hier ein eigenes Dokument",
+      "title": "Dokument trennen?",
+      "text": "Seite {{page}} und alle folgenden werden ein eigenes Dokument im selben Bereich. Es wird wie ein neu eingegangenes gelesen und eingeordnet; dieses Dokument behält die Seiten davor.",
+      "confirm": "Trennen",
+      "done": "Dokument getrennt",
+      "open": "Neues Dokument öffnen"
+    },
+    "merge": {
+      "button": "Dokumente anhängen",
+      "title": "Dokumente anhängen",
+      "intro": "Die Seiten der gewählten Dokumente kommen in dieser Reihenfolge ans Ende von „{{title}}“.",
+      "search": "Dokumente suchen …",
+      "none": "Keine passenden Dokumente.",
+      "noDeleteRight": "Du darfst es nicht löschen – daher nicht anhängen.",
+      "hint": "Die angehängten Dokumente kommen danach in den Papierkorb; über die Historie lassen sie sich 30 Tage lang zurückholen.",
+      "confirm_one": "{{count}} Dokument anhängen",
+      "confirm_other": "{{count}} Dokumente anhängen",
+      "done_one": "{{count}} Dokument angehängt",
+      "done_other": "{{count}} Dokumente angehängt"
+    }
+  },
+  "contracts": {
+    "nav": "Verträge",
+    "title": "Verträge",
+    "pageIntro": "Laufzeiten und Kündigungsfristen aller Verträge, die du sehen darfst – zuerst die, bei denen bald etwas zu tun ist.",
+    "scope": {
+      "label": "Anzeigen",
+      "running": "Laufende",
+      "all": "Alle"
+    },
+    "emptyTitle": "Noch keine Verträge erfasst",
+    "emptyText": "Öffne ein Dokument, etwa einen Strom- oder Handyvertrag, und erfasse dort Laufzeit und Kündigungsfrist. Rechtzeitig vor Fristende erscheint dann eine Wiedervorlage.",
+    "cardTitle": "Vertrag",
+    "none": "Ist das ein Vertrag? Mit Laufzeit und Kündigungsfrist erinnert AIDocuments rechtzeitig ans Kündigen.",
+    "add": "Als Vertrag erfassen",
+    "edit": "Vertrag bearbeiten",
+    "intro": "Aus Laufzeitende und Kündigungsfrist ergibt sich, bis wann gekündigt sein muss. Davor erscheint eine Wiedervorlage; läuft die Laufzeit ohne Kündigung ab, verlängert sie sich von selbst.",
+    "saved": "Vertrag gespeichert",
+    "removed": "Vertragsangaben entfernt",
+    "remove": {
+      "label": "Vertragsangaben entfernen",
+      "title": "Vertragsangaben entfernen?",
+      "text": "Laufzeit, Kündigungsfrist und die offene Wiedervorlage dazu werden entfernt. Das Dokument selbst bleibt."
+    },
+    "openEnded": "unbefristet",
+    "months_one": "{{count}} Monat",
+    "months_other": "{{count}} Monate",
+    "amountHint": "z. B. „49,90 € im Monat“",
+    "endDateHint": "Ende der aktuellen Laufzeit; leer = unbefristet",
+    "noticeHint": "Monate vor dem Laufzeitende; leer = bis zum Laufzeitende",
+    "renewalHint": "Ohne Kündigung verlängert sich der Vertrag um so viele Monate; 0 = er endet",
+    "cancelledHint": "Dann verlängert er sich nicht mehr, und es kommt keine Erinnerung mehr.",
+    "fields": {
+      "partner": "Vertragspartner",
+      "amount": "Betrag",
+      "startDate": "Vertragsbeginn",
+      "endDate": "Laufzeit bis",
+      "notice": "Kündigungsfrist (Monate)",
+      "renewal": "Verlängerung (Monate)",
+      "deadline": "Kündigen bis",
+      "reminderDays": "Erinnern (Tage vorher)",
+      "cancelled": "Gekündigt"
+    },
+    "status": {
+      "ACTIVE": "Läuft",
+      "DUE_SOON": "Frist naht",
+      "NOTICE_MISSED": "Frist verpasst",
+      "CANCELLED": "Gekündigt",
+      "ENDED": "Beendet",
+      "OPEN_ENDED": "Unbefristet"
+    },
+    "row": {
+      "cancelBy": "kündigen bis {{date}}",
+      "endsOn": "endet am {{date}}",
+      "term": "Laufzeit bis {{date}}",
+      "renews_one": "verlängert sich um {{count}} Monat",
+      "renews_other": "verlängert sich um {{count}} Monate"
+    }
+  },
+  "passkeys": {
+    "title": "Passkeys",
+    "intro": "Mit einem Passkey meldest du dich ohne Passwort an – freigegeben per Fingerabdruck, Gesicht oder Geräte-PIN. Er gilt nur für diese Adresse; eine nachgemachte Seite kann ihn nicht verwenden.",
+    "none": "Noch kein Passkey angelegt.",
+    "add": "Passkey hinzufügen",
+    "create": "Passkey anlegen",
+    "name": "Name",
+    "nameHint": "Damit du ihn später wiedererkennst, etwa „Laptop“ oder „Passwortmanager“.",
+    "password": "Dein Passwort",
+    "passwordHint": "Wer einen Passkey anlegt, kommt künftig ohne Passwort herein – deshalb einmal zur Bestätigung.",
+    "added": "Passkey angelegt",
+    "removed": "Passkey entfernt",
+    "synced": "synchronisiert",
+    "lastUsed": "zuletzt verwendet {{time}}",
+    "created": "angelegt {{time}}, noch nicht verwendet",
+    "unsupported": "Dieser Browser kann hier keine Passkeys verwenden. Passkeys gehen nur über HTTPS (oder localhost).",
+    "unsupportedIp": "Passkeys gehen nur über HTTPS und mit einem Namen in der Adresse, nicht mit einer IP-Adresse.",
+    "remove": {
+      "label": "Passkey entfernen",
+      "title": "Passkey entfernen?",
+      "text": "Mit „{{name}}“ kann sich danach niemand mehr anmelden. Im Passwortmanager bzw. auf dem Gerät bleibt er gespeichert, bis du ihn dort löschst.",
+      "confirm": "Entfernen"
+    }
+  },
+  "documentTypes": {
+    "invoice": "Rechnung",
+    "quote": "Angebot",
+    "order": "Bestellung",
+    "deliveryNote": "Lieferschein",
+    "paymentReminder": "Mahnung",
+    "contract": "Vertrag",
+    "cancellation": "Kündigung",
+    "bankStatement": "Kontoauszug",
+    "insurance": "Versicherung",
+    "tax": "Steuer",
+    "payslip": "Gehaltsabrechnung",
+    "officialLetter": "Behördenschreiben",
+    "certificate": "Bescheinigung",
+    "reference": "Zeugnis",
+    "medicalLetter": "Arztbrief",
+    "letter": "Brief",
+    "report": "Bericht",
+    "manual": "Anleitung",
+    "form": "Formular",
+    "other": "Sonstiges"
+  },
+  "einvoice": {
+    "title": "E-Rechnung",
+    "creditNoteTitle": "Gutschrift (E-Rechnung)",
+    "amountDue": "Zu zahlen",
+    "creditAmount": "Gutschriftbetrag",
+    "dueOn": "fällig am {{date}}",
+    "exact": "Exakt aus der XML-Datei gelesen, ohne KI · {{format}}",
+    "downloadXml": "XML herunterladen",
+    "copy": "{{label}} kopieren",
+    "copied": "{{label}} kopiert",
+    "copyFailed": "Kopieren ist hier nicht möglich.",
+    "fields": {
+      "number": "Rechnungsnummer",
+      "issueDate": "Rechnungsdatum",
+      "seller": "Rechnungssteller",
+      "buyer": "Empfänger",
+      "vatId": "USt-IdNr.",
+      "buyerReference": "Käuferreferenz",
+      "allowances": "Nachlässe",
+      "charges": "Zuschläge",
+      "net": "Netto",
+      "tax": "Umsatzsteuer {{rate}}",
+      "gross": "Brutto",
+      "prepaid": "Bereits gezahlt",
+      "reference": "Verwendungszweck",
+      "terms": "Zahlungsbedingungen"
+    },
+    "lines": {
+      "show_one": "{{count, number}} Position anzeigen",
+      "show_other": "{{count, number}} Positionen anzeigen",
+      "hide": "Positionen ausblenden",
+      "description": "Bezeichnung",
+      "quantity": "Menge",
+      "unitPrice": "Einzelpreis",
+      "amount": "Betrag"
+    }
+  },
+  "license": {
+    "question": "Wer nutzt AIDocuments?",
+    "usage": {
+      "PRIVATE": "Privat",
+      "CLUB": "Verein",
+      "AUTHORITY": "Behörde",
+      "BUSINESS": "Unternehmen"
+    },
+    "free": "kostenlos",
+    "needsCode": "mit Freischaltcode",
+    "freeFor": "Kostenlos für Privatpersonen, Vereine und Behörden.",
+    "businessNeedsCode": "Unternehmen schalten AIDocuments mit einem Freischaltcode frei.",
+    "intro": "Gib an, wer AIDocuments nutzt. Unternehmen tragen hier ihren Freischaltcode ein – er nennt die Firma, für die er ausgestellt ist.",
+    "code": "Freischaltcode",
+    "codeHint": "Beginnt mit AIDOCS-. Du kannst ihn auch später unter Einstellungen → Lizenz eintragen; bis dahin lässt sich alles nutzen.",
+    "codeLaterHint": "Beginnt mit AIDOCS-. Ohne Code lässt sich alles nutzen, es erscheint nur ein Hinweis.",
+    "codeKeepHint": "Ein Code ist gespeichert. Leer lassen, um ihn zu behalten, oder einen neuen eintragen.",
+    "request": "Noch keinen Code? Schreib an <mail>{{email}}</mail> – mit dem Firmennamen, wie er im Code stehen soll.",
+    "requestSubject": "Freischaltcode für AIDocuments",
+    "removeCode": "Code entfernen",
+    "saved": "Lizenz gespeichert",
+    "licensedTo": "Freigeschaltet für {{name}}",
+    "validUntil": "gültig bis {{date}}",
+    "unlimited": "unbefristet gültig",
+    "number": "Lizenz-Nr. {{id}}",
+    "expired": "Der Freischaltcode für {{name}} ist am {{date}} abgelaufen.",
+    "storedInvalid": "Der gespeicherte Freischaltcode ist nicht gültig. Bitte trage ihn erneut ein.",
+    "missing": "AIDocuments wird hier von einem Unternehmen genutzt, ist aber noch nicht freigeschaltet. Bitte trage einen Freischaltcode ein.",
+    "missingUser": "Diese Installation ist für die Nutzung im Unternehmen noch nicht freigeschaltet. Bitte wende dich an die Administration.",
+    "freeState": "Kostenlose Nutzung – {{usage}}.",
+    "unset": "Bitte gib an, wer AIDocuments nutzt – für Privatpersonen, Vereine und Behörden ist es kostenlos.",
+    "action": "Lizenz öffnen",
+    "sidebarFree": "Kostenlos genutzt · {{usage}}",
+    "sidebarUnlicensed": "Noch nicht freigeschaltet"
+  }
+}

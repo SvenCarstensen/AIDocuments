@@ -1,0 +1,1099 @@
+{
+  "common": {
+    "save": "Tallenna",
+    "cancel": "Peruuta",
+    "close": "Sulje",
+    "edit": "Muokkaa",
+    "delete": "Poista",
+    "remove": "Poista",
+    "add": "Lisää",
+    "back": "Takaisin",
+    "retry": "Yritä uudelleen",
+    "loading": "Ladataan",
+    "language": "Kieli",
+    "testConnection": "Testaa yhteys",
+    "saveFirst": "Tallenna ensin",
+    "username": "Käyttäjätunnus",
+    "usernameHint": "3–50 merkkiä: kirjaimia, numeroita, piste, yhdysmerkki, alaviiva, @",
+    "password": "Salasana",
+    "newPassword": "Uusi salasana",
+    "passwordHint": "Vähintään 8 merkkiä",
+    "passwordMismatch": "Salasanat eivät täsmää.",
+    "justNow": "juuri äsken",
+    "documentCount_one": "{{count, number}} asiakirja",
+    "documentCount_other": "{{count, number}} asiakirjaa",
+    "role": {
+      "ADMIN": "Ylläpitäjä",
+      "USER": "Käyttäjä"
+    },
+    "fileSize": {
+      "bytes": "{{value}} t",
+      "kilobytes": "{{value}} kt",
+      "megabytes": "{{value}} Mt"
+    }
+  },
+  "errors": {
+    "noConnection": "Ei yhteyttä palvelimeen",
+    "server": "Palvelin ilmoitti virheestä ({{status}}).",
+    "forbidden": "Sinulla ei ole oikeutta tähän.",
+    "unreachable": "Palvelimeen ei saada yhteyttä.",
+    "unexpected": "Odottamaton virhe.",
+    "languageLoad": "Kielen lataaminen epäonnistui."
+  },
+  "auth": {
+    "login": {
+      "title": "Tervetuloa takaisin",
+      "subtitle": "Kirjaudu sisään, niin pääset asiakirjoihisi.",
+      "submit": "Kirjaudu sisään",
+      "or": "tai",
+      "passkey": "Kirjaudu pääsyavaimella"
+    },
+    "setup": {
+      "title": "AIDocumentsin käyttöönotto",
+      "subtitle": "Luo ensin ylläpitäjän tili. Voit lisätä muita käyttäjiä myöhemmin asetuksissa.",
+      "code": "Käyttöönottokoodi",
+      "codeHint": "Näkyy palvelimen lokissa käynnistyksen yhteydessä (Docker: docker compose logs).",
+      "adminAccount": "Ylläpitäjän tili",
+      "repeatPassword": "Toista salasana",
+      "submit": "Luo tili ja aloita",
+      "features": {
+        "import": "PDF-tiedostot postilaatikosta ja tuontikansiosta",
+        "ai": "Tekoäly tiivistää ja lisää tunnisteet",
+        "search": "Kokotekstihaku asiakirjojen sisällöstä"
+      }
+    },
+    "twoFactor": {
+      "title": "Vahvista kirjautuminen",
+      "subtitle": "Anna todennussovelluksesi 6-numeroinen koodi.",
+      "code": "Koodi",
+      "codeHint": "Eikö sinulla ole pääsyä sovellukseen? Anna sen sijaan yksi palautuskoodeistasi.",
+      "submit": "Vahvista",
+      "back": "Takaisin kirjautumiseen"
+    },
+    "twoFactorRequired": {
+      "title": "Ota kaksivaiheinen tunnistautuminen käyttöön",
+      "subtitle": "Kaksivaiheinen tunnistautuminen on pakollinen ylläpitäjille. Ota se nyt käyttöön jatkaaksesi.",
+      "intro": "Tarvitset puhelimeesi todennussovelluksen (esim. Google Authenticator, Microsoft Authenticator, 1Password tai Aegis)."
+    }
+  },
+  "shell": {
+    "upload": "Lähetä",
+    "theme": {
+      "light": "Vaalea teema",
+      "dark": "Tumma teema"
+    },
+    "search": {
+      "placeholder": "Sanahaku: asiakirjat, tunnisteet, sisältö…",
+      "placeholderAi": "Tekoälyhaku: kysy omin sanoin – esim. ”Kian laskut vuodelta 2024”",
+      "labelAi": "Tekoäly",
+      "label": "Hae asiakirjoja",
+      "clear": "Tyhjennä haku",
+      "askFailed": "Haetaan hakusanoilla."
+    },
+    "userMenu": {
+      "label": "Käyttäjävalikko ({{name}})",
+      "aiActive": "Tekoäly käytössä",
+      "aiNotConfigured": "Tekoälyä ei ole määritetty",
+      "changePassword": "Vaihda salasana",
+      "licenses": "Kolmansien osapuolten lisenssit",
+      "logout": "Kirjaudu ulos"
+    },
+    "passwordDialog": {
+      "current": "Nykyinen salasana",
+      "repeat": "Toista uusi salasana",
+      "changed": "Salasana vaihdettu"
+    },
+    "dropzone": {
+      "title": "Pudota PDF-tiedostot tai valokuvat tähän",
+      "hint": "Voit pudottaa useita tiedostoja kerralla. Valokuvat (JPG, PNG, HEIC) ja verkkolaskut (XML) muunnetaan PDF-tiedostoiksi. Kaikki tallennetaan ja analysoidaan, ja niille lisätään tunnisteet."
+    },
+    "remindersDue_one": "{{count, number}} erääntynyt muistutus",
+    "remindersDue_other": "{{count, number}} erääntynyttä muistutusta",
+    "profile": {
+      "email": "Sähköpostiosoite",
+      "saved": "Tallennettu"
+    },
+    "notifications": {
+      "title": "Sähköposti-ilmoitukset",
+      "emailHint": "Tähän osoitteeseen lähetetään sinulle osoitetut erääntyneet muistutukset sekä alla käyttöön ottamasi ilmoitukset – sillä kielellä, jolla käytät sovellusta parhaillaan. Jätä tyhjäksi, jos et halua sähköposteja.",
+      "digest": "Uudet asiakirjat päivittäin",
+      "digestHint": "Kerran päivässä luettelo asiakirjoista, jotka ovat tulleet työtiloihisi – vain päivinä, joina uusia asiakirjoja on tullut.",
+      "admin": "Ilmoitukset ylläpitäjille",
+      "adminHint": "Kun säilytysajat päättyvät (mitään ei poisteta automaattisesti) ja kun postilaatikkoa ei toistuvasti voida tarkistaa.",
+      "needsEmail": "Ilman osoitetta sähköposteja ei lähetetä."
+    }
+  },
+  "upload": {
+    "onlyPdf": "Vain PDF-tiedostoja, valokuvia (JPG, PNG, HEIC) ja verkkolaskuja (XML) voi lisätä.",
+    "uploadingFile": "Lähetetään ”{{name}}”…",
+    "uploadingFiles_one": "Lähetetään {{count, number}} tiedosto…",
+    "uploadingFiles_other": "Lähetetään {{count, number}} tiedostoa…",
+    "created_one": "{{count, number}} asiakirja lisätty",
+    "created_other": "{{count, number}} asiakirjaa lisätty",
+    "processingInBackground": "Käsittely jatkuu taustalla.",
+    "duplicates_one": "{{count, number}} on jo olemassa",
+    "duplicates_other": "{{count, number}} on jo olemassa",
+    "rejected_one": "{{count, number}} tiedosto jäi lisäämättä",
+    "rejected_other": "{{count, number}} tiedostoa jäi lisäämättä",
+    "onlyDuplicates_one": "Tämä asiakirja on jo olemassa.",
+    "onlyDuplicates_other": "Nämä asiakirjat ovat jo olemassa.",
+    "noneValid": "Yhtäkään tiedostoa ei voitu lisätä.",
+    "failed": "Lähetys epäonnistui",
+    "intoArea": "Työtila: {{area}}",
+    "combine": {
+      "title": "Yhdistetäänkö valokuvat yhdeksi asiakirjaksi?",
+      "text": "Valitsit useita valokuvia. Jos ne ovat saman asiakirjan sivuja – esimerkiksi monisivuisen kirjeen –, niistä tehdään yksi PDF tiedostonimien mukaisessa järjestyksessä; järjestystä voi muuttaa jälkikäteen kohdassa ”Sivut”. Muuten jokaisesta valokuvasta tulee oma asiakirjansa.",
+      "one": "Yhtenä asiakirjana",
+      "separate": "Jokainen valokuva erikseen",
+      "tooMuch": "Valokuvia on liian monta tai ne ovat liian suuria yhdeksi asiakirjaksi (enintään 100 valokuvaa ja yhteensä 240 Mt)."
+    }
+  },
+  "documents": {
+    "status": {
+      "pending": "Odottaa",
+      "processing": "Analysoidaan",
+      "failed": "Virhe",
+      "textOnly": "Ilman tekoälyä"
+    },
+    "ocrBadge": "Tekstintunnistus",
+    "aiNotice": {
+      "text": "Tekoälyä ei ole vielä määritetty. Uusista asiakirjoista voi hakea niiden tekstin perusteella, mutta niitä ei tiivistetä eikä niille lisätä tunnisteita.",
+      "builtinOcr": "Sisäänrakennettu tekstintunnistus lukee skannaukset, joissa ei ole tekstikerrosta, joten niistäkin voi hakea.",
+      "action": "Määritä nyt"
+    },
+    "searchResults_one": "<count>{{count, number}} tulos</count> <query>haulla ”{{query}}”</query>",
+    "searchResults_other": "<count>{{count, number}} tulosta</count> <query>haulla ”{{query}}”</query>",
+    "progress": {
+      "inProgress": "{{documents, number}} käsittelyssä",
+      "inProgressHint": "Odottavat tekoälyanalyysia tai ovat parhaillaan analysoitavina",
+      "remaining": "noin {{duration}} jäljellä",
+      "remainingLessThan": "alle {{duration}} jäljellä",
+      "finishHint": "Arvioitu valmistumisaika: {{time}} – arvio perustuu viimeksi käsiteltyjen asiakirjojen tahtiin"
+    },
+    "sort": {
+      "label": "Järjestys",
+      "relevance": "Osuvimmat ensin",
+      "newest": "Uusimmat ensin",
+      "date": "Asiakirjan päiväyksen mukaan"
+    },
+    "view": {
+      "grid": "Ruudukkonäkymä",
+      "list": "Luettelonäkymä"
+    },
+    "pageSize": {
+      "label": "Näytettävien asiakirjojen määrä",
+      "all": "Kaikki"
+    },
+    "filters": {
+      "title": "Suodattimet",
+      "titleWithCount": "Suodattimet ({{active, number}})",
+      "apply": "Näytä",
+      "hint": "Kun asiakirjoja on analysoitu, asiakirjatyypit, tunnisteet ja lähettäjät näkyvät tässä suodattimina.",
+      "dateFrom": "alkaen",
+      "dateTo": "päättyen",
+      "status": "Tila",
+      "failed": "Epäonnistuneet",
+      "duplicates": "Mahdolliset kaksoiskappaleet",
+      "showAll": "Näytä kaikki",
+      "showLess": "Näytä vähemmän",
+      "activeFrom": "{{date}} alkaen",
+      "activeTo": "{{date}} asti",
+      "removeOne": "Poista suodatin ”{{label}}”",
+      "removeAll": "Poista kaikki suodattimet",
+      "clear": "Poista suodattimet",
+      "retentionExpired": "Säilytysaika päättynyt"
+    },
+    "empty": {
+      "libraryTitle": "Ei vielä asiakirjoja",
+      "libraryHint": "Vedä PDF-tiedostot tai valokuvat tähän ikkunaan tai valitse ”Lähetä”.",
+      "libraryHintAdmin": "Vedä PDF-tiedostot tai valokuvat tähän ikkunaan tai valitse ”Lähetä”. Asetuksissa voit määrittää postilaatikon tai tuontikansion, josta uudet asiakirjat tuodaan automaattisesti.",
+      "noResultsTitle": "Mitään ei löytynyt",
+      "noResultsSearch": "Yksikään asiakirja ei vastaa tätä hakua. Haku löytää myös sanojen osia – kokeile lyhyempää hakusanaa tai harvempia sanoja.",
+      "noResultsFilters": "Yksikään asiakirja ei vastaa valittuja suodattimia."
+    },
+    "loadingAll_one": "Ladataan asiakirjoja: {{loaded, number}}/{{count, number}}…",
+    "loadingAll_other": "Ladataan asiakirjoja: {{loaded, number}}/{{count, number}}…",
+    "loadMore": "Lataa lisää ({{remaining, number}})",
+    "aiSearch": {
+      "notice": "Tekoälyhaku: ”{{question}}”. Suodattimet näyttävät, miten kysymys ymmärrettiin."
+    },
+    "export": {
+      "label_one": "Vie {{count, number}} asiakirja ZIP-tiedostona",
+      "label_other": "Vie kaikki tämän luettelon {{count, number}} asiakirjaa ZIP-tiedostona",
+      "started_one": "{{count, number}} asiakirjan vienti aloitettu",
+      "started_other": "{{count, number}} asiakirjan vienti aloitettu",
+      "contents": "ZIP-tiedosto sisältää PDF-tiedostot sekä kaikki tiedot taulukkona (documents.csv) ja documents.json-tiedostona.",
+      "failed": "Vienti epäonnistui"
+    },
+    "mailboxNotice": {
+      "text_one": "Postilaatikon ”{{names}}” tarkistus on epäonnistunut useita kertoja peräkkäin – siitä ei tällä hetkellä saavu asiakirjoja.",
+      "text_other": "Näiden postilaatikoiden tarkistus on epäonnistunut useita kertoja peräkkäin: {{names}}. Niistä ei tällä hetkellä saavu asiakirjoja.",
+      "action": "Näytä postilaatikot"
+    },
+    "backupNotice": {
+      "never": "Asiakirjoistasi ei ole vielä varmuuskopiota.",
+      "overdue": "Viimeisin varmuuskopio: {{when}}. Se on vanhempi kuin asetuksissa on määritetty.",
+      "failed": "Automaattinen varmuuskopiointi epäonnistui: {{reason}}",
+      "action": "Siirry varmuuskopiointiin"
+    }
+  },
+  "document": {
+    "backToList": "Takaisin luetteloon",
+    "download": "Lataa",
+    "reprocess": "Analysoi uudelleen",
+    "reprocessHint": "Lue PDF uudelleen ja anna tekoälyn analysoida se",
+    "reprocessStarted": "Asiakirja analysoidaan uudelleen.",
+    "deleted": "Asiakirja poistettu",
+    "pdfTitle": "PDF: {{title}}",
+    "pdf": {
+      "unsaved": "Tallentamattomia muutoksia asiakirjassa",
+      "discard": "Hylkää",
+      "save": "Tallenna muutokset",
+      "saved": "Muutokset tallennettu – alkuperäinen säilyy.",
+      "modified": "Muutettu {{when}} – alkuperäinen on tallessa.",
+      "downloadOriginal": "Lataa alkuperäinen",
+      "restoreOriginal": "Palauta alkuperäinen",
+      "restoreTitle": "Palautetaanko alkuperäinen?",
+      "restoreText": "Muutettu versio hylätään. Asiakirja on sen jälkeen täsmälleen sellainen kuin saapuessaan.",
+      "restored": "Alkuperäinen palautettu"
+    },
+    "duplicate": {
+      "notice": "Mahdollinen kaksoiskappale: tämän asiakirjan sisältö vastaa asiakirjaa ”{{title}}”.",
+      "open": "Siirry toiseen asiakirjaan",
+      "dismiss": "Ei kaksoiskappale",
+      "dismissed": "Merkitty: ei kaksoiskappale"
+    },
+    "openInNewTab": "Avaa uudessa välilehdessä",
+    "processingNotice": "Asiakirjaa käsitellään. Tiivistelmä ja tunnisteet ilmestyvät tähän heti, kun analyysi on valmis.",
+    "textOnlyNotice": "Indeksoitu ilman tekoälyä: asiakirjasta voi hakea sen tekstin perusteella, mutta sillä ei ole tiivistelmää eikä automaattisia tunnisteita.",
+    "tabs": {
+      "overview": "Yleiskatsaus",
+      "text": "Koko teksti",
+      "chat": "Kysy"
+    },
+    "fields": {
+      "title": "Otsikko",
+      "category": "Asiakirjatyyppi",
+      "documentDate": "Asiakirjan päiväys",
+      "correspondent": "Lähettäjä",
+      "tags": "Tunnisteet",
+      "summary": "Tiivistelmä"
+    },
+    "tags": {
+      "allWith": "Kaikki asiakirjat, joilla on tunniste ”{{tag}}”",
+      "none": "Ei tunnisteita. <add>Lisää</add>",
+      "inputHint": "Vahvista Enterillä tai pilkulla. Ehdotukset ovat jo käytössä olevia tunnisteita.",
+      "inputPlaceholder": "Kirjoita tunniste…",
+      "remove": "Poista tunniste ”{{tag}}”"
+    },
+    "keyFacts": "Keskeiset tiedot",
+    "details": {
+      "title": "Tiedot",
+      "file": "Tiedosto",
+      "size": "Koko",
+      "pageCount_one": "{{count, number}} sivu",
+      "pageCount_other": "{{count, number}} sivua",
+      "language": "Kieli",
+      "source": "Lähde",
+      "mailSubject": "Aihe",
+      "mailFrom": "Lähettäjä",
+      "mailReceived": "Vastaanotettu",
+      "added": "Lisätty",
+      "text": "Teksti"
+    },
+    "source": {
+      "MAIL": "Postilaatikko",
+      "FOLDER": "Tuontikansio",
+      "UPLOAD": "Lähetetty"
+    },
+    "noText": "Tälle asiakirjalle ei ole tekstiä – se on todennäköisesti skannaus, jossa ei ole tekstitasoa. Kun tekoäly on määritetty ja tekstintunnistus on käytössä, sisältö litteroidaan analyysin yhteydessä.",
+    "edit": {
+      "title": "Muokkaa asiakirjaa",
+      "saved": "Muutokset tallennettu",
+      "areaHint": "Määrittää, kuka näkee asiakirjan.",
+      "areaMoveHint": "Sen jälkeen sen näkevät vain työtilan ”{{area}}” jäsenet ja ylläpitäjät."
+    },
+    "delete": {
+      "title": "Poistetaanko asiakirja?",
+      "text": "”{{title}}” poistetaan. Voit kumota poiston historiassa 30 päivän ajan; sen jälkeen se poistetaan pysyvästi.",
+      "confirm": "Poista"
+    },
+    "chat": {
+      "intro": "Kysy jotain tästä asiakirjasta – tekoäly vastaa sen sisällön perusteella.",
+      "placeholder": "Kysy jotain tästä asiakirjasta…",
+      "send": "Lähetä",
+      "thinking": "Tekoäly lukee asiakirjaa…",
+      "notConfigured": "Jotta voit kysyä asiakirjasta, tekoäly on määritettävä.",
+      "restart": "Aloita alusta",
+      "suggestions": {
+        "summary": "Mistä tässä asiakirjassa on kyse?",
+        "deadlines": "Onko määräaikoja tai päivämääriä?",
+        "amounts": "Mitä summia mainitaan?"
+      }
+    },
+    "versions": {
+      "title": "Versiot",
+      "intro": "Jokainen PDF:n muutos luo uuden version. Vanhemmat versiot säilyvät, ja niitä voi katsella, ladata tai palauttaa.",
+      "current": "nykyinen",
+      "view": "Näytä versio {{number}}",
+      "download": "Lataa versio {{number}}",
+      "restore": "Palauta versio {{number}}",
+      "restoreTitle": "Palautetaanko versio {{number}}?",
+      "restoreText": "Versiosta tulee nykyinen. Nykyinen versio säilyy, ja vaiheen voi kumota historiassa.",
+      "restoreConfirm": "Palauta",
+      "restored": "Versio {{number}} palautettu",
+      "kinds": {
+        "IMPORTED": "Tuotu",
+        "EDITED": "Muokattu",
+        "ORIGINAL_RESTORED": "Alkuperäinen palautettu",
+        "VERSION_RESTORED": "Versio {{from}} palautettu",
+        "UNDONE": "Muutos kumottu",
+        "PAGES": "Sivuja muutettu",
+        "MERGED": "Asiakirjoja liitetty"
+      }
+    },
+    "retention": {
+      "label": "Säilytys",
+      "until": "{{date}} asti – ei voi poistaa sitä ennen",
+      "expired": "säilytysaika päättyi {{date}}",
+      "locked": "Säilytettävä {{date}} asti – voidaan poistaa vasta sen jälkeen"
+    },
+    "readOnly": "Tässä työtilassa saat vain katsella tätä asiakirjaa."
+  },
+  "settings": {
+    "title": "Asetukset",
+    "mailboxes": {
+      "title": "Postilaatikot",
+      "navHint": "IMAP-palvelimet, joilta PDF- ja valokuvaliitteet tuodaan",
+      "intro": "Näistä IMAP-postilaatikoista tuodaan automaattisesti PDF-liitteet, liitetyt valokuvat (PDF-tiedostoina) ja verkkolaskut (XRechnung XML-muodossa); viestien tekstiä ja upotettuja logoja ei tuoda. Postilaatikoita vain luetaan – viestit säilyvät muuttumattomina ja lukemattomina.",
+      "add": "Lisää postilaatikko",
+      "emptyTitle": "Postilaatikoita ei ole vielä määritetty",
+      "emptyText": "Anna IMAP-postilaatikon kirjautumistiedot – esimerkiksi sen postilaatikon, johon skannerisi lähettää asiakirjat.",
+      "paused": "Keskeytetty",
+      "syncNow": "Tarkista nyt",
+      "syncing": "Tarkistetaan postilaatikkoa…",
+      "neverSynced": "Ei vielä tarkistettu.",
+      "saved": "Postilaatikko tallennettu",
+      "added": "Postilaatikko lisätty",
+      "firstSyncRunning": "Ensimmäinen tarkistus on jo käynnissä.",
+      "removed": "Postilaatikko poistettu",
+      "delete": {
+        "title": "Poistetaanko postilaatikko?",
+        "text": "Postilaatikkoa ”{{name}}” ei enää tarkisteta. Jo tuodut asiakirjat säilyvät."
+      },
+      "dialog": {
+        "editTitle": "Muokkaa postilaatikkoa",
+        "description": "Saat kirjautumistiedot sähköpostipalvelusi tarjoajalta. Salasana tallennetaan salattuna.",
+        "name": "Nimi",
+        "nameHint": "Vapaasti valittava, esim. ”Skanneri” tai ”Laskut”",
+        "namePlaceholder": "Skanneri",
+        "host": "IMAP-palvelin",
+        "port": "Portti",
+        "security": "Salaus",
+        "securityNone": "Ei salausta",
+        "securityNoneWarning": "Ilman salausta käyttäjätunnus ja salasana lähetetään selväkielisinä.",
+        "passwordKeepHint": "Jätä tyhjäksi, jos haluat säilyttää tallennetun salasanan",
+        "folder": "Kansio",
+        "folderHint": "Yleensä {{folder}} (saapuneet)",
+        "since": "Vain viestit alkaen",
+        "sinceHint": "Valinnainen – vanhemmat viestit ohitetaan",
+        "enabled": "Tarkista automaattisesti",
+        "enabledHint": "Postilaatikosta tarkistetaan uudet liitteet määritetyin välein.",
+        "filter": {
+          "title": "Suodatin",
+          "intro": "Käsitellään vain sähköpostit, jotka täyttävät kaikki ehdot. Yksi termi riviä kohden; isoilla ja pienillä kirjaimilla ei ole väliä, ja osa tekstistä riittää. Tyhjät kentät eivät rajaa mitään.",
+          "subjectIncludes": "Aihe sisältää jonkin näistä termeistä",
+          "subjectExcludes": "Aihe ei sisällä mitään näistä termeistä",
+          "senderIncludes": "Lähettäjä sisältää jonkin näistä termeistä",
+          "senderExcludes": "Lähettäjä ei sisällä mitään näistä termeistä",
+          "senderHint": "Nimi tai osoite, esim. ”@example.com”",
+          "newOnly": "Suodatin koskee sähköposteja, jotka saapuvat viimeisimmän tarkistuksen jälkeen; jo tarkistettuja sähköposteja ei käsitellä uudelleen."
+        },
+        "interval": "Tarkistusväli minuutteina",
+        "intervalHint": "Jätä tyhjäksi, niin käytetään yleistä tarkistusväliä (nyt {{interval}}).",
+        "areaHint": "Tuodut asiakirjat sijoitetaan tähän työtilaan."
+      },
+      "filterActive": "Suodatin käytössä",
+      "schedule": "Tarkistus {{interval}} välein · seuraava {{when}}",
+      "scheduleSoon": "Tarkistus {{interval}} välein · seuraava pian"
+    },
+    "import": {
+      "title": "Tarkistus ja tuontikansio",
+      "navHint": "Tarkistusväli ja valvottu kansio",
+      "intro": "Määrittää, kuinka usein sovellus etsii uusia asiakirjoja – postilaatikoista ja tuontikansiosta.",
+      "saved": "Asetukset tallennettu",
+      "interval": {
+        "title": "Tarkistusväli",
+        "text": "Kuinka usein sovellus tarkistaa tuontikansion ja kaikki postilaatikot, joilla ei ole omaa tarkistusväliä, uusien asiakirjojen varalta.",
+        "label": "… minuutin välein",
+        "nextRun": "Seuraava automaattinen tarkistus {{when}}."
+      },
+      "folder": {
+        "title": "Tuontikansio",
+        "text": "Palvelimella oleva kansio, jota valvotaan uusien PDF-tiedostojen, valokuvien (JPG, PNG, HEIC) ja verkkolaskujen (XML) varalta – esimerkiksi verkkoskannerin kohdekansio. Myös alikansiot käydään läpi.",
+        "enable": "Valvo tuontikansiota",
+        "path": "Polku palvelimella",
+        "pathHint": "Absoluuttinen polku. Docker-kontissa tämä on liitetty kansio, yleensä {{path}}.",
+        "afterImport": "Tuonnin jälkeen",
+        "keep": "Jätä tiedosto paikalleen",
+        "move": "Siirrä kansioon ”{{folder}}”",
+        "keepHint": "Tiedostot säilyvät muuttumattomina. Sovellus muistaa, mitä se on jo tuonut.",
+        "moveHint": "Tuodut tiedostot siirretään alikansioon ”{{folder}}” – tuontikansio pysyy siistinä.",
+        "scanning": "Tarkistetaan kansiota…",
+        "neverScanned": "Ei vielä tarkistettu.",
+        "scanNow": "Tarkista nyt",
+        "scanStarted": "Tuontikansiota tarkistetaan.",
+        "areaHint": "Kansiosta tuodut asiakirjat sijoitetaan tähän työtilaan."
+      }
+    },
+    "ai": {
+      "title": "Tekoäly",
+      "navHint": "LLM-palvelin, malli ja tekstintunnistus",
+      "intro": "Tekoäly lukee jokaisen uuden PDF-tiedoston, tiivistää sen, määrittää asiakirjatyypin ja tunnisteet sekä poimii keskeiset tiedot, kuten summat ja määräajat.",
+      "configured": "Määritetty",
+      "notConfigured": "Ei määritetty",
+      "saved": "Tekoälyasetukset tallennettu",
+      "server": {
+        "title": "LLM-palvelin",
+        "provider": "Palveluntarjoaja",
+        "baseUrl": "Palvelimen osoite",
+        "model": "Malli",
+        "modelPlaceholder": "Mallin tunnus",
+        "compatibilityMode": "Yhteensopivuustila paikallisille malleille",
+        "compatibilityModeHint": "Palvelimille, jotka käyttävät Anthropicin rajapintaa mutta eivät tue PDF-syötettä eivätkä jäsenneltyjä tulosteita: asiakirja lähetetään mallille tekstinä tai, jos kyseessä on skannaus, sivujen kuvina. Pidä pois päältä, kun käytät Claude API:a.",
+        "testIncomplete": "Asetukset ovat vielä puutteelliset"
+      },
+      "privacy": {
+        "title": "Kun käytössä on {{provider}}, asiakirjasi poistuvat tältä tietokoneelta",
+        "text": "Analyysia varten jokaisen PDF-tiedoston sisältö lähetetään internetin kautta palveluntarjoajan {{provider}} palvelimille ja käsitellään siellä – myös laskut, sopimukset, lääkärinlausunnot ja viranomaisposti.",
+        "recommendation": "<emphasis>Suositus:</emphasis> käytä paikallista tekoälyä. Kun käytössä on <lmStudio>LM Studio</lmStudio> tai omassa verkossasi toimiva <compatible>OpenAI-yhteensopiva palvelin</compatible>, kaikki sisältö pysyy sinulla."
+      },
+      "providers": {
+        "ANTHROPIC": {
+          "urlHint": "Anthropicin Claude API. Muuta vain, jos sen edessä on oma yhdyskäytäväsi.",
+          "modelHint": "Suositeltu valinta on Claude Opus 5.5; Sonnet ja Haiku ovat nopeampia ja edullisempia."
+        },
+        "OPENAI": {
+          "urlHint": "OpenAI:n API. Muuta vain, jos sen edessä on oma yhdyskäytäväsi.",
+          "modelHint": "Mallin tunnus sellaisena kuin OpenAI sen nimeää. Kun olet tallentanut avaimen, käytettävissä olevat mallit näkyvät tässä."
+        },
+        "MOONSHOT": {
+          "urlHint": "Moonshot AI:n (Kimi) API. Kiinalaisen alustan tileille: {{url}}",
+          "modelHint": "Mallin tunnus sellaisena kuin Moonshot sen nimeää. Kun olet tallentanut avaimen, käytettävissä olevat mallit näkyvät tässä."
+        },
+        "LM_STUDIO": {
+          "urlHint": "LM Studion paikallinen palvelin (käynnistä se LM Studiossa kohdasta ”Developer”). Jos AIDocuments toimii Dockerissa: {{url}}",
+          "modelHint": "LM Studioon ladatun mallin tunnus. Skannaukset vaativat mallin, joka tukee kuvasyötettä, ja analyysi mallin, joka tukee työkalujen käyttöä (Tool Use)."
+        },
+        "OPENAI_COMPATIBLE": {
+          "urlHint": "OpenAI-rajapintaa käyttävän palvelimen osoite – päättyy yleensä osaan /v1, esim. {{url}}",
+          "modelHint": "Mallin tunnus sellaisena kuin palvelin sen nimeää. Tallennuksen jälkeen palvelimen tarjoamat mallit näkyvät tässä."
+        }
+      },
+      "apiKey": {
+        "label": "API-avain",
+        "labelOptional": "API-avain (valinnainen)",
+        "placeholderStored": "{{mask}} (tallennettu)",
+        "placeholderPreset": "{{mask}} (esiasetettu)",
+        "placeholderNotNeeded": "ei tarvita",
+        "placeholderIfRequired": "vain jos palvelin vaatii avaimen",
+        "hintShown": "Esiasetettu palvelimen määrityksissä.",
+        "hintRemoving": "Tallennettu avain poistetaan tallennettaessa.",
+        "hintStored": "Avain on tallennettu salattuna. Jätä tyhjäksi, jos haluat säilyttää sen – <remove>poista avain</remove>",
+        "hintEnvironment": "Avain tulee tällä hetkellä palvelimen määrityksistä (ympäristömuuttujasta tai määritystiedostosta). Tähän annettu avain on etusijalla.",
+        "hintPreset": "Tälle palveluntarjoajalle on esiasetettu avain palvelimen määrityksissä. Jätä tyhjäksi, jos haluat käyttää sitä.",
+        "hintDiscardedOnSwitch": "Tähän asti tallennettu avain kuuluu palveluntarjoajalle {{previous}}, ja se hylätään vaihdon yhteydessä.",
+        "hintPresetOtherProvider": "Esiasetettu avain kelpaa vain palveluntarjoajalle {{previous}}. Anna palveluntarjoajalle {{provider}} oma avain.",
+        "hintRequired": "Tallennetaan salattuna, eikä sitä näytetä enää koskaan.",
+        "hintLocal": "Paikalliset palvelimet eivät yleensä tarvitse avainta."
+      },
+      "analysis": {
+        "title": "Analyysi",
+        "effort": "Perusteellisuus",
+        "effortLevels": {
+          "low": "Nopea",
+          "medium": "Tasapainoinen",
+          "high": "Perusteellinen"
+        },
+        "effortHint": "Perusteellisempi tarkoittaa huolellisempia tuloksia, mutta se on hitaampi ja kalliimpi asiakirjaa kohden.",
+        "outputLanguage": "Tulosten kieli",
+        "outputLanguageHint": "Tekoäly kirjoittaa otsikon, tiivistelmän ja tunnisteet tällä kielellä.",
+        "ocr": "Skannausten tekstintunnistus",
+        "ocrHint": "Sovellus antaa tekoälyn litteroida skannatut PDF-tiedostot, joissa ei ole tekstitasoa – vasta sitten ne löytyvät kokotekstihaulla. Jokainen skannaus vie enemmän aikaa ja maksaa enemmän.",
+        "quickOcrFirst": "Ensin nopea tekstintunnistus, sitten tarkennus tekoälyllä",
+        "quickOcrFirstHint": "Sisäänrakennettu tekstintunnistus (Tesseract) lukee uudet skannaukset ensin – muutamassa sekunnissa niistä voi hakea. Sen jälkeen tekoäly lisää otsikon, tiivistelmän ja tunnisteet tämän tekstin perusteella."
+      },
+      "unanalyzed_one": "{{count, number}} asiakirja on vielä analysoimatta tekoälyllä.",
+      "unanalyzed_other": "{{count, number}} asiakirjaa on vielä analysoimatta tekoälyllä.",
+      "analyzeNow": "Analysoi nyt",
+      "analysisStarted_one": "{{count, number}} asiakirjan analysointi on aloitettu.",
+      "analysisStarted_other": "{{count, number}} asiakirjan analysointi on aloitettu."
+    },
+    "users": {
+      "title": "Käyttäjät",
+      "navHint": "Tilit ja roolit",
+      "intro": "Jokainen kirjautuu sisään omalla tilillään. Ylläpitäjät hallinnoivat sovellusta, käyttäjät työskentelevät asiakirjojen parissa.",
+      "add": "Luo käyttäjä",
+      "you": "Sinä",
+      "disabled": "Poistettu käytöstä",
+      "lastLogin": "Kirjautunut viimeksi {{when}}",
+      "neverLoggedIn": "Ei ole kirjautunut koskaan",
+      "editUser": "Muokkaa käyttäjää {{name}}",
+      "deleteUser": "Poista käyttäjä {{name}}",
+      "saved": "Käyttäjä tallennettu",
+      "created": "Käyttäjä luotu",
+      "deleted": "Käyttäjä poistettu",
+      "delete": {
+        "title": "Poistetaanko käyttäjä?",
+        "text": "Tili ”{{name}}” poistetaan ja kirjataan heti ulos. Asiakirjat säilyvät."
+      },
+      "dialog": {
+        "selfNotice": "Tämä on oma tilisi. Tallennuksen jälkeen sinun on kirjauduttava uudelleen sisään.",
+        "passwordKeepHint": "Jätä tyhjäksi, jos haluat säilyttää nykyisen salasanan. Muussa tapauksessa vähintään 8 merkkiä.",
+        "role": "Rooli",
+        "roleHints": {
+          "ADMIN": "Saa tehdä kaiken – myös muuttaa asetuksia, hallita käyttäjiä ja poistaa asiakirjoja.",
+          "USER": "Saa katsella ja hakea asiakirjoja, lähettää niitä palveluun ja muokata niiden tietoja."
+        },
+        "active": "Tili käytössä",
+        "activeHint": "Käytöstä poistetuilla tileillä ei voi kirjautua sisään; avoimet istunnot päättyvät heti.",
+        "create": "Luo"
+      },
+      "twoFactor": "2FA",
+      "resetTwoFactor": "Nollaa kaksivaiheinen tunnistautuminen",
+      "resetTwoFactorHint": "Tällä tilillä on kaksivaiheinen tunnistautuminen käytössä.",
+      "resetTwoFactorText": "{{name}} kirjautuu sen jälkeen pelkällä salasanalla ja voi ottaa kaksivaiheisen tunnistautumisen uudelleen käyttöön – esimerkiksi kadonneen puhelimen jälkeen.",
+      "resetTwoFactorConfirm": "Nollaa",
+      "twoFactorReset": "Kaksivaiheinen tunnistautuminen nollattu"
+    },
+    "areas": {
+      "title": "Työtilat",
+      "navHint": "Kuka näkee mitkäkin asiakirjat",
+      "intro": "Jokainen asiakirja kuuluu täsmälleen yhteen työtilaan. Käyttäjät näkevät vain niiden työtilojen asiakirjat, joiden jäseniä he ovat, sekä kaikille avointen työtilojen asiakirjat.",
+      "add": "Luo työtila",
+      "everyone": "Kaikille",
+      "restricted": "Rajattu",
+      "visibleForAll": "näkyy kaikille kirjautuneille",
+      "members": "Jäsenet: {{names}}",
+      "adminsOnly": "vain ylläpitäjät",
+      "adminHint": "Ylläpitäjät näkevät kaikki työtilat, vaikka eivät olisi niiden jäseniä.",
+      "edit": "Muokkaa työtilaa {{name}}",
+      "saved": "Työtila tallennettu",
+      "created": "Työtila luotu",
+      "deleted": "Työtila poistettu",
+      "delete": {
+        "label": "Poista työtila {{name}}",
+        "title": "Poistetaanko työtila?",
+        "text": "Työtila ”{{name}}” poistetaan. Se onnistuu vain, jos mikään asiakirja, postilaatikko tai tuontikansio ei käytä sitä."
+      },
+      "dialog": {
+        "name": "Nimi",
+        "namePlaceholder": "esim. Kirjanpito",
+        "generalNameHint": "Jätä tyhjäksi, niin työtilan nimi on kaikilla kielillä ”Yleinen”.",
+        "everyone": "Näkyy kaikille",
+        "everyoneHint": "Kaikki kirjautuneet käyttäjät näkevät tämän työtilan asiakirjat.",
+        "members": "Jäsenet",
+        "membersHint": "Vain jäsenet ja ylläpitäjät näkevät tämän työtilan asiakirjat. Valitse kullekin jäsenelle, saako hän vain lukea, myös muokata vai lisäksi poistaa.",
+        "noUsers": "Ei vielä käyttäjiä, joilla ei ole ylläpitäjän roolia.",
+        "create": "Luo",
+        "everyoneAccess": "Kaikkien käyttöoikeus",
+        "accessOf": "Käyttöoikeus: {{name}}",
+        "membersHintEveryone": "Kaikki näkevät tämän työtilan asiakirjat. Lisää tähän jäseniä, jos heillä on oltava enemmän oikeuksia kuin muilla."
+      },
+      "memberWithAccess": "{{name}} ({{access}})"
+    },
+    "retention": {
+      "title": "Säilytys",
+      "navHint": "Säilytysajat ja poistoesto",
+      "intro": "Määritä, kuinka kauan kunkin asiakirjatyypin asiakirjoja on säilytettävä – esimerkiksi laskuja kymmenen vuotta. Aika lasketaan sen vuoden lopusta, jolta asiakirja on. Siihen asti kukaan ei voi poistaa sitä.",
+      "permanent": "Poistoestoa ei voi purkaa – eivät edes ylläpitäjät. Jos sääntöä lyhennetään tai se poistetaan tai asiakirjan tyyppi muuttuu, jo asetettu säilytysaika pysyy voimassa.",
+      "add": "Luo sääntö",
+      "years_one": "{{count, number}} vuosi",
+      "years_other": "{{count, number}} vuotta",
+      "edit": "Muokkaa asiakirjatyypin {{category}} sääntöä",
+      "saved": "Sääntö tallennettu",
+      "created": "Sääntö luotu",
+      "deleted": "Sääntö poistettu",
+      "emptyTitle": "Ei vielä säilytyssääntöjä",
+      "emptyText": "Ilman sääntöä asiakirjat voi poistaa milloin tahansa.",
+      "delete": {
+        "label": "Poista asiakirjatyypin {{category}} sääntö",
+        "title": "Poistetaanko sääntö?",
+        "text": "Asiakirjatyypin ”{{category}}” uudet asiakirjat eivät enää saa säilytysaikaa. Jo lukitut asiakirjat pysyvät lukittuina säilytysaikansa loppuun."
+      },
+      "dialog": {
+        "categoryHint": "Kuten asiakirjassa näkyy; isoilla ja pienillä kirjaimilla ei ole väliä.",
+        "years": "Säilytysaika vuosina",
+        "yearsHint": "Lasketaan asiakirjan päiväyksen vuoden lopusta (ilman päiväystä: lisäyspäivän vuoden lopusta).",
+        "shorterHint": "Lyhyempi aika koskee vain asiakirjoja, joilla ei vielä ole säilytysaikaa. Jo lukitut asiakirjat pysyvät lukittuina nykyisen säilytysaikansa loppuun.",
+        "create": "Luo"
+      }
+    },
+    "mailOut": {
+      "title": "Sähköpostin lähetys",
+      "navHint": "Muistutukset sähköpostitse",
+      "intro": "Sovellus lähettää ilmoitukset erääntyneistä muistutuksista tämän SMTP-palvelimen kautta – kerran kustakin muistutuksesta, koottuna yhteen sähköpostiin henkilöä kohden. Vastaanottaja on se, joka hoitaa muistutuksen ja on antanut osoitteensa käyttäjävalikossa.",
+      "enabled": "Lähetä muistutukset sähköpostitse",
+      "enabledHint": "Kun asetus on pois päältä, muistutukset näkyvät vain sovelluksessa.",
+      "host": "SMTP-palvelin",
+      "port": "Portti",
+      "security": "Salaus",
+      "unencrypted": "Ei salausta",
+      "usernameHint": "Jätä tyhjäksi, jos palvelin ei vaadi kirjautumista.",
+      "passwordKeepHint": "Jätä tyhjäksi, jos haluat säilyttää tallennetun salasanan.",
+      "from": "Lähettäjän osoite",
+      "fromHint": "Palvelimen on sallittava se tilillesi.",
+      "appUrl": "Sovelluksen osoite",
+      "appUrlHint": "Sähköpostien linkkejä varten, esim. https://docs.example.com. Tyhjä = ei linkkejä.",
+      "digestHour": "Lähetys",
+      "fromHour": "klo {{hour}} alkaen",
+      "saved": "Sähköpostiasetukset tallennettu",
+      "test": "Testiviesti osoitteeseen {{address}}",
+      "testNeedsAddress": "Testiviestiä varten anna oma sähköpostiosoitteesi käyttäjävalikossa.",
+      "testSavedHint": "Testi käyttää tallennettuja asetuksia – tallenna ensin."
+    },
+    "backup": {
+      "title": "Varmuuskopio ja tuonti",
+      "navHint": "Varmuuskopioi kaikki kerralla, tuo vientejä",
+      "intro": "Varmuuskopio sisältää kaiken, mitä tarvitaan AIDocumentsin palauttamiseen täsmälleen nykyiseen tilaansa. Tuonti siirtää asiakirjat toisen asennuksen viennistä – tietoineen.",
+      "backupTitle": "Varmuuskopio yhdellä napsautuksella",
+      "backupText": "ZIP-tiedosto, jossa on tietokanta, kaikki asiakirjat aiempine versioineen, esikatselukuvat ja tallennettujen salasanojen avain. Sovellus toimii sillä aikaa normaalisti.",
+      "size": "Koko",
+      "sizeValue_one": "noin {{size}} {{count, number}} tiedostossa",
+      "sizeValue_other": "noin {{size}} {{count, number}} tiedostossa",
+      "last": "Viimeisin varmuuskopio",
+      "never": "ei koskaan",
+      "keyWarning": "Varmuuskopiota ei ole salattu, ja se sisältää tallennettujen salasanojen avaimen (postilaatikot, tekoäly, kaksivaiheinen tunnistautuminen). Säilytä sitä yhtä huolellisesti kuin itse asiakirjoja.",
+      "restore": "Palauttaminen: pysäytä AIDocuments, pura ZIP-tiedoston sisältö tyhjään datahakemistoon ja käynnistä sovellus uudelleen. Ohjeet ovat ZIP-tiedostossa (README.txt).",
+      "encryption": {
+        "label": "Salaus",
+        "configured": "Varmuuskopioinnin salasanalla .env-tiedostosta",
+        "own": "Omalla salasanalla",
+        "none": "Salaamaton",
+        "password": "Salasana",
+        "passwordHint": "Vähintään {{min}} merkkiä. Salasanaa ei tallenneta mihinkään – ilman sitä varmuuskopiota ei voi enää avata.",
+        "repeat": "Toista salasana",
+        "mismatch": "Salasanat eivät täsmää.",
+        "configuredNote": "ZIP-tiedosto salataan AES-256:lla ja AIDOCS_BACKUP_PASSWORD-muuttujan salasanalla. Säilytä salasana myös palvelimen ulkopuolella, esimerkiksi salasanojen hallintasovelluksessa – jos palvelin hajoaa, tarvitset sitä palauttamiseen.",
+        "ownNote": "ZIP-tiedosto salataan AES-256:lla. Säilytä salasana turvallisesti, esimerkiksi salasanojen hallintasovelluksessa.",
+        "openWith": "Sen voi avata ohjelmilla 7-Zip (Windows, Linux), Keka tai The Unarchiver (macOS) – ei kuitenkaan Windowsin tai macOS:n sisäänrakennetulla purkutoiminnolla."
+      },
+      "download": "Lataa varmuuskopio",
+      "started": "Varmuuskopiota ladataan.",
+      "externalDatabase": "Varmuuskopio yhdellä napsautuksella on käytettävissä vain sisäänrakennetun tietokannan kanssa. Jos käytät MariaDB:tä, varmuuskopioi tietokanta sen omilla työkaluilla (esim. mariadb-dump) ja lisäksi datahakemisto.",
+      "importTitle": "Tuo vienti",
+      "importText": "Asiakirjaluettelon ”Vie”-toiminnolla luotu ZIP-tiedosto – myös toisesta asennuksesta. Otsikko, asiakirjatyyppi, tunnisteet ja muut tiedot säilyvät; tekoäly ei lue asiakirjoja uudelleen. Jo olemassa olevat tiedostot ohitetaan.",
+      "file": "ZIP-tiedosto",
+      "areaHint": "Asiakirjat sijoitetaan tähän – tai vain ne, joiden työtilaa ei ole täällä.",
+      "matchAreas": "Sijoita samannimisiin työtiloihin",
+      "matchAreasHint": "Jos täällä on työtila, jolla on sama nimi kuin viennissä, asiakirjat sijoitetaan sinne.",
+      "import": "Tuo",
+      "importing": "Tuodaan…",
+      "result": "Tuotu: {{imported, number}} · jo olemassa: {{duplicates, number}} · ei tuotu: {{failed, number}}",
+      "auto": {
+        "title": "Automaattinen varmuuskopiointi",
+        "text": "AIDocuments tallentaa kerran päivässä täydellisen varmuuskopion ZIP-tiedostona kansioon ja säilyttää niistä uusimmat. Kansio on mieluiten toisella levyllä tai verkkoasemalla – muuten myös varmuuskopiot menetetään, jos tiedot sisältävä levy hajoaa.",
+        "enable": "Varmuuskopioi automaattisesti joka päivä",
+        "hour": "Kellonaika",
+        "keep": "Säilytä",
+        "keepHint": "Varmuuskopioiden määrä; vanhemmat poistetaan.",
+        "directory": "Kansio",
+        "directoryHint": "Koko polku palvelimella. Jätä tyhjäksi, niin käytetään oletusta. Docker-kontissa kansion on oltava liitetty.",
+        "warnAfterDays": "Varoitusraja (päivää)",
+        "warnAfterDaysHint": "Ilmoitus asiakirjaluettelossa, jos näin pitkään aikaan ei ole tehty yhtään varmuuskopiota – ei käsin eikä automaattisesti. 0 = älä varoita koskaan.",
+        "lastRun": "Edellinen ajo",
+        "nextRun": "Seuraava ajo",
+        "running": "Varmuuskopioidaan…",
+        "ok": "onnistui, {{when}}",
+        "failed": "epäonnistui, {{when}}",
+        "stored_one": "{{count, number}} varmuuskopio kansiossa {{directory}}",
+        "stored_other": "{{count, number}} varmuuskopiota kansiossa {{directory}}",
+        "runNow": "Varmuuskopioi nyt",
+        "saveFirst": "Tallenna ensin muutokset.",
+        "runStarted": "Varmuuskopiointi on käynnissä taustalla.",
+        "done": "Varmuuskopio tallennettu.",
+        "saved": "Asetukset tallennettu.",
+        "externalDatabase": "Automaattinen varmuuskopiointi on käytettävissä vain sisäänrakennetun tietokannan kanssa. Jos käytät MariaDB:tä, varmuuskopioi tietokanta sen omilla työkaluilla (esim. joka yö ajettavalla mariadb-dump-komennolla) ja lisäksi datahakemisto.",
+        "encrypted": "Varmuuskopiot salataan AES-256:lla ja .env-tiedoston varmuuskopioinnin salasanalla (AIDOCS_BACKUP_PASSWORD).",
+        "notEncrypted": "Varmuuskopioita ei salata. Jos haluat salata ne, määritä AIDOCS_BACKUP_PASSWORD .env-tiedostossa ja käynnistä AIDocuments uudelleen."
+      }
+    },
+    "license": {
+      "title": "Lisenssi",
+      "navHint": "Käyttötapa ja aktivointikoodi"
+    }
+  },
+  "history": {
+    "nav": "Historia",
+    "title": "Historia",
+    "subtitle": "Mitä asiakirjoillesi on tapahtunut – uusimmat merkinnät ensin.",
+    "empty": "Ei vielä merkintöjä.",
+    "actions": {
+      "IMPORTED": "Tuotu",
+      "EDITED": "Muokattu",
+      "DELETED": "Poistettu"
+    },
+    "changes": {
+      "DETAILS": "Tiedot muutettu",
+      "FILE": "PDF muutettu",
+      "ORIGINAL_RESTORED": "Alkuperäinen palautettu",
+      "DUPLICATE": "kaksoiskappaleena",
+      "VERSION_RESTORED": "Versio palautettu"
+    },
+    "by": "{{user}}",
+    "automatic": "automaattisesti",
+    "more": "Lataa lisää",
+    "undo": "Kumoa",
+    "undone": "Kumottu"
+  },
+  "duplicates": {
+    "title": "Mahdollinen kaksoiskappale",
+    "subtitle": "Asiakirjojen sisältö on sama. Säilytä toinen ja poista toinen – tai merkitse, etteivät ne ole kaksoiskappaleita.",
+    "older": "Saapui aiemmin",
+    "newer": "Saapui myöhemmin",
+    "deleteThis": "Poista tämä",
+    "compare": "Vertaa rinnakkain"
+  },
+  "twoFactor": {
+    "title": "Kaksivaiheinen tunnistautuminen",
+    "on": "Käytössä",
+    "off": "Pois",
+    "intro": "Suojaa tilisi toisella tekijällä: kirjautuessa annat silloin myös koodin puhelimesi todennussovelluksesta (esim. Google Authenticator, Microsoft Authenticator, 1Password, Aegis).",
+    "enable": "Ota käyttöön",
+    "scan": "Skannaa QR-koodi todennussovelluksella tai anna avain käsin. Anna sitten sovelluksen näyttämä koodi ja salasanasi.",
+    "qrAlt": "QR-koodi todennussovellusta varten",
+    "secret": "Avain",
+    "confirmCode": "Sovelluksen koodi",
+    "activate": "Aktivoi",
+    "recoveryTitle": "Palautuskoodit",
+    "recoveryText": "Säilytä nämä palautuskoodit turvallisessa paikassa. Kukin toimii kerran, jos et voi käyttää sovellusta – esimerkiksi jos puhelin katoaa. Ne näytetään vain nyt.",
+    "download": "Tallenna tiedostoon",
+    "done": "Valmis",
+    "enabled": "Kaksivaiheinen tunnistautuminen on käytössä",
+    "disabled": "Kaksivaiheinen tunnistautuminen on poistettu käytöstä",
+    "disableHint": "Poista se käytöstä antamalla sovelluksen nykyinen koodi (tai palautuskoodi) ja salasanasi.",
+    "disable": "Poista käytöstä",
+    "recoveryLeft": "Käyttämättömiä palautuskoodeja: {{count}}",
+    "adminCannotDisable": "Ylläpitäjänä et voi poistaa kaksivaiheista tunnistautumista käytöstä."
+  },
+  "confirmCode": {
+    "title": "Vahvista muutos",
+    "text": "Tilien, postilaatikoiden ja asetusten muutokset vaativat todennussovelluksen voimassa olevan koodin. Vahvistus on voimassa 10 minuuttia.",
+    "submit": "Vahvista",
+    "passkey": "Vahvista pääsyavaimella"
+  },
+  "share": {
+    "button": "Jaa",
+    "title": "Jaa asiakirja",
+    "intro": "Luo linkin, jolla tiliä vailla oleva henkilö voi avata juuri tämän asiakirjan.",
+    "recipient": "Kenen kanssa jaat?",
+    "recipientHint": "Henkilön nimi – näet myöhemmin, kenelle annoit linkin.",
+    "permission": "Saako henkilö muokata asiakirjaa?",
+    "viewOnly": "Vain katselu",
+    "canEdit": "Saa muokata",
+    "viewHint": "Henkilö voi katsella, tulostaa ja ladata PDF-tiedoston.",
+    "editHint": "Henkilö voi lisäksi merkitä, kirjoittaa, allekirjoittaa ja tallentaa PDF-tiedoston. Jokainen tallennus on uusi versio; otsikko, tunnisteet ja muut tiedot pysyvät piilossa.",
+    "validity": "Voimassa",
+    "unlimited": "Rajoittamaton",
+    "create": "Luo linkki",
+    "link": "Linkki",
+    "linkHint": "Kuka tahansa, jolla on tämä linkki, voi avata asiakirjan – anna se vain henkilölle {{name}}. Voit perua sen milloin tahansa asiakirjanäkymässä.",
+    "copy": "Kopioi linkki",
+    "copied": "Linkki kopioitu",
+    "listTitle": "Jaettu ulkopuolisille",
+    "expired": "vanhentunut",
+    "validUntil": "voimassa {{date}} asti",
+    "noExpiry": "ei vanhene",
+    "lastOpened": "avattu viimeksi {{when}} (avauksia: {{views}})",
+    "neverOpened": "ei vielä avattu",
+    "revoke": "Peru linkki",
+    "revokeTitle": "Perutaanko henkilön {{name}} linkki?",
+    "revokeText": "Linkki lakkaa toimimasta heti. Henkilön jo lataamat kopiot jäävät hänelle.",
+    "revoked": "Linkki peruttu",
+    "page": {
+      "for": "Jaettu: {{name}}",
+      "invalid": "Linkki on virheellinen tai vanhentunut, tai asiakirja on poistettu. Ota yhteyttä henkilöön, joka antoi sen sinulle."
+    }
+  },
+  "areas": {
+    "general": "Yleinen",
+    "unknown": "Muu työtila",
+    "label": "Työtila",
+    "target": "Kohdetyötila",
+    "access": {
+      "READ": "Vain luku",
+      "EDIT": "Luku ja muokkaus",
+      "DELETE": "Muokkaus ja poisto"
+    }
+  },
+  "reminders": {
+    "title": "Muistutukset",
+    "cardTitle": "Muistutus",
+    "add": "Lisää muistutus",
+    "edit": "Muokkaa muistutusta",
+    "create": "Luo",
+    "created": "Muistutus lisätty",
+    "saved": "Muistutus tallennettu",
+    "deleted": "Muistutus poistettu",
+    "markedDone": "Hoidettu",
+    "dueDate": "Eräpäivä",
+    "note": "Muistiinpano",
+    "notePlaceholder": "esim. tarkista maksu",
+    "assignee": "Kuka hoitaa?",
+    "assigneeHint": "Tämä henkilö näkee muistutuksen kohdassa ”Omat” ja saa siitä ilmoituksen sähköpostiin. Valittavissa ovat kaikki, jotka näkevät asiakirjan.",
+    "me": "{{name}} (minä)",
+    "assignedTo": "vastuussa: {{name}}",
+    "doneBy": "hoitanut: {{name}}",
+    "markDone": "Merkitse hoidetuksi",
+    "reopen": "Avaa uudelleen",
+    "delete": {
+      "label": "Poista muistutus",
+      "title": "Poistetaanko muistutus?",
+      "text": "Muistutus poistetaan. Asiakirja säilyy ennallaan."
+    },
+    "accept": "Lisää",
+    "dismiss": "Hylkää ehdotus",
+    "suggestionsHint": "Tekoäly löysi tästä asiakirjasta päivämääriä:",
+    "none": "Ei avoimia muistutuksia.",
+    "showDone_one": "Näytä {{count, number}} hoidettu muistutus",
+    "showDone_other": "Näytä {{count, number}} hoidettua muistutusta",
+    "hideDone": "Piilota hoidetut",
+    "scope": {
+      "label": "Näytettävät muistutukset",
+      "mine": "Omat",
+      "all": "Kaikki"
+    },
+    "dueTitle": "Erääntyneet",
+    "nothingDue": "Tänään ei ole mitään erääntyvää.",
+    "upcomingTitle": "Tulossa",
+    "suggestionsTitle": "Ehdotetut päivämäärät",
+    "suggestionsPageHint": "Seuraavan kuuden kuukauden määräajat, jotka tekoäly löysi asiakirjoista. Lisää ne muistutuksiksi tai hylkää ne.",
+    "emptyTitle": "Ei muistutuksia",
+    "emptyText": "Lisää asiakirjaan muistutus – tai ota käyttöön tekoälyn ehdottama.",
+    "repeat": {
+      "label": "Toista",
+      "hint": "Kun merkitset muistutuksen hoidetuksi, seuraava luodaan samalla välillä.",
+      "none": "Kerran",
+      "m1": "Kuukausittain",
+      "m3": "Neljännesvuosittain",
+      "m6": "Puolivuosittain",
+      "m12": "Vuosittain",
+      "m24": "Kahden vuoden välein",
+      "months_one": "Joka kuukausi",
+      "months_other": "{{count}} kuukauden välein"
+    },
+    "fromContract": "sopimuksesta"
+  },
+  "pages": {
+    "button": "Sivut",
+    "title": "Muokkaa sivuja",
+    "intro": "Vedä sivuja tai siirrä niitä nuolilla, kierrä tai poista niitä. Tallennus luo uuden version – edellinen säilyy.",
+    "page": "Sivu {{number}}",
+    "wasPage": "aiemmin {{number}}",
+    "moveLeft": "Siirrä eteenpäin",
+    "moveRight": "Siirrä taaksepäin",
+    "rotate": "Kierrä 90°",
+    "remove": "Poista sivu",
+    "keep": "Säilytä sivu",
+    "noneLeft": "Vähintään yhden sivun on jäätävä.",
+    "saveFirst": "Tallenna muutokset ensin",
+    "saved": "Sivut tallennettu",
+    "split": {
+      "here": "Erillinen asiakirja tästä alkaen",
+      "title": "Jaetaanko asiakirja?",
+      "text": "Sivu {{page}} ja kaikki sitä seuraavat sivut siirretään erilliseksi asiakirjaksi samaan työtilaan. Se luetaan ja luokitellaan kuin juuri saapunut asiakirja; tähän asiakirjaan jäävät sitä edeltävät sivut.",
+      "confirm": "Jaa",
+      "done": "Asiakirja jaettu",
+      "open": "Avaa uusi asiakirja"
+    },
+    "merge": {
+      "button": "Liitä asiakirjoja",
+      "title": "Liitä asiakirjoja",
+      "intro": "Valittujen asiakirjojen sivut lisätään tässä järjestyksessä asiakirjan ”{{title}}” loppuun.",
+      "search": "Hae asiakirjoja…",
+      "none": "Ei sopivia asiakirjoja.",
+      "noDeleteRight": "Et saa poistaa sitä – siksi et voi liittää sitä.",
+      "hint": "Liitetyt asiakirjat siirretään sen jälkeen roskakoriin; ne voi palauttaa historiasta 30 päivän ajan.",
+      "confirm_one": "Liitä {{count}} asiakirja",
+      "confirm_other": "Liitä {{count}} asiakirjaa",
+      "done_one": "{{count}} asiakirja liitetty",
+      "done_other": "{{count}} asiakirjaa liitetty"
+    }
+  },
+  "contracts": {
+    "nav": "Sopimukset",
+    "title": "Sopimukset",
+    "pageIntro": "Kaikkien sinulle näkyvien sopimusten sopimuskaudet ja irtisanomisajat – ensin ne, jotka vaativat pian toimia.",
+    "scope": {
+      "label": "Näytä",
+      "running": "Voimassa olevat",
+      "all": "Kaikki"
+    },
+    "emptyTitle": "Sopimuksia ei ole vielä kirjattu",
+    "emptyText": "Avaa asiakirja, esimerkiksi sähkö- tai puhelinsopimus, ja kirjaa siihen sopimuskausi ja irtisanomisaika. Muistutus ilmestyy sitten hyvissä ajoin ennen määräaikaa.",
+    "cardTitle": "Sopimus",
+    "none": "Onko tämä sopimus? Kun kirjaat sopimuskauden ja irtisanomisajan, AIDocuments muistuttaa sinua irtisanomisesta ajoissa.",
+    "add": "Kirjaa sopimukseksi",
+    "edit": "Muokkaa sopimusta",
+    "intro": "Sopimuskauden päättymisestä ja irtisanomisajasta saadaan päivä, johon mennessä sopimus on irtisanottava. Muistutus ilmestyy ennen sitä; jos sopimusta ei irtisanota kauden aikana, se jatkuu automaattisesti.",
+    "saved": "Sopimus tallennettu",
+    "removed": "Sopimustiedot poistettu",
+    "remove": {
+      "label": "Poista sopimustiedot",
+      "title": "Poistetaanko sopimustiedot?",
+      "text": "Sopimuskausi, irtisanomisaika ja niihin liittyvä avoin muistutus poistetaan. Itse asiakirja säilyy."
+    },
+    "openEnded": "toistaiseksi voimassa",
+    "months_one": "{{count}} kuukausi",
+    "months_other": "{{count}} kuukautta",
+    "amountHint": "esim. ”49,90 € kuukaudessa”",
+    "endDateHint": "Nykyisen sopimuskauden loppu; tyhjä = toistaiseksi voimassa",
+    "noticeHint": "Kuukautta ennen sopimuskauden loppua; tyhjä = sopimuskauden loppuun asti",
+    "renewalHint": "Jos sopimusta ei irtisanota, se jatkuu näin monella kuukaudella; 0 = se päättyy",
+    "cancelledHint": "Silloin sopimus ei enää jatku, eikä muistutuksia enää tule.",
+    "fields": {
+      "partner": "Sopimuskumppani",
+      "amount": "Summa",
+      "startDate": "Sopimuksen alku",
+      "endDate": "Sopimuskausi päättyy",
+      "notice": "Irtisanomisaika (kuukautta)",
+      "renewal": "Jatkokausi (kuukautta)",
+      "deadline": "Irtisano viimeistään",
+      "reminderDays": "Muistuta (päivää ennen)",
+      "cancelled": "Irtisanottu"
+    },
+    "status": {
+      "ACTIVE": "Voimassa",
+      "DUE_SOON": "Määräaika lähestyy",
+      "NOTICE_MISSED": "Määräaika ohitettu",
+      "CANCELLED": "Irtisanottu",
+      "ENDED": "Päättynyt",
+      "OPEN_ENDED": "Toistaiseksi voimassa"
+    },
+    "row": {
+      "cancelBy": "irtisano viimeistään {{date}}",
+      "endsOn": "päättyy {{date}}",
+      "term": "sopimuskausi päättyy {{date}}",
+      "renews_one": "jatkuu {{count}} kuukaudella",
+      "renews_other": "jatkuu {{count}} kuukaudella"
+    }
+  },
+  "passkeys": {
+    "title": "Pääsyavaimet",
+    "intro": "Pääsyavaimella kirjaudut sisään ilman salasanaa – avaat sen sormenjäljellä, kasvoilla tai laitteen PIN-koodilla. Se toimii vain tässä osoitteessa; väärennetty sivusto ei voi käyttää sitä.",
+    "none": "Pääsyavaimia ei ole vielä lisätty.",
+    "add": "Lisää pääsyavain",
+    "create": "Luo pääsyavain",
+    "name": "Nimi",
+    "nameHint": "Jotta tunnistat sen myöhemmin, esim. ”Kannettava” tai ”Salasanojen hallinta”.",
+    "password": "Salasanasi",
+    "passwordHint": "Pääsyavaimen lisännyt pääsee jatkossa sisään ilman salasanaa – vahvista siksi kerran salasanallasi.",
+    "added": "Pääsyavain lisätty",
+    "removed": "Pääsyavain poistettu",
+    "synced": "synkronoitu",
+    "lastUsed": "viimeksi käytetty {{time}}",
+    "created": "lisätty {{time}}, ei vielä käytetty",
+    "unsupported": "Tämä selain ei voi käyttää pääsyavaimia tässä. Pääsyavaimet toimivat vain HTTPS-yhteydellä (tai localhostissa).",
+    "unsupportedIp": "Pääsyavaimet toimivat vain HTTPS-yhteydellä ja kun osoitteessa on nimi – eivät IP-osoitteella.",
+    "remove": {
+      "label": "Poista pääsyavain",
+      "title": "Poistetaanko pääsyavain?",
+      "text": "Pääsyavaimella ”{{name}}” ei voi sen jälkeen enää kirjautua sisään. Se säilyy salasanojen hallinnassa tai laitteella, kunnes poistat sen sieltä.",
+      "confirm": "Poista"
+    }
+  },
+  "documentTypes": {
+    "invoice": "Lasku",
+    "quote": "Tarjous",
+    "order": "Tilaus",
+    "deliveryNote": "Lähetysluettelo",
+    "paymentReminder": "Maksumuistutus",
+    "contract": "Sopimus",
+    "cancellation": "Irtisanominen",
+    "bankStatement": "Tiliote",
+    "insurance": "Vakuutus",
+    "tax": "Vero",
+    "payslip": "Palkkalaskelma",
+    "officialLetter": "Viranomaiskirje",
+    "certificate": "Todistus",
+    "reference": "Työ- tai koulutodistus",
+    "medicalLetter": "Lääkärinlausunto",
+    "letter": "Kirje",
+    "report": "Raportti",
+    "manual": "Käyttöohje",
+    "form": "Lomake",
+    "other": "Muu"
+  },
+  "einvoice": {
+    "title": "Verkkolasku",
+    "creditNoteTitle": "Hyvityslasku (verkkolasku)",
+    "amountDue": "Maksettava",
+    "creditAmount": "Hyvityksen määrä",
+    "dueOn": "eräpäivä {{date}}",
+    "exact": "Luettu tarkasti XML-tiedostosta ilman tekoälyä · {{format}}",
+    "downloadXml": "Lataa XML",
+    "copy": "Kopioi {{label}}",
+    "copied": "{{label}} kopioitu",
+    "copyFailed": "Kopioiminen ei ole mahdollista tässä.",
+    "fields": {
+      "number": "Laskun numero",
+      "issueDate": "Laskun päivämäärä",
+      "seller": "Myyjä",
+      "buyer": "Ostaja",
+      "vatId": "ALV-numero",
+      "buyerReference": "Ostajan viite",
+      "allowances": "Alennukset",
+      "charges": "Lisämaksut",
+      "net": "Veroton",
+      "tax": "ALV {{rate}}",
+      "gross": "Verollinen",
+      "prepaid": "Jo maksettu",
+      "reference": "Maksun viite",
+      "terms": "Maksuehdot"
+    },
+    "lines": {
+      "show_one": "Näytä {{count, number}} rivi",
+      "show_other": "Näytä {{count, number}} riviä",
+      "hide": "Piilota rivit",
+      "description": "Kuvaus",
+      "quantity": "Määrä",
+      "unitPrice": "Yksikköhinta",
+      "amount": "Summa"
+    }
+  },
+  "license": {
+    "question": "Kuka käyttää AIDocumentsia?",
+    "usage": {
+      "PRIVATE": "Yksityinen",
+      "CLUB": "Yhdistys",
+      "AUTHORITY": "Viranomainen",
+      "BUSINESS": "Yritys"
+    },
+    "free": "ilmainen",
+    "needsCode": "aktivointikoodilla",
+    "freeFor": "Ilmainen yksityishenkilöille, yhdistyksille ja viranomaisille.",
+    "businessNeedsCode": "Yritykset avaavat AIDocumentsin aktivointikoodilla.",
+    "intro": "Kerro, kuka käyttää AIDocumentsia. Yritykset syöttävät tähän aktivointikoodinsa – siinä mainitaan yritys, jolle se on myönnetty.",
+    "code": "Aktivointikoodi",
+    "codeHint": "Alkaa tunnuksella AIDOCS-. Voit syöttää sen myös myöhemmin kohdassa Asetukset → Lisenssi; siihen asti kaikki on käytettävissä.",
+    "codeLaterHint": "Alkaa tunnuksella AIDOCS-. Ilman koodia kaikki on käytettävissä; vain ilmoitus näytetään.",
+    "codeKeepHint": "Koodi on tallennettu. Jätä kenttä tyhjäksi säilyttääksesi sen tai syötä uusi.",
+    "request": "Eikö koodia vielä ole? Kirjoita osoitteeseen <mail>{{email}}</mail> – ja mainitse yrityksen nimi sellaisena kuin sen pitää koodissa olla.",
+    "requestSubject": "Aktivointikoodi AIDocumentsille",
+    "removeCode": "Poista koodi",
+    "saved": "Lisenssi tallennettu",
+    "licensedTo": "Lisenssin haltija: {{name}}",
+    "validUntil": "voimassa {{date}} asti",
+    "unlimited": "voimassa toistaiseksi",
+    "number": "Lisenssi nro {{id}}",
+    "expired": "Yrityksen {{name}} aktivointikoodi vanheni {{date}}.",
+    "storedInvalid": "Tallennettu aktivointikoodi ei kelpaa. Syötä se uudelleen.",
+    "missing": "Yritys käyttää täällä AIDocumentsia, mutta sitä ei ole vielä aktivoitu. Syötä aktivointikoodi.",
+    "missingUser": "Tätä asennusta ei ole vielä aktivoitu yrityskäyttöön. Ota yhteyttä ylläpitäjääsi.",
+    "freeState": "Ilmainen käyttö – {{usage}}.",
+    "unset": "Kerro, kuka käyttää AIDocumentsia – se on ilmainen yksityishenkilöille, yhdistyksille ja viranomaisille.",
+    "action": "Avaa lisenssi",
+    "sidebarFree": "Ilmainen käyttö · {{usage}}",
+    "sidebarUnlicensed": "Ei vielä aktivoitu"
+  }
+}

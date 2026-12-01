@@ -1,0 +1,1099 @@
+{
+  "common": {
+    "save": "Spara",
+    "cancel": "Avbryt",
+    "close": "Stäng",
+    "edit": "Redigera",
+    "delete": "Radera",
+    "remove": "Ta bort",
+    "add": "Lägg till",
+    "back": "Tillbaka",
+    "retry": "Försök igen",
+    "loading": "Läser in",
+    "language": "Språk",
+    "testConnection": "Testa anslutning",
+    "saveFirst": "Spara först",
+    "username": "Användarnamn",
+    "usernameHint": "3–50 tecken: bokstäver, siffror, punkt, bindestreck, understreck, @",
+    "password": "Lösenord",
+    "newPassword": "Nytt lösenord",
+    "passwordHint": "Minst 8 tecken",
+    "passwordMismatch": "Lösenorden stämmer inte överens.",
+    "justNow": "nyss",
+    "documentCount_one": "{{count, number}} dokument",
+    "documentCount_other": "{{count, number}} dokument",
+    "role": {
+      "ADMIN": "Admin",
+      "USER": "Användare"
+    },
+    "fileSize": {
+      "bytes": "{{value}} B",
+      "kilobytes": "{{value}} KB",
+      "megabytes": "{{value}} MB"
+    }
+  },
+  "errors": {
+    "noConnection": "Ingen anslutning till servern",
+    "server": "Servern rapporterar ett fel ({{status}}).",
+    "forbidden": "Du har inte behörighet att göra detta.",
+    "unreachable": "Servern kan inte nås.",
+    "unexpected": "Oväntat fel.",
+    "languageLoad": "Språket kunde inte läsas in."
+  },
+  "auth": {
+    "login": {
+      "title": "Välkommen tillbaka",
+      "subtitle": "Logga in för att komma åt dina dokument.",
+      "submit": "Logga in",
+      "or": "eller",
+      "passkey": "Logga in med lösennyckel"
+    },
+    "setup": {
+      "title": "Konfigurera AIDocuments",
+      "subtitle": "Börja med att skapa administratörskontot. Sedan kan du lägga till fler användare i inställningarna.",
+      "code": "Installationskod",
+      "codeHint": "Visas i serverns logg vid start (Docker: docker compose logs).",
+      "adminAccount": "Administratörskonto",
+      "repeatPassword": "Upprepa lösenord",
+      "submit": "Skapa konto och kom igång",
+      "features": {
+        "import": "PDF-filer från din brevlåda och importmapp",
+        "ai": "AI:n sammanfattar och taggar dem",
+        "search": "Fulltextsökning ända in i dokumentet"
+      }
+    },
+    "twoFactor": {
+      "title": "Bekräfta inloggning",
+      "subtitle": "Ange den 6-siffriga koden från din autentiseringsapp.",
+      "code": "Kod",
+      "codeHint": "Ingen åtkomst till appen? Ange i stället en av dina återställningskoder.",
+      "submit": "Bekräfta",
+      "back": "Tillbaka till inloggning"
+    },
+    "twoFactorRequired": {
+      "title": "Konfigurera tvåfaktorsautentisering",
+      "subtitle": "Tvåfaktorsautentisering är obligatorisk för administratörer. Konfigurera den nu för att fortsätta.",
+      "intro": "Du behöver en autentiseringsapp i telefonen (t.ex. Google Authenticator, Microsoft Authenticator, 1Password eller Aegis)."
+    }
+  },
+  "shell": {
+    "upload": "Ladda upp",
+    "theme": {
+      "light": "Ljust tema",
+      "dark": "Mörkt tema"
+    },
+    "search": {
+      "placeholder": "Sökning på nyckelord: dokument, taggar, innehåll …",
+      "placeholderAi": "AI-sökning: fråga med egna ord – t.ex. ”fakturor från Kia från 2024”",
+      "labelAi": "AI",
+      "label": "Sök i dokument",
+      "clear": "Rensa sökning",
+      "askFailed": "Sökningen görs på nyckelord."
+    },
+    "userMenu": {
+      "label": "Användarmeny ({{name}})",
+      "aiActive": "AI aktiv",
+      "aiNotConfigured": "AI inte konfigurerad",
+      "changePassword": "Byt lösenord",
+      "licenses": "Tredjepartslicenser",
+      "logout": "Logga ut"
+    },
+    "passwordDialog": {
+      "current": "Nuvarande lösenord",
+      "repeat": "Upprepa nytt lösenord",
+      "changed": "Lösenordet har ändrats"
+    },
+    "dropzone": {
+      "title": "Släpp PDF-filer eller foton här",
+      "hint": "Du kan släppa flera filer samtidigt. Foton (JPG, PNG, HEIC) och e-fakturor (XML) blir PDF-filer. Allt sparas, analyseras och taggas."
+    },
+    "remindersDue_one": "{{count, number}} förfallen uppföljning",
+    "remindersDue_other": "{{count, number}} förfallna uppföljningar",
+    "profile": {
+      "email": "E-postadress",
+      "saved": "Sparat"
+    },
+    "notifications": {
+      "title": "E-postaviseringar",
+      "emailHint": "Hit skickas förfallna uppföljningar som är tilldelade dig och de aviseringar du slår på nedan – på det språk du använder programmet på just nu. Lämna tomt om du inte vill få några e-postmeddelanden.",
+      "digest": "Nya dokument varje dag",
+      "digestHint": "En gång om dagen en lista över de dokument som har tillkommit i dina områden – bara de dagar då nya dokument har kommit in.",
+      "admin": "Meddelanden för administratörer",
+      "adminHint": "När lagringstider går ut (inget raderas automatiskt) och när en brevlåda upprepade gånger inte kan kontrolleras.",
+      "needsEmail": "Utan adress skickas inga e-postmeddelanden."
+    }
+  },
+  "upload": {
+    "onlyPdf": "Endast PDF-filer, foton (JPG, PNG, HEIC) och e-fakturor (XML) kan läggas till.",
+    "uploadingFile": "Laddar upp ”{{name}}” …",
+    "uploadingFiles_one": "Laddar upp {{count, number}} fil …",
+    "uploadingFiles_other": "Laddar upp {{count, number}} filer …",
+    "created_one": "{{count, number}} dokument har lagts till",
+    "created_other": "{{count, number}} dokument har lagts till",
+    "processingInBackground": "Bearbetningen fortsätter i bakgrunden.",
+    "duplicates_one": "{{count, number}} finns redan",
+    "duplicates_other": "{{count, number}} finns redan",
+    "rejected_one": "{{count, number}} fil lades inte till",
+    "rejected_other": "{{count, number}} filer lades inte till",
+    "onlyDuplicates_one": "Det här dokumentet finns redan.",
+    "onlyDuplicates_other": "De här dokumenten finns redan.",
+    "noneValid": "Ingen av filerna kunde läggas till.",
+    "failed": "Uppladdningen misslyckades",
+    "intoArea": "Område: {{area}}",
+    "combine": {
+      "title": "Slå ihop foton till ett dokument?",
+      "text": "Du har valt flera foton. Om de är sidorna i ett och samma dokument – till exempel ett brev på flera sidor – blir de en PDF i filnamnens ordning; ordningen kan ändras efteråt under ”Sidor”. Annars blir varje foto ett eget dokument.",
+      "one": "Som ett dokument",
+      "separate": "Varje foto för sig",
+      "tooMuch": "Det är för många eller för stora foton för ett dokument (högst 100 foton och sammanlagt 240 MB)."
+    }
+  },
+  "documents": {
+    "status": {
+      "pending": "Väntar",
+      "processing": "Analyseras",
+      "failed": "Fel",
+      "textOnly": "Utan AI"
+    },
+    "ocrBadge": "Textigenkänning",
+    "aiNotice": {
+      "text": "AI:n är inte konfigurerad än. Nya dokument går att söka i via sin text, men de sammanfattas och taggas inte.",
+      "builtinOcr": "Skanningar utan textlager läses av den inbyggda textigenkänningen, så även de blir sökbara.",
+      "action": "Konfigurera nu"
+    },
+    "searchResults_one": "<count>{{count, number}} träff</count> <query>för ”{{query}}”</query>",
+    "searchResults_other": "<count>{{count, number}} träffar</count> <query>för ”{{query}}”</query>",
+    "progress": {
+      "inProgress": "{{documents, number}} pågår",
+      "inProgressHint": "Väntar på AI-analys eller analyseras just nu",
+      "remaining": "ca {{duration}} kvar",
+      "remainingLessThan": "mindre än {{duration}} kvar",
+      "finishHint": "Beräknas vara klart: kl. {{time}} – uppskattat utifrån takten för de senast bearbetade dokumenten"
+    },
+    "sort": {
+      "label": "Sortering",
+      "relevance": "Bästa träffar",
+      "newest": "Nyaste först",
+      "date": "Efter dokumentdatum"
+    },
+    "view": {
+      "grid": "Rutnätsvy",
+      "list": "Listvy"
+    },
+    "pageSize": {
+      "label": "Antal dokument som visas",
+      "all": "Alla"
+    },
+    "filters": {
+      "title": "Filter",
+      "titleWithCount": "Filter ({{active, number}})",
+      "apply": "Visa",
+      "hint": "När dokument har analyserats visas dokumenttyper, taggar och avsändare här som filter.",
+      "dateFrom": "från",
+      "dateTo": "till",
+      "status": "Status",
+      "failed": "Misslyckades",
+      "duplicates": "Möjliga dubbletter",
+      "showAll": "Visa alla",
+      "showLess": "Visa färre",
+      "activeFrom": "fr.o.m. {{date}}",
+      "activeTo": "t.o.m. {{date}}",
+      "removeOne": "Ta bort filtret ”{{label}}”",
+      "removeAll": "Ta bort alla filter",
+      "clear": "Ta bort filter",
+      "retentionExpired": "Lagringstid utgången"
+    },
+    "empty": {
+      "libraryTitle": "Inga dokument än",
+      "libraryHint": "Dra helt enkelt PDF-filer eller foton till det här fönstret eller använd ”Ladda upp”.",
+      "libraryHintAdmin": "Dra helt enkelt PDF-filer eller foton till det här fönstret eller använd ”Ladda upp”. I inställningarna kan du konfigurera en brevlåda eller en importmapp som nya dokument importeras från automatiskt.",
+      "noResultsTitle": "Inget hittades",
+      "noResultsSearch": "Inget dokument matchar den här sökningen. Sökningen hittar även delar av ord – prova ett kortare sökord eller färre ord.",
+      "noResultsFilters": "Inget dokument matchar de valda filtren."
+    },
+    "loadingAll_one": "{{loaded, number}} av {{count, number}} dokument har lästs in …",
+    "loadingAll_other": "{{loaded, number}} av {{count, number}} dokument har lästs in …",
+    "loadMore": "Läs in fler ({{remaining, number}})",
+    "aiSearch": {
+      "notice": "AI-sökning: ”{{question}}”. Filtren visar hur frågan tolkades."
+    },
+    "export": {
+      "label_one": "Exportera {{count, number}} dokument som ZIP",
+      "label_other": "Exportera alla {{count, number}} dokument i den här listan som ZIP",
+      "started_one": "Export av {{count, number}} dokument har startat",
+      "started_other": "Export av {{count, number}} dokument har startat",
+      "contents": "ZIP-filen innehåller PDF-filerna och alla uppgifter som tabell (documents.csv) och som documents.json.",
+      "failed": "Exporten misslyckades"
+    },
+    "mailboxNotice": {
+      "text_one": "Brevlådan ”{{names}}” har inte kunnat kontrolleras flera gånger i rad – inga dokument kommer in därifrån just nu.",
+      "text_other": "De här brevlådorna har inte kunnat kontrolleras flera gånger i rad: {{names}}. Inga dokument kommer in därifrån just nu.",
+      "action": "Visa brevlådor"
+    },
+    "backupNotice": {
+      "never": "Det finns ingen säkerhetskopia av dina dokument än.",
+      "overdue": "Senaste säkerhetskopia: {{when}}. Det är längre sedan än vad som är inställt.",
+      "failed": "Den automatiska säkerhetskopieringen misslyckades: {{reason}}",
+      "action": "Gå till säkerhetskopiering"
+    }
+  },
+  "document": {
+    "backToList": "Tillbaka till översikten",
+    "download": "Ladda ned",
+    "reprocess": "Analysera igen",
+    "reprocessHint": "Läs in PDF-filen på nytt och låt AI:n analysera den",
+    "reprocessStarted": "Dokumentet analyseras igen.",
+    "deleted": "Dokumentet har raderats",
+    "pdfTitle": "PDF: {{title}}",
+    "pdf": {
+      "unsaved": "Osparade ändringar i dokumentet",
+      "discard": "Förkasta",
+      "save": "Spara ändringar",
+      "saved": "Ändringarna har sparats – originalet behålls.",
+      "modified": "Ändrat {{when}} – originalet är sparat.",
+      "downloadOriginal": "Ladda ned original",
+      "restoreOriginal": "Återställ original",
+      "restoreTitle": "Återställa originalet?",
+      "restoreText": "Den ändrade versionen förkastas. Dokumentet blir sedan exakt som när det kom in.",
+      "restored": "Originalet har återställts"
+    },
+    "duplicate": {
+      "notice": "Möjligen en dubblett: Det här dokumentet motsvarar innehållsmässigt ”{{title}}”.",
+      "open": "Till det andra dokumentet",
+      "dismiss": "Ingen dubblett",
+      "dismissed": "Noterat: ingen dubblett"
+    },
+    "openInNewTab": "Öppna i ny flik",
+    "processingNotice": "Dokumentet bearbetas. Sammanfattningen och taggarna visas här så snart analysen är klar.",
+    "textOnlyNotice": "Indexerat utan AI: dokumentet går att söka i via sin text, men det har ingen sammanfattning och inga automatiska taggar.",
+    "tabs": {
+      "overview": "Översikt",
+      "text": "Fulltext",
+      "chat": "Fråga"
+    },
+    "fields": {
+      "title": "Titel",
+      "category": "Dokumenttyp",
+      "documentDate": "Dokumentdatum",
+      "correspondent": "Avsändare",
+      "tags": "Taggar",
+      "summary": "Sammanfattning"
+    },
+    "tags": {
+      "allWith": "Alla dokument med taggen ”{{tag}}”",
+      "none": "Inga taggar. <add>Lägg till</add>",
+      "inputHint": "Bekräfta med Enter eller kommatecken. Förslagen är taggar som redan används.",
+      "inputPlaceholder": "Ange en tagg …",
+      "remove": "Ta bort taggen ”{{tag}}”"
+    },
+    "keyFacts": "Nyckeluppgifter",
+    "details": {
+      "title": "Detaljer",
+      "file": "Fil",
+      "size": "Omfång",
+      "pageCount_one": "{{count, number}} sida",
+      "pageCount_other": "{{count, number}} sidor",
+      "language": "Språk",
+      "source": "Källa",
+      "mailSubject": "Ämne",
+      "mailFrom": "Från",
+      "mailReceived": "Mottaget",
+      "added": "Tillagt",
+      "text": "Text"
+    },
+    "source": {
+      "MAIL": "E-postbrevlåda",
+      "FOLDER": "Importmapp",
+      "UPLOAD": "Uppladdat"
+    },
+    "noText": "Det finns ingen text för det här dokumentet – troligen är det en skanning utan textlager. Om AI:n är konfigurerad och textigenkänning är aktiverad transkriberas innehållet vid analysen.",
+    "edit": {
+      "title": "Redigera dokument",
+      "saved": "Ändringarna har sparats",
+      "areaHint": "Avgör vem som kan se dokumentet.",
+      "areaMoveHint": "Därefter kan bara medlemmar i ”{{area}}” och administratörer se det."
+    },
+    "delete": {
+      "title": "Radera dokumentet?",
+      "text": "”{{title}}” raderas. I historiken kan du ångra det i 30 dagar; därefter raderas det permanent.",
+      "confirm": "Radera"
+    },
+    "chat": {
+      "intro": "Ställ en fråga om det här dokumentet – AI:n svarar utifrån innehållet.",
+      "placeholder": "Fråga något om det här dokumentet …",
+      "send": "Skicka",
+      "thinking": "AI:n läser dokumentet …",
+      "notConfigured": "För att ställa frågor om dokumentet måste en AI vara konfigurerad.",
+      "restart": "Börja om",
+      "suggestions": {
+        "summary": "Vad handlar det här dokumentet om?",
+        "deadlines": "Finns det frister eller datum?",
+        "amounts": "Vilka belopp nämns?"
+      }
+    },
+    "versions": {
+      "title": "Versioner",
+      "intro": "Varje ändring av PDF:en ger en ny version. Äldre versioner sparas och kan visas, laddas ned eller återställas.",
+      "current": "aktuell",
+      "view": "Visa version {{number}}",
+      "download": "Ladda ned version {{number}}",
+      "restore": "Återställ version {{number}}",
+      "restoreTitle": "Återställa version {{number}}?",
+      "restoreText": "Versionen blir den aktuella. Den nuvarande versionen sparas, och steget kan ångras i historiken.",
+      "restoreConfirm": "Återställ",
+      "restored": "Version {{number}} återställd",
+      "kinds": {
+        "IMPORTED": "Importerad",
+        "EDITED": "Redigerad",
+        "ORIGINAL_RESTORED": "Original återställt",
+        "VERSION_RESTORED": "Version {{from}} återställd",
+        "UNDONE": "Ändring ångrad",
+        "PAGES": "Sidor ändrade",
+        "MERGED": "Dokument tillagda"
+      }
+    },
+    "retention": {
+      "label": "Lagringstid",
+      "until": "till {{date}} – kan inte raderas dessförinnan",
+      "expired": "gick ut den {{date}}",
+      "locked": "Ska sparas till {{date}} – kan raderas först därefter"
+    },
+    "readOnly": "I det här området får du bara visa dokumentet."
+  },
+  "settings": {
+    "title": "Inställningar",
+    "mailboxes": {
+      "title": "Brevlådor",
+      "navHint": "IMAP-servrar som PDF- och fotobilagor importeras från",
+      "intro": "PDF-bilagor, bifogade foton (som PDF) och e-fakturor (XRechnung som XML) importeras automatiskt från de här IMAP-brevlådorna – men inte själva texten i e-postmeddelandena eller inbäddade logotyper. Brevlådorna läses bara – e-postmeddelandena förblir oförändrade och olästa.",
+      "add": "Lägg till brevlåda",
+      "emptyTitle": "Ingen brevlåda har konfigurerats än",
+      "emptyText": "Ange inloggningsuppgifterna för en IMAP-brevlåda – till exempel den brevlåda som din skanner skickar dokument till.",
+      "paused": "Pausad",
+      "syncNow": "Kontrollera nu",
+      "syncing": "Kontrollerar brevlådan …",
+      "neverSynced": "Inte kontrollerad än.",
+      "saved": "Brevlådan har sparats",
+      "added": "Brevlådan har lagts till",
+      "firstSyncRunning": "Den första kontrollen pågår redan.",
+      "removed": "Brevlådan har tagits bort",
+      "delete": {
+        "title": "Ta bort brevlådan?",
+        "text": "”{{name}}” kommer inte längre att kontrolleras. Dokument som redan har importerats finns kvar."
+      },
+      "dialog": {
+        "editTitle": "Redigera brevlåda",
+        "description": "Inloggningsuppgifterna får du från din e-postleverantör. Lösenordet sparas krypterat.",
+        "name": "Namn",
+        "nameHint": "Valfritt, t.ex. ”Skanner” eller ”Fakturor”",
+        "namePlaceholder": "Skanner",
+        "host": "IMAP-server",
+        "port": "Port",
+        "security": "Kryptering",
+        "securityNone": "Ingen",
+        "securityNoneWarning": "Utan kryptering skickas användarnamn och lösenord i klartext.",
+        "passwordKeepHint": "Lämna tomt för att behålla det sparade lösenordet",
+        "folder": "Mapp",
+        "folderHint": "Vanligtvis {{folder}} (inkorgen)",
+        "since": "Endast e-post från och med",
+        "sinceHint": "Valfritt – äldre e-post hoppas över",
+        "enabled": "Kontrollera automatiskt",
+        "enabledHint": "Brevlådan kontrolleras efter nya bilagor med det inställda intervallet.",
+        "filter": {
+          "title": "Filter",
+          "intro": "Bara e-post som uppfyller alla villkor behandlas. Ett ord per rad; stora och små bokstäver spelar ingen roll och en del av texten räcker. Tomma fält begränsar ingenting.",
+          "subjectIncludes": "Ämnet innehåller något av dessa ord",
+          "subjectExcludes": "Ämnet innehåller inget av dessa ord",
+          "senderIncludes": "Avsändaren innehåller något av dessa ord",
+          "senderExcludes": "Avsändaren innehåller inget av dessa ord",
+          "senderHint": "Namn eller adress, t.ex. ”@example.com”",
+          "newOnly": "Filtret gäller e-post som kommer in efter den senaste kontrollen; redan kontrollerad e-post behandlas inte igen."
+        },
+        "interval": "Kontrollintervall i minuter",
+        "intervalHint": "Lämna tomt för att använda det allmänna intervallet (just nu {{interval}}).",
+        "areaHint": "Importerade dokument hamnar i det här området."
+      },
+      "filterActive": "Filter aktivt",
+      "schedule": "Kontrollintervall: {{interval}} · nästa {{when}}",
+      "scheduleSoon": "Kontrollintervall: {{interval}} · nästa inom kort"
+    },
+    "import": {
+      "title": "Schema & importmapp",
+      "navHint": "Kontrollintervall och bevakad mapp",
+      "intro": "Anger hur ofta programmet letar efter nya dokument – i brevlådorna och i importmappen.",
+      "saved": "Inställningarna har sparats",
+      "interval": {
+        "title": "Kontrollintervall",
+        "text": "Så ofta kontrollerar programmet importmappen och alla brevlådor utan eget intervall efter nya dokument.",
+        "label": "Med … minuters mellanrum",
+        "nextRun": "Nästa automatiska kontroll {{when}}."
+      },
+      "folder": {
+        "title": "Importmapp",
+        "text": "En mapp på servern som bevakas efter nya PDF-filer, foton (JPG, PNG, HEIC) och e-fakturor (XML) – till exempel målmappen för en nätverksskanner. Undermappar genomsöks också.",
+        "enable": "Bevaka importmappen",
+        "path": "Sökväg på servern",
+        "pathHint": "Absolut sökväg. I Docker-containern är det den monterade mappen, vanligtvis {{path}}.",
+        "afterImport": "Efter importen",
+        "keep": "Låt filen ligga kvar",
+        "move": "Flytta till ”{{folder}}”",
+        "keepHint": "Filerna förblir oförändrade. Programmet kommer ihåg vad som redan har importerats.",
+        "moveHint": "Importerade filer flyttas till undermappen ”{{folder}}” – så hålls importmappen städad.",
+        "scanning": "Kontrollerar mappen …",
+        "neverScanned": "Inte kontrollerad än.",
+        "scanNow": "Kontrollera nu",
+        "scanStarted": "Importmappen kontrolleras.",
+        "areaHint": "Dokument från mappen hamnar i det här området."
+      }
+    },
+    "ai": {
+      "title": "AI",
+      "navHint": "LLM-server, modell och textigenkänning",
+      "intro": "AI:n läser varje ny PDF-fil, sammanfattar den, tilldelar dokumenttyp och taggar och plockar ut nyckeluppgifter som belopp eller tidsfrister.",
+      "configured": "Konfigurerad",
+      "notConfigured": "Inte konfigurerad",
+      "saved": "AI-inställningarna har sparats",
+      "server": {
+        "title": "LLM-server",
+        "provider": "Leverantör",
+        "baseUrl": "Serveradress",
+        "model": "Modell",
+        "modelPlaceholder": "Modell-ID",
+        "compatibilityMode": "Kompatibilitetsläge för lokala modeller",
+        "compatibilityModeHint": "För servrar som talar Anthropic-gränssnittet men varken stöder PDF-inmatning eller strukturerade utdata: dokumentet skickas till modellen som text eller, för skanningar, som sidbilder. Låt detta vara avstängt för Claude API.",
+        "testIncomplete": "Inställningarna är inte kompletta än"
+      },
+      "privacy": {
+        "title": "Med {{provider}} lämnar dina dokument den här datorn",
+        "text": "För analysen överförs innehållet i varje PDF-fil till servrarna hos {{provider}} på internet och bearbetas där – även fakturor, avtal, läkarbrev och myndighetspost.",
+        "recommendation": "<emphasis>Rekommendation:</emphasis> använd en lokal AI. Med <lmStudio>LM Studio</lmStudio> eller en <compatible>OpenAI-kompatibel server</compatible> i ditt eget nätverk stannar allt innehåll hos dig."
+      },
+      "providers": {
+        "ANTHROPIC": {
+          "urlHint": "Claude API från Anthropic. Ändra bara detta om du har en egen gateway framför.",
+          "modelHint": "Claude Opus 5.5 är det rekommenderade valet; Sonnet och Haiku är snabbare och billigare."
+        },
+        "OPENAI": {
+          "urlHint": "API:et från OpenAI. Ändra bara detta om du har en egen gateway framför.",
+          "modelHint": "Modell-ID:t så som OpenAI anger det. När du har sparat nyckeln visas de tillgängliga modellerna här."
+        },
+        "MOONSHOT": {
+          "urlHint": "API:et från Moonshot AI (Kimi). För konton på den kinesiska plattformen: {{url}}",
+          "modelHint": "Modell-ID:t så som Moonshot anger det. När du har sparat nyckeln visas de tillgängliga modellerna här."
+        },
+        "LM_STUDIO": {
+          "urlHint": "Den lokala servern i LM Studio (starta den i LM Studio under ”Developer”). Om AIDocuments körs i Docker: {{url}}",
+          "modelHint": "ID:t för den modell som är inläst i LM Studio. Skanningar kräver en modell med bildinmatning, analysen kräver en med Tool Use."
+        },
+        "OPENAI_COMPATIBLE": {
+          "urlHint": "Adressen till en server som talar OpenAI-gränssnittet – slutar vanligtvis på /v1, t.ex. {{url}}",
+          "modelHint": "Modell-ID:t så som servern anger det. När du har sparat visas här de modeller som servern erbjuder."
+        }
+      },
+      "apiKey": {
+        "label": "API-nyckel",
+        "labelOptional": "API-nyckel (valfritt)",
+        "placeholderStored": "{{mask}} (sparad)",
+        "placeholderPreset": "{{mask}} (förinställd)",
+        "placeholderNotNeeded": "behövs inte",
+        "placeholderIfRequired": "bara om servern kräver en",
+        "hintShown": "Förinställd från serverkonfigurationen.",
+        "hintRemoving": "Den sparade nyckeln tas bort när du sparar.",
+        "hintStored": "En nyckel är sparad i krypterad form. Lämna tomt för att behålla den – <remove>ta bort nyckeln</remove>",
+        "hintEnvironment": "Nyckeln kommer för närvarande från serverkonfigurationen (miljövariabel eller konfigurationsfil). En nyckel som anges här har företräde.",
+        "hintPreset": "En nyckel för den här leverantören är förinställd i serverkonfigurationen. Lämna tomt för att använda den.",
+        "hintDiscardedOnSwitch": "Den hittills sparade nyckeln hör till {{previous}} och kasseras när du byter.",
+        "hintPresetOtherProvider": "Den förinställda nyckeln gäller bara för {{previous}}. Ange en egen nyckel för {{provider}}.",
+        "hintRequired": "Sparas krypterat och visas aldrig igen.",
+        "hintLocal": "Lokala servrar behöver oftast ingen nyckel."
+      },
+      "analysis": {
+        "title": "Analys",
+        "effort": "Noggrannhet",
+        "effortLevels": {
+          "low": "Snabb",
+          "medium": "Balanserad",
+          "high": "Noggrann"
+        },
+        "effortHint": "Noggrannare ger mer omsorgsfulla resultat, men är långsammare och dyrare per dokument.",
+        "outputLanguage": "Resultatens språk",
+        "outputLanguageHint": "AI:n skriver titel, sammanfattning och taggar på det här språket.",
+        "ocr": "Textigenkänning för skanningar",
+        "ocrHint": "Programmet låter AI:n transkribera skannade PDF-filer utan textlager – först då kan de hittas med fulltextsökning. Varje skanning tar längre tid och kostar mer.",
+        "quickOcrFirst": "Först snabb textigenkänning, sedan förfining med AI",
+        "quickOcrFirstHint": "Nya skanningar läses först av den inbyggda textigenkänningen (Tesseract) – efter några sekunder är de sökbara. Sedan lägger AI:n till titel, sammanfattning och taggar utifrån den texten."
+      },
+      "unanalyzed_one": "{{count, number}} dokument har ännu inte analyserats av AI:n.",
+      "unanalyzed_other": "{{count, number}} dokument har ännu inte analyserats av AI:n.",
+      "analyzeNow": "Analysera nu",
+      "analysisStarted_one": "{{count, number}} dokument analyseras nu.",
+      "analysisStarted_other": "{{count, number}} dokument analyseras nu."
+    },
+    "users": {
+      "title": "Användare",
+      "navHint": "Konton och roller",
+      "intro": "Varje person loggar in med sitt eget konto. Administratörer hanterar programmet, användare arbetar med dokumenten.",
+      "add": "Skapa användare",
+      "you": "Du",
+      "disabled": "Inaktiverad",
+      "lastLogin": "Senast inloggad {{when}}",
+      "neverLoggedIn": "Aldrig inloggad",
+      "editUser": "Redigera {{name}}",
+      "deleteUser": "Radera {{name}}",
+      "saved": "Användaren har sparats",
+      "created": "Användaren har skapats",
+      "deleted": "Användaren har raderats",
+      "delete": {
+        "title": "Radera användaren?",
+        "text": "Kontot ”{{name}}” raderas och loggas ut omedelbart. Dokument finns kvar."
+      },
+      "dialog": {
+        "selfNotice": "Det här är ditt eget konto. När du har sparat måste du logga in igen.",
+        "passwordKeepHint": "Lämna tomt för att behålla det nuvarande lösenordet. Annars minst 8 tecken.",
+        "role": "Roll",
+        "roleHints": {
+          "ADMIN": "Får göra allt – även ändra inställningar, hantera användare och radera dokument.",
+          "USER": "Får visa, söka i och ladda upp dokument samt redigera deras uppgifter."
+        },
+        "active": "Kontot är aktivt",
+        "activeHint": "Inaktiverade konton kan inte logga in; aktiva sessioner avslutas omedelbart.",
+        "create": "Skapa"
+      },
+      "twoFactor": "2FA",
+      "resetTwoFactor": "Återställ tvåfaktorsautentisering",
+      "resetTwoFactorHint": "Tvåfaktorsautentisering är på för det här kontot.",
+      "resetTwoFactorText": "{{name}} loggar sedan in med bara lösenordet och kan konfigurera tvåfaktorsautentisering igen – till exempel efter att ha tappat bort telefonen.",
+      "resetTwoFactorConfirm": "Återställ",
+      "twoFactorReset": "Tvåfaktorsautentisering återställd"
+    },
+    "areas": {
+      "title": "Områden",
+      "navHint": "Vem som ser vilka dokument",
+      "intro": "Varje dokument ligger i exakt ett område. Användare ser bara dokumenten i de områden de är medlemmar i, plus dem i områden för alla.",
+      "add": "Skapa område",
+      "everyone": "För alla",
+      "restricted": "Begränsat",
+      "visibleForAll": "synligt för alla inloggade",
+      "members": "Medlemmar: {{names}}",
+      "adminsOnly": "bara administratörer",
+      "adminHint": "Administratörer ser alla områden, även utan att vara medlemmar.",
+      "edit": "Redigera {{name}}",
+      "saved": "Området har sparats",
+      "created": "Området har skapats",
+      "deleted": "Området har raderats",
+      "delete": {
+        "label": "Radera {{name}}",
+        "title": "Radera område?",
+        "text": "Området ”{{name}}” raderas. Det går bara så länge inga dokument, ingen brevlåda och ingen importmapp använder det."
+      },
+      "dialog": {
+        "name": "Namn",
+        "namePlaceholder": "t.ex. Bokföring",
+        "generalNameHint": "Lämna tomt så heter området ”Allmänt” på alla språk.",
+        "everyone": "Synligt för alla",
+        "everyoneHint": "Alla inloggade användare ser dokumenten i det här området.",
+        "members": "Medlemmar",
+        "membersHint": "Bara medlemmar och administratörer ser dokumenten i det här området. För varje medlem väljer du om den bara får läsa, även redigera eller dessutom radera.",
+        "noUsers": "Det finns ännu inga användare utan administratörsroll.",
+        "create": "Skapa",
+        "everyoneAccess": "Alla får",
+        "accessOf": "Behörighet för {{name}}",
+        "membersHintEveryone": "Alla ser dokumenten i det här området. Lägg till medlemmar här om de ska få göra mer än alla andra."
+      },
+      "memberWithAccess": "{{name}} ({{access}})"
+    },
+    "retention": {
+      "title": "Lagringstider",
+      "navHint": "Tider och raderingsspärr",
+      "intro": "Ange hur länge dokument av en dokumenttyp måste sparas – fakturor till exempel i tio år. Tiden räknas från slutet av det år som dokumentet är från. Fram till dess kan ingen radera det.",
+      "permanent": "En spärr kan inte hävas – inte ens av administratörer. Om en regel förkortas eller raderas, eller om ett dokuments dokumenttyp ändras, gäller den redan fastställda lagringstiden fortfarande.",
+      "add": "Skapa regel",
+      "years_one": "{{count, number}} år",
+      "years_other": "{{count, number}} år",
+      "edit": "Redigera regeln för {{category}}",
+      "saved": "Regeln har sparats",
+      "created": "Regeln har skapats",
+      "deleted": "Regeln har raderats",
+      "emptyTitle": "Inga lagringsregler än",
+      "emptyText": "Utan en regel kan dokument raderas när som helst.",
+      "delete": {
+        "label": "Radera regeln för {{category}}",
+        "title": "Radera regel?",
+        "text": "Nya dokument av typen ”{{category}}” får då ingen lagringstid längre. Dokument som redan är spärrade förblir spärrade tills deras lagringstid har gått ut."
+      },
+      "dialog": {
+        "categoryHint": "Som den står på dokumentet; versaler och gemener spelar ingen roll.",
+        "years": "Lagringstid i år",
+        "yearsHint": "Räknas från slutet av året för dokumentdatumet (utan datum: för dagen då dokumentet lades till).",
+        "shorterHint": "En kortare tid gäller bara dokument som ännu inte har någon lagringstid. Dokument som redan är spärrade förblir spärrade till slutet av sin nuvarande lagringstid.",
+        "create": "Skapa"
+      }
+    },
+    "mailOut": {
+      "title": "Utgående e-post",
+      "navHint": "Påminnelser via e-post",
+      "intro": "Via den här SMTP-servern skickar programmet påminnelser om förfallna uppföljningar – en gång per uppföljning, samlade i ett e-postmeddelande per person. Mottagare är den som tar hand om uppföljningen och har angett en adress i användarmenyn.",
+      "enabled": "Skicka påminnelser via e-post",
+      "enabledHint": "När funktionen är avstängd visas uppföljningar bara i programmet.",
+      "host": "SMTP-server",
+      "port": "Port",
+      "security": "Kryptering",
+      "unencrypted": "Ingen",
+      "usernameHint": "Lämna tomt om servern inte kräver inloggning.",
+      "passwordKeepHint": "Lämna tomt för att behålla det sparade lösenordet.",
+      "from": "Avsändaradress",
+      "fromHint": "Servern måste tillåta den för ditt konto.",
+      "appUrl": "Programmets adress",
+      "appUrlHint": "För länkar i e-postmeddelandena, t.ex. https://docs.example.com. Tomt = inga länkar.",
+      "digestHour": "Utskick",
+      "fromHour": "från kl. {{hour}}",
+      "saved": "E-postinställningarna har sparats",
+      "test": "Testmeddelande till {{address}}",
+      "testNeedsAddress": "Ange din egen e-postadress i användarmenyn för att få testmeddelandet.",
+      "testSavedHint": "Testet använder de sparade inställningarna – spara därför först."
+    },
+    "backup": {
+      "title": "Säkerhetskopiering & import",
+      "navHint": "Säkerhetskopiera allt på en gång, importera exporter",
+      "intro": "En säkerhetskopia innehåller allt som behövs för att återställa AIDocuments precis som det är. En import hämtar in dokument från en export från en annan installation – med deras uppgifter.",
+      "backupTitle": "Säkerhetskopia med ett klick",
+      "backupText": "En ZIP med databasen, alla dokument inklusive tidigare versioner, miniatyrbilderna och nyckeln för sparade lösenord. Programmet fortsätter att köras under tiden.",
+      "size": "Omfattning",
+      "sizeValue_one": "cirka {{size}} i {{count, number}} fil",
+      "sizeValue_other": "cirka {{size}} i {{count, number}} filer",
+      "last": "Senaste säkerhetskopia",
+      "never": "aldrig",
+      "keyWarning": "Säkerhetskopian är inte krypterad och innehåller nyckeln till de sparade lösenorden (brevlådor, AI, tvåfaktorsautentisering). Förvara den lika säkert som själva dokumenten.",
+      "restore": "Så återställer du: stoppa AIDocuments, packa upp innehållet i ZIP-filen i en tom datamapp och starta igen. En instruktion finns i ZIP-filen (README.txt).",
+      "encryption": {
+        "label": "Kryptering",
+        "configured": "Med lösenordet för säkerhetskopior från .env-filen",
+        "own": "Med ett eget lösenord",
+        "none": "Okrypterad",
+        "password": "Lösenord",
+        "passwordHint": "Minst {{min}} tecken. Det sparas ingenstans – utan det går säkerhetskopian inte längre att öppna.",
+        "repeat": "Upprepa lösenordet",
+        "mismatch": "Lösenorden stämmer inte överens.",
+        "configuredNote": "ZIP-filen krypteras med AES-256 och lösenordet från AIDOCS_BACKUP_PASSWORD. Förvara det även utanför servern, till exempel i en lösenordshanterare – om servern går sönder behöver du det för att återställa.",
+        "ownNote": "ZIP-filen krypteras med AES-256. Förvara lösenordet säkert, till exempel i en lösenordshanterare.",
+        "openWith": "Den kan öppnas med 7-Zip (Windows, Linux), Keka eller The Unarchiver (macOS) – inte med den inbyggda uppackningen i Windows eller macOS."
+      },
+      "download": "Ladda ned säkerhetskopia",
+      "started": "Säkerhetskopian laddas ned.",
+      "externalDatabase": "Säkerhetskopiering med ett klick finns bara med den inbyggda databasen. Med MariaDB säkerhetskopierar du databasen med dess egna verktyg (till exempel mariadb-dump) och dessutom datamappen.",
+      "importTitle": "Importera en export",
+      "importText": "En ZIP från ”Exportera” i dokumentlistan – även från en annan installation. Titel, dokumenttyp, taggar och övriga uppgifter behålls; AI:n läser inte dokumenten igen. Filer som redan finns hoppas över.",
+      "file": "ZIP-fil",
+      "areaHint": "Hit hamnar dokumenten – eller bara de vars område inte finns här.",
+      "matchAreas": "Lägg i områden med samma namn",
+      "matchAreasHint": "Finns det ett område här med samma namn som i exporten hamnar dokumenten där.",
+      "import": "Importera",
+      "importing": "Importerar …",
+      "result": "Importerade: {{imported, number}} · fanns redan: {{duplicates, number}} · inte importerade: {{failed, number}}",
+      "auto": {
+        "title": "Automatisk säkerhetskopiering",
+        "text": "En gång om dagen sparar AIDocuments en fullständig säkerhetskopia som ZIP i en mapp och behåller de senaste. Helst ligger mappen på en annan disk eller en nätverksenhet – om disken med data går sönder försvinner annars även säkerhetskopiorna.",
+        "enable": "Säkerhetskopiera automatiskt varje dag",
+        "hour": "Klockslag",
+        "keep": "Behåll",
+        "keepHint": "Antal säkerhetskopior; äldre raderas.",
+        "directory": "Mapp",
+        "directoryHint": "Fullständig sökväg på servern. Lämna tomt för standardmappen. I Docker-containern måste mappen vara monterad.",
+        "warnAfterDays": "Varna efter (dagar)",
+        "warnAfterDaysHint": "Meddelande i dokumentlistan när ingen säkerhetskopia har gjorts på så lång tid – manuellt eller automatiskt. 0 = varna aldrig.",
+        "lastRun": "Senaste körning",
+        "nextRun": "Nästa körning",
+        "running": "Säkerhetskopiering pågår …",
+        "ok": "lyckades, {{when}}",
+        "failed": "misslyckades, {{when}}",
+        "stored_one": "{{count, number}} säkerhetskopia i {{directory}}",
+        "stored_other": "{{count, number}} säkerhetskopior i {{directory}}",
+        "runNow": "Säkerhetskopiera nu",
+        "saveFirst": "Spara ändringarna först.",
+        "runStarted": "Säkerhetskopieringen körs i bakgrunden.",
+        "done": "Säkerhetskopian har sparats.",
+        "saved": "Inställningarna har sparats.",
+        "externalDatabase": "Automatisk säkerhetskopiering finns bara med den inbyggda databasen. Med MariaDB säkerhetskopierar du databasen med dess egna verktyg (till exempel en nattlig mariadb-dump) och dessutom datamappen.",
+        "encrypted": "Säkerhetskopiorna krypteras med AES-256 och lösenordet för säkerhetskopior från .env-filen (AIDOCS_BACKUP_PASSWORD).",
+        "notEncrypted": "Säkerhetskopiorna krypteras inte. Om du vill kryptera dem anger du AIDOCS_BACKUP_PASSWORD i .env-filen och startar om AIDocuments."
+      }
+    },
+    "license": {
+      "title": "Licens",
+      "navHint": "Användningstyp och aktiveringskod"
+    }
+  },
+  "history": {
+    "nav": "Historik",
+    "title": "Historik",
+    "subtitle": "Vad som har hänt med dina dokument – nyaste posterna först.",
+    "empty": "Inga poster ännu.",
+    "actions": {
+      "IMPORTED": "Importerat",
+      "EDITED": "Redigerat",
+      "DELETED": "Raderat"
+    },
+    "changes": {
+      "DETAILS": "Uppgifter ändrade",
+      "FILE": "PDF ändrad",
+      "ORIGINAL_RESTORED": "Original återställt",
+      "DUPLICATE": "som dubblett",
+      "VERSION_RESTORED": "Version återställd"
+    },
+    "by": "av {{user}}",
+    "automatic": "automatiskt",
+    "more": "Läs in fler",
+    "undo": "Ångra",
+    "undone": "Ångrat"
+  },
+  "duplicates": {
+    "title": "Möjlig dubblett",
+    "subtitle": "De två dokumenten har samma innehåll. Behåll det ena och radera det andra – eller notera att de inte är dubbletter.",
+    "older": "Kom tidigare",
+    "newer": "Kom senare",
+    "deleteThis": "Radera det här",
+    "compare": "Jämför sida vid sida"
+  },
+  "twoFactor": {
+    "title": "Tvåfaktorsautentisering",
+    "on": "På",
+    "off": "Av",
+    "intro": "Skydda ditt konto med en andra faktor: vid inloggning anger du då även en kod från en autentiseringsapp i telefonen (t.ex. Google Authenticator, Microsoft Authenticator, 1Password, Aegis).",
+    "enable": "Konfigurera",
+    "scan": "Skanna QR-koden med din autentiseringsapp eller ange nyckeln manuellt. Ange sedan koden från appen och ditt lösenord.",
+    "qrAlt": "QR-kod för autentiseringsappen",
+    "secret": "Nyckel",
+    "confirmCode": "Kod från appen",
+    "activate": "Aktivera",
+    "recoveryTitle": "Återställningskoder",
+    "recoveryText": "Förvara dessa återställningskoder säkert. Varje kod fungerar en gång om du inte kan använda appen – till exempel om du tappar bort telefonen. De visas bara nu.",
+    "download": "Spara som fil",
+    "done": "Klar",
+    "enabled": "Tvåfaktorsautentisering är på",
+    "disabled": "Tvåfaktorsautentisering är av",
+    "disableHint": "För att stänga av den anger du en aktuell kod från appen (eller en återställningskod) och ditt lösenord.",
+    "disable": "Stäng av",
+    "recoveryLeft": "Oanvända återställningskoder: {{count}}",
+    "adminCannotDisable": "Som administratör kan du inte stänga av tvåfaktorsautentisering."
+  },
+  "confirmCode": {
+    "title": "Bekräfta ändring",
+    "text": "Ändringar av konton, brevlådor och inställningar kräver en aktuell kod från din autentiseringsapp. Bekräftelsen gäller i 10 minuter.",
+    "submit": "Bekräfta",
+    "passkey": "Bekräfta med lösennyckel"
+  },
+  "share": {
+    "button": "Dela",
+    "title": "Dela dokument",
+    "intro": "Skapar en länk som en person utan konto kan använda för att öppna just det här dokumentet.",
+    "recipient": "Vem delar du med?",
+    "recipientHint": "Personens namn – så att du senare ser vem du gav länken till.",
+    "permission": "Får personen redigera dokumentet?",
+    "viewOnly": "Endast visa",
+    "canEdit": "Får redigera",
+    "viewHint": "Personen kan visa, skriva ut och ladda ned PDF-filen.",
+    "editHint": "Personen kan också markera, skriva i, signera och spara PDF-filen. Varje gång den sparas skapas en ny version; titel, taggar och andra uppgifter kan personen inte se.",
+    "validity": "Giltig i",
+    "unlimited": "Obegränsat",
+    "create": "Skapa länk",
+    "link": "Länk",
+    "linkHint": "Alla som har den här länken kan öppna dokumentet – ge den bara till {{name}}. Du kan när som helst återkalla den i dokumentvyn.",
+    "copy": "Kopiera länk",
+    "copied": "Länken har kopierats",
+    "listTitle": "Delat externt",
+    "expired": "har gått ut",
+    "validUntil": "giltig till {{date}}",
+    "noExpiry": "utan slutdatum",
+    "lastOpened": "senast öppnad {{when}} (visningar: {{views}})",
+    "neverOpened": "inte öppnad än",
+    "revoke": "Återkalla länk",
+    "revokeTitle": "Återkalla länken för {{name}}?",
+    "revokeText": "Länken slutar fungera direkt. Kopior som personen redan har laddat ned finns kvar hos personen.",
+    "revoked": "Länken har återkallats",
+    "page": {
+      "for": "Delat med {{name}}",
+      "invalid": "Den här länken är ogiltig eller har gått ut, eller så har dokumentet raderats. Kontakta personen som gav dig den."
+    }
+  },
+  "areas": {
+    "general": "Allmänt",
+    "unknown": "Annat område",
+    "label": "Område",
+    "target": "Målområde",
+    "access": {
+      "READ": "Bara läsa",
+      "EDIT": "Läsa och redigera",
+      "DELETE": "Redigera och radera"
+    }
+  },
+  "reminders": {
+    "title": "Uppföljningar",
+    "cardTitle": "Uppföljning",
+    "add": "Skapa uppföljning",
+    "edit": "Redigera uppföljning",
+    "create": "Skapa",
+    "created": "Uppföljningen har skapats",
+    "saved": "Uppföljningen har sparats",
+    "deleted": "Uppföljningen har raderats",
+    "markedDone": "Utförd",
+    "dueDate": "Förfallodatum",
+    "note": "Anteckning",
+    "notePlaceholder": "t.ex. kontrollera betalning",
+    "assignee": "Vem tar hand om det?",
+    "assigneeHint": "Den här personen ser uppföljningen under ”Mina” och får påminnelsen via e-post. Alla som kan se dokumentet kan väljas.",
+    "me": "{{name}} (jag)",
+    "assignedTo": "för {{name}}",
+    "doneBy": "utförd av {{name}}",
+    "markDone": "Markera som utförd",
+    "reopen": "Öppna igen",
+    "delete": {
+      "label": "Radera uppföljning",
+      "title": "Radera uppföljning?",
+      "text": "Uppföljningen tas bort. Dokumentet förblir oförändrat."
+    },
+    "accept": "Lägg till",
+    "dismiss": "Avvisa förslag",
+    "suggestionsHint": "AI:n hittade datum i det här dokumentet:",
+    "none": "Inga öppna uppföljningar.",
+    "showDone_one": "Visa {{count, number}} utförd uppföljning",
+    "showDone_other": "Visa {{count, number}} utförda uppföljningar",
+    "hideDone": "Dölj utförda",
+    "scope": {
+      "label": "Vilka uppföljningar",
+      "mine": "Mina",
+      "all": "Alla"
+    },
+    "dueTitle": "Förfallna",
+    "nothingDue": "Inget förfaller i dag.",
+    "upcomingTitle": "Kommande",
+    "suggestionsTitle": "Föreslagna datum",
+    "suggestionsPageHint": "Frister inom de närmaste sex månaderna som AI:n har hittat i dokumenten. Lägg till dem som uppföljning eller avvisa dem.",
+    "emptyTitle": "Inga uppföljningar",
+    "emptyText": "Skapa en uppföljning för ett dokument – eller lägg till en som AI:n föreslår.",
+    "repeat": {
+      "label": "Upprepa",
+      "hint": "När du bockar av uppföljningen skapas nästa med samma intervall.",
+      "none": "En gång",
+      "m1": "Varje månad",
+      "m3": "Varje kvartal",
+      "m6": "Varje halvår",
+      "m12": "Varje år",
+      "m24": "Vartannat år",
+      "months_one": "Varje månad",
+      "months_other": "Med {{count}} månaders intervall"
+    },
+    "fromContract": "från avtalet"
+  },
+  "pages": {
+    "button": "Sidor",
+    "title": "Redigera sidor",
+    "intro": "Dra sidorna eller flytta dem med pilarna, rotera eller ta bort dem. När du sparar skapas en ny version – den tidigare behålls.",
+    "page": "Sida {{number}}",
+    "wasPage": "tidigare {{number}}",
+    "moveLeft": "Flytta framåt",
+    "moveRight": "Flytta bakåt",
+    "rotate": "Rotera 90°",
+    "remove": "Ta bort sida",
+    "keep": "Behåll sida",
+    "noneLeft": "Minst en sida måste finnas kvar.",
+    "saveFirst": "Spara ändringarna först",
+    "saved": "Sidorna har sparats",
+    "split": {
+      "here": "Eget dokument härifrån",
+      "title": "Dela upp dokumentet?",
+      "text": "Sida {{page}} och alla följande sidor blir ett eget dokument i samma område. Det läses och sorteras in som ett nyinkommet dokument; det här dokumentet behåller sidorna före.",
+      "confirm": "Dela upp",
+      "done": "Dokumentet har delats upp",
+      "open": "Öppna nytt dokument"
+    },
+    "merge": {
+      "button": "Lägg till dokument",
+      "title": "Lägg till dokument",
+      "intro": "Sidorna i de valda dokumenten läggs till i den här ordningen i slutet av ”{{title}}”.",
+      "search": "Sök dokument …",
+      "none": "Inga matchande dokument.",
+      "noDeleteRight": "Du får inte radera det – därför kan du inte lägga till det.",
+      "hint": "De tillagda dokumenten hamnar sedan i papperskorgen; via historiken kan de återställas i 30 dagar.",
+      "confirm_one": "Lägg till {{count}} dokument",
+      "confirm_other": "Lägg till {{count}} dokument",
+      "done_one": "{{count}} dokument har lagts till",
+      "done_other": "{{count}} dokument har lagts till"
+    }
+  },
+  "contracts": {
+    "nav": "Avtal",
+    "title": "Avtal",
+    "pageIntro": "Avtalstider och uppsägningstider för alla avtal du får se – först de där något snart behöver göras.",
+    "scope": {
+      "label": "Visa",
+      "running": "Löpande",
+      "all": "Alla"
+    },
+    "emptyTitle": "Inga avtal registrerade än",
+    "emptyText": "Öppna ett dokument, till exempel ett el- eller mobilavtal, och registrera avtalstid och uppsägningstid där. I god tid innan fristen går ut visas sedan en uppföljning.",
+    "cardTitle": "Avtal",
+    "none": "Är det här ett avtal? Med avtalstid och uppsägningstid påminner AIDocuments dig i god tid om att säga upp det.",
+    "add": "Registrera som avtal",
+    "edit": "Redigera avtal",
+    "intro": "Av avtalstidens slut och uppsägningstiden framgår när avtalet senast måste sägas upp. Innan dess visas en uppföljning; löper avtalstiden ut utan uppsägning förlängs avtalet automatiskt.",
+    "saved": "Avtalet har sparats",
+    "removed": "Avtalsuppgifterna har tagits bort",
+    "remove": {
+      "label": "Ta bort avtalsuppgifter",
+      "title": "Ta bort avtalsuppgifterna?",
+      "text": "Avtalstid, uppsägningstid och den öppna uppföljningen som hör till tas bort. Själva dokumentet finns kvar."
+    },
+    "openEnded": "tillsvidare",
+    "months_one": "{{count}} månad",
+    "months_other": "{{count}} månader",
+    "amountHint": "t.ex. ”499 kr i månaden”",
+    "endDateHint": "Slutet av nuvarande avtalstid; tomt = tillsvidare",
+    "noticeHint": "Månader före avtalstidens slut; tomt = fram till avtalstidens slut",
+    "renewalHint": "Utan uppsägning förlängs avtalet med så många månader; 0 = det upphör",
+    "cancelledHint": "Då förlängs det inte längre, och inga fler påminnelser skickas.",
+    "fields": {
+      "partner": "Avtalspart",
+      "amount": "Belopp",
+      "startDate": "Avtalsstart",
+      "endDate": "Avtalstid till",
+      "notice": "Uppsägningstid (månader)",
+      "renewal": "Förlängning (månader)",
+      "deadline": "Säg upp senast",
+      "reminderDays": "Påminn (dagar före)",
+      "cancelled": "Uppsagt"
+    },
+    "status": {
+      "ACTIVE": "Löper",
+      "DUE_SOON": "Frist nära",
+      "NOTICE_MISSED": "Frist missad",
+      "CANCELLED": "Uppsagt",
+      "ENDED": "Avslutat",
+      "OPEN_ENDED": "Tillsvidare"
+    },
+    "row": {
+      "cancelBy": "säg upp senast {{date}}",
+      "endsOn": "upphör den {{date}}",
+      "term": "avtalstid till {{date}}",
+      "renews_one": "förlängs med {{count}} månad",
+      "renews_other": "förlängs med {{count}} månader"
+    }
+  },
+  "passkeys": {
+    "title": "Lösennycklar",
+    "intro": "Med en lösennyckel loggar du in utan lösenord – upplåst med fingeravtryck, ansikte eller enhetens pinkod. Den gäller bara för den här adressen; en falsk webbplats kan inte använda den.",
+    "none": "Ingen lösennyckel har lagts till än.",
+    "add": "Lägg till lösennyckel",
+    "create": "Skapa lösennyckel",
+    "name": "Namn",
+    "nameHint": "Så att du känner igen den senare, t.ex. ”Bärbar dator” eller ”Lösenordshanterare”.",
+    "password": "Ditt lösenord",
+    "passwordHint": "Den som lägger till en lösennyckel kan därefter logga in utan lösenord – bekräfta därför en gång.",
+    "added": "Lösennyckeln har lagts till",
+    "removed": "Lösennyckeln har tagits bort",
+    "synced": "synkroniserad",
+    "lastUsed": "senast använd {{time}}",
+    "created": "tillagd {{time}}, inte använd än",
+    "unsupported": "Den här webbläsaren kan inte använda lösennycklar här. Lösennycklar fungerar bara via HTTPS (eller localhost).",
+    "unsupportedIp": "Lösennycklar fungerar bara via HTTPS och med ett namn i adressen, inte med en IP-adress.",
+    "remove": {
+      "label": "Ta bort lösennyckel",
+      "title": "Ta bort lösennyckeln?",
+      "text": "Ingen kan logga in med ”{{name}}” efteråt. Den finns kvar i lösenordshanteraren eller på enheten tills du raderar den där.",
+      "confirm": "Ta bort"
+    }
+  },
+  "documentTypes": {
+    "invoice": "Faktura",
+    "quote": "Offert",
+    "order": "Beställning",
+    "deliveryNote": "Följesedel",
+    "paymentReminder": "Betalningspåminnelse",
+    "contract": "Avtal",
+    "cancellation": "Uppsägning",
+    "bankStatement": "Kontoutdrag",
+    "insurance": "Försäkring",
+    "tax": "Skatt",
+    "payslip": "Lönespecifikation",
+    "officialLetter": "Myndighetsbrev",
+    "certificate": "Intyg",
+    "reference": "Betyg",
+    "medicalLetter": "Läkarintyg",
+    "letter": "Brev",
+    "report": "Rapport",
+    "manual": "Bruksanvisning",
+    "form": "Blankett",
+    "other": "Övrigt"
+  },
+  "einvoice": {
+    "title": "E-faktura",
+    "creditNoteTitle": "Kreditnota (e-faktura)",
+    "amountDue": "Att betala",
+    "creditAmount": "Krediterat belopp",
+    "dueOn": "förfaller {{date}}",
+    "exact": "Läst exakt från XML-filen, utan AI · {{format}}",
+    "downloadXml": "Ladda ned XML",
+    "copy": "Kopiera {{label}}",
+    "copied": "{{label}} har kopierats",
+    "copyFailed": "Det går inte att kopiera här.",
+    "fields": {
+      "number": "Fakturanummer",
+      "issueDate": "Fakturadatum",
+      "seller": "Säljare",
+      "buyer": "Köpare",
+      "vatId": "Momsreg.nr",
+      "buyerReference": "Köparens referens",
+      "allowances": "Rabatter",
+      "charges": "Avgifter",
+      "net": "Netto",
+      "tax": "Moms {{rate}}",
+      "gross": "Brutto",
+      "prepaid": "Redan betalt",
+      "reference": "Betalningsreferens",
+      "terms": "Betalningsvillkor"
+    },
+    "lines": {
+      "show_one": "Visa {{count, number}} rad",
+      "show_other": "Visa {{count, number}} rader",
+      "hide": "Dölj rader",
+      "description": "Beskrivning",
+      "quantity": "Antal",
+      "unitPrice": "À-pris",
+      "amount": "Belopp"
+    }
+  },
+  "license": {
+    "question": "Vem använder AIDocuments?",
+    "usage": {
+      "PRIVATE": "Privat",
+      "CLUB": "Förening",
+      "AUTHORITY": "Myndighet",
+      "BUSINESS": "Företag"
+    },
+    "free": "gratis",
+    "needsCode": "med aktiveringskod",
+    "freeFor": "Gratis för privatpersoner, föreningar och myndigheter.",
+    "businessNeedsCode": "Företag aktiverar AIDocuments med en aktiveringskod.",
+    "intro": "Ange vem som använder AIDocuments. Företag anger sin aktiveringskod här – den anger vilket företag den är utfärdad till.",
+    "code": "Aktiveringskod",
+    "codeHint": "Börjar med AIDOCS-. Du kan också ange den senare under Inställningar → Licens; till dess går allt att använda.",
+    "codeLaterHint": "Börjar med AIDOCS-. Utan kod går allt att använda, bara ett meddelande visas.",
+    "codeKeepHint": "En kod är sparad. Lämna tomt för att behålla den, eller ange en ny.",
+    "request": "Ingen kod än? Skriv till <mail>{{email}}</mail> – med företagsnamnet så som det ska stå i koden.",
+    "requestSubject": "Aktiveringskod för AIDocuments",
+    "removeCode": "Ta bort kod",
+    "saved": "Licensen sparad",
+    "licensedTo": "Aktiverad för {{name}}",
+    "validUntil": "giltig till {{date}}",
+    "unlimited": "giltig utan tidsgräns",
+    "number": "Licensnr {{id}}",
+    "expired": "Aktiveringskoden för {{name}} gick ut den {{date}}.",
+    "storedInvalid": "Den sparade aktiveringskoden är inte giltig. Ange den igen.",
+    "missing": "AIDocuments används här av ett företag men är ännu inte aktiverat. Ange en aktiveringskod.",
+    "missingUser": "Den här installationen är ännu inte aktiverad för företagsbruk. Kontakta din administratör.",
+    "freeState": "Gratis användning – {{usage}}.",
+    "unset": "Ange vem som använder AIDocuments – det är gratis för privatpersoner, föreningar och myndigheter.",
+    "action": "Öppna licens",
+    "sidebarFree": "Används gratis · {{usage}}",
+    "sidebarUnlicensed": "Ännu inte aktiverat"
+  }
+}

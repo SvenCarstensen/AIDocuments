@@ -1,0 +1,1099 @@
+{
+  "common": {
+    "save": "Späicheren",
+    "cancel": "Ofbriechen",
+    "close": "Zoumaachen",
+    "edit": "Beaarbechten",
+    "delete": "Läschen",
+    "remove": "Ewechhuelen",
+    "add": "Derbäisetzen",
+    "back": "Zréck",
+    "retry": "Nach eemol probéieren",
+    "loading": "Lueden",
+    "language": "Sprooch",
+    "testConnection": "Verbindung testen",
+    "saveFirst": "W.e.g. fir d’éischt späicheren",
+    "username": "Benotzernumm",
+    "usernameHint": "3–50 Zeechen: Buschtawen, Zifferen, Punkt, Bindestréch, Ënnerstréch, @",
+    "password": "Passwuert",
+    "newPassword": "Neit Passwuert",
+    "passwordHint": "Op d’mannst 8 Zeechen",
+    "passwordMismatch": "D’Passwierder stëmmen net iwwereneen.",
+    "justNow": "grad elo",
+    "documentCount_one": "{{count, number}} Dokument",
+    "documentCount_other": "{{count, number}} Dokumenter",
+    "role": {
+      "ADMIN": "Admin",
+      "USER": "Benotzer"
+    },
+    "fileSize": {
+      "bytes": "{{value}} B",
+      "kilobytes": "{{value}} KB",
+      "megabytes": "{{value}} MB"
+    }
+  },
+  "errors": {
+    "noConnection": "Keng Verbindung mam Server",
+    "server": "De Server mellt e Feeler ({{status}}).",
+    "forbidden": "Dofir feelt Iech d’Berechtegung.",
+    "unreachable": "De Server ass net erreechbar.",
+    "unexpected": "Onerwaarte Feeler.",
+    "languageLoad": "D’Sprooch konnt net geluede ginn."
+  },
+  "auth": {
+    "login": {
+      "title": "Wëllkomm zréck",
+      "subtitle": "Mellt Iech un, fir op Är Dokumenter zouzegräifen.",
+      "submit": "Umellen",
+      "or": "oder",
+      "passkey": "Mat engem Passkey umellen"
+    },
+    "setup": {
+      "title": "AIDocuments ariichten",
+      "subtitle": "Leet fir d’éischt den Administrateurskont un. Weider Benotzer kënnt Dir duerno an den Astellungen derbäisetzen.",
+      "code": "Ariichtungscode",
+      "codeHint": "Steet beim Start am Protokoll vum Server (Docker: docker compose logs).",
+      "adminAccount": "Administrateurskont",
+      "repeatPassword": "Passwuert widderhuelen",
+      "submit": "Kont uleeën a lassleeën",
+      "features": {
+        "import": "PDFen aus Mailbox an Importdossier",
+        "ai": "KI faasst zesummen a vergëtt Stéchwierder",
+        "search": "Volltextsich bis an d’Dokument"
+      }
+    },
+    "twoFactor": {
+      "title": "Umeldung bestätegen",
+      "subtitle": "Gitt de 6-stellege Code aus Ärer Authenticator-App an.",
+      "code": "Code",
+      "codeHint": "Keen Zougrëff op d’App? Gitt amplaz ee vun Äre Restauratiounscoden an.",
+      "submit": "Bestätegen",
+      "back": "Zréck bei d’Umeldung"
+    },
+    "twoFactorRequired": {
+      "title": "Zwee-Faktor-Umeldung ariichten",
+      "subtitle": "Fir Administrateuren ass d’Zwee-Faktor-Umeldung Flicht. Riicht se elo an, fir weiderzemaachen.",
+      "intro": "Dir braucht dofir eng Authenticator-App op Ärem Handy (z. B. Google Authenticator, Microsoft Authenticator, 1Password oder Aegis)."
+    }
+  },
+  "shell": {
+    "upload": "Eroplueden",
+    "theme": {
+      "light": "Hellen Design",
+      "dark": "Däischteren Design"
+    },
+    "search": {
+      "placeholder": "Stéchwuertsich: Dokumenter, Stéchwierder, Inhalter …",
+      "placeholderAi": "KI-Sich: Frot mat Ären eegene Wierder – z. B. „Rechnunge vu Kia aus 2024“",
+      "labelAi": "KI",
+      "label": "Dokumenter duerchsichen",
+      "clear": "Sich läschen",
+      "askFailed": "Et gëtt no Stéchwierder gesicht."
+    },
+    "userMenu": {
+      "label": "Benotzermenü ({{name}})",
+      "aiActive": "KI aktiv",
+      "aiNotConfigured": "KI net ageriicht",
+      "changePassword": "Passwuert änneren",
+      "licenses": "Lizenze vun Drëttubidder",
+      "logout": "Ofmellen"
+    },
+    "passwordDialog": {
+      "current": "Aktuellt Passwuert",
+      "repeat": "Neit Passwuert widderhuelen",
+      "changed": "Passwuert geännert"
+    },
+    "dropzone": {
+      "title": "PDFen oder Fotoen hei ofleeën",
+      "hint": "Dir kënnt e puer Fichieren op eemol ofleeën. Fotoen (JPG, PNG, HEIC) an E-Rechnungen (XML) ginn zu PDFen. Alles gëtt gespäichert, analyséiert a mat Stéchwierder versinn."
+    },
+    "remindersDue_one": "{{count, number}} Erënnerung fälleg",
+    "remindersDue_other": "{{count, number}} Erënnerunge fälleg",
+    "profile": {
+      "email": "E-Mail-Adress",
+      "saved": "Gespäichert"
+    },
+    "notifications": {
+      "title": "E-Mail-Benoriichtegungen",
+      "emailHint": "Heihinner ginn déi fälleg Erënnerungen, déi Iech zougedeelt sinn, an d’Benoriichtegungen, déi Dir hei ënnendrënner aschalt – an der Sprooch, an där Dir d’Applikatioun grad benotzt. Loosst et eidel, wann Dir keng E-Maile wëllt.",
+      "digest": "All Dag nei Dokumenter",
+      "digestHint": "Eemol am Dag eng Lëscht vun den Dokumenter, déi an Äre Beräicher derbäikomm sinn – nëmmen un Deeg mat neien Dokumenter.",
+      "admin": "Hiweiser fir Administrateuren",
+      "adminHint": "Wann Opbewarungsfristen oflafen (et gëtt näischt automatesch geläscht) a wann eng Mailbox ëmmer erëm net ofgeruff ka ginn.",
+      "needsEmail": "Ouni Adress ginn keng E-Maile fort."
+    }
+  },
+  "upload": {
+    "onlyPdf": "Et kënnen nëmme PDFen, Fotoen (JPG, PNG, HEIC) an E-Rechnungen (XML) derbäigesat ginn.",
+    "uploadingFile": "„{{name}}“ gëtt eropgelueden …",
+    "uploadingFiles_one": "{{count, number}} Fichier gëtt eropgelueden …",
+    "uploadingFiles_other": "{{count, number}} Fichiere ginn eropgelueden …",
+    "created_one": "{{count, number}} Dokument derbäigesat",
+    "created_other": "{{count, number}} Dokumenter derbäigesat",
+    "processingInBackground": "D’Veraarbechtung leeft am Hannergrond weider.",
+    "duplicates_one": "{{count, number}} existéiert schonn",
+    "duplicates_other": "{{count, number}} existéiere schonn",
+    "rejected_one": "{{count, number}} Fichier net derbäigesat",
+    "rejected_other": "{{count, number}} Fichieren net derbäigesat",
+    "onlyDuplicates_one": "Dëst Dokument existéiert schonn.",
+    "onlyDuplicates_other": "Dës Dokumenter existéiere schonn.",
+    "noneValid": "Kee vun de Fichiere konnt derbäigesat ginn.",
+    "failed": "Feeler beim Eroplueden",
+    "intoArea": "Beräich: {{area}}",
+    "combine": {
+      "title": "Fotoen zu engem Dokument zesummefaassen?",
+      "text": "Dir hutt e puer Fotoen ausgewielt. Sinn et d’Säite vun engem Dokument – zum Beispill vun engem Bréif mat e puer Säiten –, da ginn se an der Reiefolleg vun hire Fichiersnimm zu engem PDF; d’Reiefolleg kënnt Dir duerno ënner „Säiten“ änneren. Soss gëtt all Foto en eegent Dokument.",
+      "one": "Als een Dokument",
+      "separate": "All Foto eenzeln",
+      "tooMuch": "Dat sinn ze vill oder ze grouss Fotoe fir een Dokument (héchstens 100 Fotoen an zesummen 240 MB)."
+    }
+  },
+  "documents": {
+    "status": {
+      "pending": "Waart",
+      "processing": "Gëtt analyséiert",
+      "failed": "Feeler",
+      "textOnly": "Ouni KI"
+    },
+    "ocrBadge": "Texterkennung",
+    "aiNotice": {
+      "text": "D’KI ass nach net ageriicht. Nei Dokumenter kënnen iwwer hiren Text duerchsicht ginn, mee si ginn net zesummegefaasst an net mat Stéchwierder versinn.",
+      "builtinOcr": "Scannen ouni Textschicht liest déi agebaute Texterkennung, sou datt een och an hinne siche kann.",
+      "action": "Elo ariichten"
+    },
+    "searchResults_one": "<count>{{count, number}} Resultat</count> <query>fir „{{query}}“</query>",
+    "searchResults_other": "<count>{{count, number}} Resultater</count> <query>fir „{{query}}“</query>",
+    "progress": {
+      "inProgress": "{{documents, number}} an der Maach",
+      "inProgressHint": "Waarden op d’KI-Analys oder gi grad analyséiert",
+      "remaining": "nach ca. {{duration}}",
+      "remainingLessThan": "nach manner wéi {{duration}}",
+      "finishHint": "Viraussiichtlech fäerdeg: {{time}} Auer – geschat op Basis vum Tempo vun de leschte veraarbechten Dokumenter"
+    },
+    "sort": {
+      "label": "Sortéierung",
+      "relevance": "Bescht Resultater",
+      "newest": "Neiste fir d’éischt",
+      "date": "No Dokumentdatum"
+    },
+    "view": {
+      "grid": "Kachelusiicht",
+      "list": "Lëschtenusiicht"
+    },
+    "pageSize": {
+      "label": "Unzuel ugewisen Dokumenter",
+      "all": "All"
+    },
+    "filters": {
+      "title": "Filteren",
+      "titleWithCount": "Filteren ({{active, number}})",
+      "apply": "Uweisen",
+      "hint": "Soubal Dokumenter analyséiert sinn, erschéngen hei Dokumenttypen, Stéchwierder an Absender als Filteren.",
+      "dateFrom": "vun",
+      "dateTo": "bis",
+      "status": "Status",
+      "failed": "Feelgeschloen",
+      "duplicates": "Méiglech Duplikater",
+      "showAll": "All uweisen",
+      "showLess": "Manner uweisen",
+      "activeFrom": "vum {{date}} un",
+      "activeTo": "bis {{date}}",
+      "removeOne": "Filter „{{label}}“ ewechhuelen",
+      "removeAll": "All Filteren ewechhuelen",
+      "clear": "Filteren ewechhuelen",
+      "retentionExpired": "Frist ofgelaf"
+    },
+    "empty": {
+      "libraryTitle": "Nach keng Dokumenter",
+      "libraryHint": "Zitt PDFen oder Fotoen einfach an dës Fënster oder benotzt „Eroplueden“.",
+      "libraryHintAdmin": "Zitt PDFen oder Fotoen einfach an dës Fënster oder benotzt „Eroplueden“. An den Astellunge kënnt Dir eng Mailbox oder en Importdossier ariichten, aus deem nei Dokumenter automatesch importéiert ginn.",
+      "noResultsTitle": "Näischt fonnt",
+      "noResultsSearch": "Keen Dokument passt bei dës Sich. D’Sich fënnt och Deeler vu Wierder – probéiert et mat engem méi kuerze Begrëff oder manner Wierder.",
+      "noResultsFilters": "Keen Dokument passt bei déi gewielte Filteren."
+    },
+    "loadingAll_one": "{{loaded, number}} vun {{count, number}} Dokument gelueden …",
+    "loadingAll_other": "{{loaded, number}} vun {{count, number}} Dokumenter gelueden …",
+    "loadMore": "Méi lueden ({{remaining, number}})",
+    "aiSearch": {
+      "notice": "KI-Sich: „{{question}}“. D’Filtere weisen, wéi d’Fro verstane gouf."
+    },
+    "export": {
+      "label_one": "{{count, number}} Dokument als ZIP exportéieren",
+      "label_other": "All {{count, number}} Dokumenter vun dëser Lëscht als ZIP exportéieren",
+      "started_one": "Export vun {{count, number}} Dokument gestart",
+      "started_other": "Export vun {{count, number}} Dokumenter gestart",
+      "contents": "Den ZIP-Fichier enthält d’PDFen an all Donnéeën als Tabell (documents.csv) an als documents.json.",
+      "failed": "Export feelgeschloen"
+    },
+    "mailboxNotice": {
+      "text_one": "D’Mailbox „{{names}}“ konnt e puer Mol hannereneen net ofgeruff ginn – vun do kommen de Moment keng Dokumenter eran.",
+      "text_other": "Dës Mailboxe konnten e puer Mol hannereneen net ofgeruff ginn: {{names}}. Vun do kommen de Moment keng Dokumenter eran.",
+      "action": "Mailboxen ukucken"
+    },
+    "backupNotice": {
+      "never": "Et gëtt nach keng Sécherung vun Ären Dokumenter.",
+      "overdue": "Lescht Sécherung: {{when}}. Dat ass méi laang hier wéi agestallt.",
+      "failed": "Déi automatesch Sécherung ass feelgeschloen: {{reason}}",
+      "action": "Bei d’Sécherung"
+    }
+  },
+  "document": {
+    "backToList": "Zréck bei d’Iwwersiicht",
+    "download": "Eroflueden",
+    "reprocess": "Nei analyséieren",
+    "reprocessHint": "PDF nei ausliesen a vun der KI analyséiere loossen",
+    "reprocessStarted": "D’Dokument gëtt nei analyséiert.",
+    "deleted": "Dokument geläscht",
+    "pdfTitle": "PDF: {{title}}",
+    "pdf": {
+      "unsaved": "Net gespäichert Ännerungen am Dokument",
+      "discard": "Verwerfen",
+      "save": "Ännerunge späicheren",
+      "saved": "Ännerunge gespäichert – d’Original bleift erhalen.",
+      "modified": "Geännert den {{when}} – d’Original ass opgehuewen.",
+      "downloadOriginal": "Original eroflueden",
+      "restoreOriginal": "Original restauréieren",
+      "restoreTitle": "Original restauréieren?",
+      "restoreText": "Déi geännert Versioun gëtt verworf. D’Dokument ass duerno erëm genee sou wéi beim Akommen.",
+      "restored": "Original restauréiert"
+    },
+    "duplicate": {
+      "notice": "Méiglecherweis en Duplikat: Den Inhalt vun dësem Dokument entsprécht „{{title}}“.",
+      "open": "Bei dat anert Dokument",
+      "dismiss": "Keen Duplikat",
+      "dismissed": "Vermierkt: keen Duplikat"
+    },
+    "openInNewTab": "An engem neien Tab opmaachen",
+    "processingNotice": "D’Dokument gëtt grad veraarbecht. D’Zesummefaassung an d’Stéchwierder erschéngen hei, soubal d’Analys fäerdeg ass.",
+    "textOnlyNotice": "Ouni KI indexéiert: D’Dokument kann iwwer säin Text duerchsicht ginn, huet awer keng Zesummefaassung a keng automatesch Stéchwierder.",
+    "tabs": {
+      "overview": "Iwwersiicht",
+      "text": "Volltext",
+      "chat": "Froen"
+    },
+    "fields": {
+      "title": "Titel",
+      "category": "Dokumenttyp",
+      "documentDate": "Dokumentdatum",
+      "correspondent": "Absender",
+      "tags": "Stéchwierder",
+      "summary": "Zesummefaassung"
+    },
+    "tags": {
+      "allWith": "All Dokumenter mat „{{tag}}“",
+      "none": "Keng Stéchwierder. <add>Derbäisetzen</add>",
+      "inputHint": "Mat Enter oder Komma bestätegen. D’Virschléi si Stéchwierder, déi scho benotzt ginn.",
+      "inputPlaceholder": "Stéchwuert aginn …",
+      "remove": "Stéchwuert „{{tag}}“ ewechhuelen"
+    },
+    "keyFacts": "Kärdaten",
+    "details": {
+      "title": "Detailer",
+      "file": "Fichier",
+      "size": "Ëmfang",
+      "pageCount_one": "{{count, number}} Säit",
+      "pageCount_other": "{{count, number}} Säiten",
+      "language": "Sprooch",
+      "source": "Hierkonft",
+      "mailSubject": "Sujet",
+      "mailFrom": "Vun",
+      "mailReceived": "Empfaangen",
+      "added": "Derbäigesat",
+      "text": "Text"
+    },
+    "source": {
+      "MAIL": "Mailbox",
+      "FOLDER": "Importdossier",
+      "UPLOAD": "Eropgelueden"
+    },
+    "noText": "Fir dëst Dokument gëtt et keen Text – wahrscheinlech ass et e Scan ouni Textschicht. Wann d’KI ageriicht an d’Texterkennung aktivéiert ass, gëtt den Inhalt bei der Analys transkribéiert.",
+    "edit": {
+      "title": "Dokument beaarbechten",
+      "saved": "Ännerunge gespäichert",
+      "areaHint": "Bestëmmt, wien d’Dokument gesäit.",
+      "areaMoveHint": "Duerno gesinn et nach just Memberen aus dem Beräich „{{area}}“ an Administrateuren."
+    },
+    "delete": {
+      "title": "Dokument läschen?",
+      "text": "„{{title}}“ gëtt geläscht. Am Historique kënnt Dir dat 30 Deeg laang réckgängeg maachen; duerno gëtt et definitiv ewechgeholl.",
+      "confirm": "Läschen"
+    },
+    "chat": {
+      "intro": "Stellt eng Fro zu dësem Dokument – d’KI äntwert op Basis vu sengem Inhalt.",
+      "placeholder": "Frot eppes zu dësem Dokument …",
+      "send": "Schécken",
+      "thinking": "D’KI liest d’Dokument …",
+      "notConfigured": "Fir Froen zum Dokument muss eng KI ageriicht sinn.",
+      "restart": "Nei ufänken",
+      "suggestions": {
+        "summary": "Ëm wat geet et an dësem Dokument?",
+        "deadlines": "Gëtt et Fristen oder Datumen?",
+        "amounts": "Wéi eng Beträg ginn ernimmt?"
+      }
+    },
+    "versions": {
+      "title": "Versiounen",
+      "intro": "All Ännerung um PDF mécht eng nei Versioun. Méi al Versioune bleiwen erhalen a kënnen ugekuckt, erofgeluede oder restauréiert ginn.",
+      "current": "aktuell",
+      "view": "Versioun {{number}} ukucken",
+      "download": "Versioun {{number}} eroflueden",
+      "restore": "Versioun {{number}} restauréieren",
+      "restoreTitle": "Versioun {{number}} restauréieren?",
+      "restoreText": "D’Versioun gëtt déi aktuell. Déi bis elo aktuell Versioun bleift erhalen, an de Schrëtt kann am Historique réckgängeg gemaach ginn.",
+      "restoreConfirm": "Restauréieren",
+      "restored": "Versioun {{number}} restauréiert",
+      "kinds": {
+        "IMPORTED": "Importéiert",
+        "EDITED": "Beaarbecht",
+        "ORIGINAL_RESTORED": "Original restauréiert",
+        "VERSION_RESTORED": "Versioun {{from}} restauréiert",
+        "UNDONE": "Ännerung réckgängeg gemaach",
+        "PAGES": "Säite geännert",
+        "MERGED": "Dokumenter ugehaang"
+      }
+    },
+    "retention": {
+      "label": "Opbewarung",
+      "until": "bis {{date}} – bis dohin net läschbar",
+      "expired": "Frist den {{date}} ofgelaf",
+      "locked": "Opzebewaren bis {{date}} – eréischt duerno läschbar"
+    },
+    "readOnly": "An dësem Beräich däerft Dir dëst Dokument nëmmen ukucken."
+  },
+  "settings": {
+    "title": "Astellungen",
+    "mailboxes": {
+      "title": "Mailboxen",
+      "navHint": "IMAP-Serveren, aus deene PDF- a Foto-Unhäng importéiert ginn",
+      "intro": "Aus dësen IMAP-Mailboxe gi PDF-Unhäng, ugehaange Fotoen (als PDF) an E-Rechnungen (XRechnung als XML) automatesch importéiert; den Text vun den E-Mailen an agebett Logoen net. D’Mailboxe ginn nëmme gelies – E-Maile bleiwen onverännert an ongelies.",
+      "add": "Mailbox derbäisetzen",
+      "emptyTitle": "Nach keng Mailbox ageriicht",
+      "emptyText": "Gitt d’Zougangsdate vun enger IMAP-Mailbox an – zum Beispill déi Mailbox, un déi Äre Scanner Dokumenter schéckt.",
+      "paused": "Pauséiert",
+      "syncNow": "Elo ofruffen",
+      "syncing": "Mailbox gëtt ofgeruff …",
+      "neverSynced": "Nach net ofgeruff.",
+      "saved": "Mailbox gespäichert",
+      "added": "Mailbox derbäigesat",
+      "firstSyncRunning": "Den éischten Ofruff leeft schonn.",
+      "removed": "Mailbox ewechgeholl",
+      "delete": {
+        "title": "Mailbox ewechhuelen?",
+        "text": "„{{name}}“ gëtt net méi ofgeruff. Dokumenter, déi schonn importéiert goufen, bleiwen erhalen."
+      },
+      "dialog": {
+        "editTitle": "Mailbox beaarbechten",
+        "description": "D’Zougangsdate kritt Dir vun Ärem E-Mail-Ubidder. D’Passwuert gëtt verschlësselt gespäichert.",
+        "name": "Numm",
+        "nameHint": "Fräi wielbar, z. B. „Scanner“ oder „Rechnungen“",
+        "namePlaceholder": "Scanner",
+        "host": "IMAP-Server",
+        "port": "Port",
+        "security": "Verschlësselung",
+        "securityNone": "Keng",
+        "securityNoneWarning": "Ouni Verschlësselung gi Benotzernumm a Passwuert am Kloertext iwwerdroen.",
+        "passwordKeepHint": "Eidel loossen, fir dat gespäichert Passwuert ze behalen",
+        "folder": "Dossier",
+        "folderHint": "Meeschtens {{folder}} (Posteingang)",
+        "since": "Nëmmen E-Mailen zënter",
+        "sinceHint": "Optional – méi al E-Maile ginn iwwersprongen",
+        "enabled": "Automatesch ofruffen",
+        "enabledHint": "D’Mailbox gëtt am agestallten Intervall op nei Unhäng gepréift.",
+        "filter": {
+          "title": "Filter",
+          "intro": "Et ginn nëmmen E-Mailen ausgewäert, déi all Konditioune erfëllen. Ee Begrëff pro Linn; Grouss- a Klengschreiwung spillen keng Roll, en Deel vum Text geet duer. Eidel Felder schränken näischt an.",
+          "subjectIncludes": "Sujet enthält ee vun dëse Begrëffer",
+          "subjectExcludes": "Sujet enthält keen vun dëse Begrëffer",
+          "senderIncludes": "Absender enthält ee vun dëse Begrëffer",
+          "senderExcludes": "Absender enthält keen vun dëse Begrëffer",
+          "senderHint": "Numm oder Adress, z. B. „@example.com“",
+          "newOnly": "De Filter gëllt fir E-Mailen, déi nom leschten Ofruff erakommen; schonn iwwerpréift E-Mailen ginn net nach eng Kéier ausgewäert."
+        },
+        "interval": "Ofruffintervall a Minutten",
+        "intervalHint": "Eidel loossen fir den allgemengen Intervall (de Moment {{interval}}).",
+        "areaHint": "An dëse Beräich kommen déi importéiert Dokumenter."
+      },
+      "filterActive": "Filter aktiv",
+      "schedule": "Ofruff all {{interval}} · nächsten {{when}}",
+      "scheduleSoon": "Ofruff all {{interval}} · nächsten a Kuerzem"
+    },
+    "import": {
+      "title": "Ofruff & Importdossier",
+      "navHint": "Ofruffintervall an iwwerwaachten Dossier",
+      "intro": "Leet fest, wéi dacks no neien Dokumenter gesicht gëtt – an de Mailboxen an am Importdossier.",
+      "saved": "Astellunge gespäichert",
+      "interval": {
+        "title": "Ofruffintervall",
+        "text": "Sou dacks préift d’Applikatioun den Importdossier an all Mailboxen ouni eegenen Intervall op nei Dokumenter.",
+        "label": "All … Minutten",
+        "nextRun": "Nächsten automateschen Ofruff {{when}}."
+      },
+      "folder": {
+        "title": "Importdossier",
+        "text": "En Dossier um Server, deen op nei PDFen, Fotoen (JPG, PNG, HEIC) an E-Rechnungen (XML) iwwerwaacht gëtt – zum Beispill d’Zil vun engem Netzwierkscanner. Ënnerdossiere ginn och duerchsicht.",
+        "enable": "Importdossier iwwerwaachen",
+        "path": "Pad um Server",
+        "pathHint": "Absolutte Pad. Am Docker-Container ass dat den agebonnenen Dossier, normalerweis {{path}}.",
+        "afterImport": "Nom Import",
+        "keep": "Fichier leie loossen",
+        "move": "An „{{folder}}“ verréckelen",
+        "keepHint": "D’Fichiere bleiwen onverännert. D’Applikatioun mierkt sech, wat se schonn importéiert huet.",
+        "moveHint": "Importéiert Fichiere ginn an den Ënnerdossier „{{folder}}“ verréckelt – sou bleift den Importdossier opgeraumt.",
+        "scanning": "Dossier gëtt gepréift …",
+        "neverScanned": "Nach net gepréift.",
+        "scanNow": "Elo préiwen",
+        "scanStarted": "Den Importdossier gëtt gepréift.",
+        "areaHint": "An dëse Beräich kommen d’Dokumenter aus dem Dossier."
+      }
+    },
+    "ai": {
+      "title": "KI",
+      "navHint": "LLM-Server, Modell an Texterkennung",
+      "intro": "D’KI liest all neie PDF, faasst en zesummen, vergëtt Dokumenttyp a Stéchwierder an zitt Kärdate wéi Beträg oder Fristen eraus.",
+      "configured": "Ageriicht",
+      "notConfigured": "Net ageriicht",
+      "saved": "KI-Astellunge gespäichert",
+      "server": {
+        "title": "LLM-Server",
+        "provider": "Ubidder",
+        "baseUrl": "Serveradress",
+        "model": "Modell",
+        "modelPlaceholder": "Modell-ID",
+        "compatibilityMode": "Kompatibilitéitsmodus fir lokal Modeller",
+        "compatibilityModeHint": "Fir Serveren, déi zwar d’Anthropic-Schnëttstell schwätzen, awer keng PDF-Agab a keng strukturéiert Ausgabe kennen: D’Dokument geet als Text oder, bei Scannen, als Säitebiller un de Modell. Bei der Claude API ausgeschalt loossen.",
+        "testIncomplete": "D’Donnéeë sinn nach net komplett"
+      },
+      "privacy": {
+        "title": "Mat {{provider}} verloossen Är Dokumenter dëse Computer",
+        "text": "Fir d’Analys gëtt den Inhalt vun all PDF un d’Servere vun {{provider}} am Internet iwwerdroen an do veraarbecht – och Rechnungen, Kontrakter, Dokteschbréiwer a Post vun Administratiounen.",
+        "recommendation": "<emphasis>Recommandatioun:</emphasis> eng lokal KI benotzen. Mat <lmStudio>LM Studio</lmStudio> oder engem <compatible>OpenAI-kompatibele Server</compatible> am eegenen Netz bleiwen all Inhalter bei Iech."
+      },
+      "providers": {
+        "ANTHROPIC": {
+          "urlHint": "D’Claude API vun Anthropic. Nëmmen änneren, wann en eegene Gateway dovirsteet.",
+          "modelHint": "Claude Opus 5.5 ass déi recommandéiert Wiel; Sonnet an Haiku si méi séier a méi bëlleg."
+        },
+        "OPENAI": {
+          "urlHint": "D’API vun OpenAI. Nëmmen änneren, wann en eegene Gateway dovirsteet.",
+          "modelHint": "D’Modell-ID, sou wéi OpenAI se nennt. Nom Späichere vum Schlëssel erschéngen hei déi verfügbar Modeller."
+        },
+        "MOONSHOT": {
+          "urlHint": "D’API vu Moonshot AI (Kimi). Fir Konte vun der chinesescher Plattform: {{url}}",
+          "modelHint": "D’Modell-ID, sou wéi Moonshot se nennt. Nom Späichere vum Schlëssel erschéngen hei déi verfügbar Modeller."
+        },
+        "LM_STUDIO": {
+          "urlHint": "De lokale Server vun LM Studio (an LM Studio ënner „Developer“ starten). Wann AIDocuments an Docker leeft: {{url}}",
+          "modelHint": "D’ID vum Modell, deen an LM Studio geluede gouf. Fir Scanne brauch et e Modell mat Bildagab, fir d’Analys ee mat Tool Use."
+        },
+        "OPENAI_COMPATIBLE": {
+          "urlHint": "Adress vun engem Server, deen d’OpenAI-Schnëttstell schwätzt – normalerweis mat /v1 um Enn, z. B. {{url}}",
+          "modelHint": "D’Modell-ID, sou wéi de Server se nennt. Nom Späicheren erschéngen hei d’Modeller, déi en ubitt."
+        }
+      },
+      "apiKey": {
+        "label": "API-Schlëssel",
+        "labelOptional": "API-Schlëssel (optional)",
+        "placeholderStored": "{{mask}} (gespäichert)",
+        "placeholderPreset": "{{mask}} (virdefinéiert)",
+        "placeholderNotNeeded": "net néideg",
+        "placeholderIfRequired": "nëmme wann de Server ee verlaangt",
+        "hintShown": "Aus der Serverkonfiguratioun virdefinéiert.",
+        "hintRemoving": "De gespäicherte Schlëssel gëtt beim Späicheren ewechgeholl.",
+        "hintStored": "E Schlëssel ass verschlësselt gespäichert. Eidel loossen, fir en ze behalen – <remove>Schlëssel ewechhuelen</remove>",
+        "hintEnvironment": "De Schlëssel kënnt de Moment aus der Serverkonfiguratioun (Ëmgéigendsvariabel oder Konfiguratiounsfichier). E Schlëssel, deen hei agedroe gëtt, huet Virrang.",
+        "hintPreset": "Fir dësen Ubidder ass an der Serverkonfiguratioun e Schlëssel virdefinéiert. Eidel loossen, fir en ze benotzen.",
+        "hintDiscardedOnSwitch": "De bis elo gespäicherte Schlëssel gehéiert zu {{previous}} a gëtt beim Wiessel verworf.",
+        "hintPresetOtherProvider": "De virdefinéierte Schlëssel gëllt nëmme fir {{previous}}. Gitt w.e.g. fir {{provider}} en eegenen an.",
+        "hintRequired": "Gëtt verschlësselt gespäichert an ni méi ugewisen.",
+        "hintLocal": "Lokal Servere brauche meeschtens kee Schlëssel."
+      },
+      "analysis": {
+        "title": "Analys",
+        "effort": "Grëndlechkeet",
+        "effortLevels": {
+          "low": "Séier",
+          "medium": "Ausgeglach",
+          "high": "Grëndlech"
+        },
+        "effortHint": "Méi grëndlech heescht: méi suergfälteg Resultater, awer méi lues a méi deier pro Dokument.",
+        "outputLanguage": "Sprooch vun de Resultater",
+        "outputLanguageHint": "An dëser Sprooch schreift d’KI Titel, Zesummefaassung a Stéchwierder.",
+        "ocr": "Texterkennung fir Scannen",
+        "ocrHint": "Gescannte PDFen ouni Textschicht léisst d’Applikatioun vun der KI transkribéieren – eréischt doduerch kënne se am Volltext duerchsicht ginn. Brauch pro Scan méi Zäit a kascht méi.",
+        "quickOcrFirst": "Fir d’éischt séier Texterkennung, duerno mat der KI verfeineren",
+        "quickOcrFirstHint": "Nei Scanne liest fir d’éischt déi agebaute Texterkennung (Tesseract) – no e puer Sekonne sinn se duerchsichbar. Duerno ergänzt d’KI Titel, Zesummefaassung a Stéchwierder op Basis vun dësem Text."
+      },
+      "unanalyzed_one": "{{count, number}} Dokument gouf nach net vun der KI analyséiert.",
+      "unanalyzed_other": "{{count, number}} Dokumenter goufen nach net vun der KI analyséiert.",
+      "analyzeNow": "Elo analyséieren",
+      "analysisStarted_one": "{{count, number}} Dokument gëtt elo analyséiert.",
+      "analysisStarted_other": "{{count, number}} Dokumenter ginn elo analyséiert."
+    },
+    "users": {
+      "title": "Benotzer",
+      "navHint": "Konten a Rollen",
+      "intro": "All Persoun mellt sech mat engem eegene Kont un. Administrateure verwalten d’Applikatioun, Benotzer schaffe mat den Dokumenter.",
+      "add": "Benotzer uleeën",
+      "you": "Dir",
+      "disabled": "Desaktivéiert",
+      "lastLogin": "Fir d’lescht ugemellt {{when}}",
+      "neverLoggedIn": "Nach ni ugemellt",
+      "editUser": "{{name}} beaarbechten",
+      "deleteUser": "{{name}} läschen",
+      "saved": "Benotzer gespäichert",
+      "created": "Benotzer ugeluecht",
+      "deleted": "Benotzer geläscht",
+      "delete": {
+        "title": "Benotzer läschen?",
+        "text": "De Kont „{{name}}“ gëtt geläscht an direkt ofgemellt. Dokumenter bleiwen erhalen."
+      },
+      "dialog": {
+        "selfNotice": "Dat ass Ären eegene Kont. Nom Späichere musst Dir Iech nei umellen.",
+        "passwordKeepHint": "Eidel loossen, fir d’Passwuert net z’änneren. Soss op d’mannst 8 Zeechen.",
+        "role": "Roll",
+        "roleHints": {
+          "ADMIN": "Däerf alles – och Astellungen änneren, Benotzer verwalten an Dokumenter läschen.",
+          "USER": "Däerf Dokumenter ukucken, duerchsichen, eroplueden an hir Donnéeë beaarbechten."
+        },
+        "active": "Kont aktiv",
+        "activeHint": "Desaktivéiert Konte kënne sech net umellen; lafend Sessiounen halen direkt op.",
+        "create": "Uleeën"
+      },
+      "twoFactor": "2FA",
+      "resetTwoFactor": "Zwee-Faktor-Umeldung zrécksetzen",
+      "resetTwoFactorHint": "Fir dëse Kont ass d’Zwee-Faktor-Umeldung aktiv.",
+      "resetTwoFactorText": "{{name}} mellt sech duerno nëmme mam Passwuert un a kann d’Zwee-Faktor-Umeldung nei ariichten – zum Beispill nodeems den Handy verluer gaangen ass.",
+      "resetTwoFactorConfirm": "Zrécksetzen",
+      "twoFactorReset": "Zwee-Faktor-Umeldung zréckgesat"
+    },
+    "areas": {
+      "title": "Beräicher",
+      "navHint": "Wien wéi eng Dokumenter gesäit",
+      "intro": "All Dokument läit an exakt engem Beräich. Benotzer gesinn nëmmen d’Dokumenter vun de Beräicher, an deenen si Member sinn, an déi vun de Beräicher fir jiddereen.",
+      "add": "Beräich uleeën",
+      "everyone": "Fir jiddereen",
+      "restricted": "Ageschränkt",
+      "visibleForAll": "siichtbar fir jiddereen, deen ugemellt ass",
+      "members": "Memberen: {{names}}",
+      "adminsOnly": "nëmmen Administrateuren",
+      "adminHint": "Administrateure gesinn all Beräicher, och ouni Memberschaft.",
+      "edit": "{{name}} beaarbechten",
+      "saved": "Beräich gespäichert",
+      "created": "Beräich ugeluecht",
+      "deleted": "Beräich geläscht",
+      "delete": {
+        "label": "{{name}} läschen",
+        "title": "Beräich läschen?",
+        "text": "De Beräich „{{name}}“ gëtt geläscht. Dat geet nëmme, soulaang keng Dokumenter, keng Mailbox a keen Importdossier e benotzen."
+      },
+      "dialog": {
+        "name": "Numm",
+        "namePlaceholder": "z. B. Comptabilitéit",
+        "generalNameHint": "Eidel loossen, da heescht de Beräich an all Sprooch „Allgemeng“.",
+        "everyone": "Fir jidderee siichtbar",
+        "everyoneHint": "All ugemellt Benotzer gesinn d’Dokumenter vun dësem Beräich.",
+        "members": "Memberen",
+        "membersHint": "Nëmme Memberen an Administrateure gesinn d’Dokumenter vun dësem Beräich. Fir all Member leet Dir fest, ob en nëmme liesen, och beaarbechten oder zousätzlech läschen däerf.",
+        "noUsers": "Et gëtt nach keng Benotzer ouni Administrateursroll.",
+        "create": "Uleeën",
+        "everyoneAccess": "All däerfen",
+        "accessOf": "Recht vun {{name}}",
+        "membersHintEveryone": "Jidderee gesäit d’Dokumenter vun dësem Beräich. Membere kënnt Dir hei antragen, wa se méi däerfe solle wéi all déi aner."
+      },
+      "memberWithAccess": "{{name}} ({{access}})"
+    },
+    "retention": {
+      "title": "Opbewarung",
+      "navHint": "Fristen a Läschspär",
+      "intro": "Leet fest, wéi laang Dokumenter vun engem Dokumenttyp opbewaart musse ginn – Rechnungen zum Beispill zéng Joer. D’Frist gëtt vum Enn vum Joer u gezielt, aus deem d’Dokument stamt. Bis dohin kann et keen läschen.",
+      "permanent": "Eng Spär léisst sech net ophiewen – och net vun Administrateuren. Gëtt eng Regel verkierzt oder geläscht oder ännert sech den Dokumenttyp vun engem Dokument, da bleift déi scho gesate Frist bestoen.",
+      "add": "Regel uleeën",
+      "years_one": "{{count, number}} Joer",
+      "years_other": "{{count, number}} Joer",
+      "edit": "Regel fir {{category}} beaarbechten",
+      "saved": "Regel gespäichert",
+      "created": "Regel ugeluecht",
+      "deleted": "Regel geläscht",
+      "emptyTitle": "Nach keng Opbewarungsregelen",
+      "emptyText": "Ouni Regel kënnen Dokumenter zu all Moment geläscht ginn.",
+      "delete": {
+        "label": "Regel fir {{category}} läschen",
+        "title": "Regel läschen?",
+        "text": "Nei Dokumenter vum Typ „{{category}}“ kréien duerno keng Frist méi. Dokumenter, déi scho gespaart sinn, bleiwe bis zum Enn vun hirer Frist gespaart."
+      },
+      "dialog": {
+        "categoryHint": "Sou wéi en um Dokument steet; Grouss- a Klengschreiwung spillen keng Roll.",
+        "years": "Opbewarungsfrist a Joer",
+        "yearsHint": "Gezielt vum Enn vum Joer vum Dokumentdatum un (ouni Datum: vum Dag, un deem d’Dokument derbäigesat gouf).",
+        "shorterHint": "Eng méi kuerz Frist gëllt nëmme fir Dokumenter, déi nach keng Frist hunn. Dokumenter, déi scho gespaart sinn, bleiwen et bis zum Enn vun hirer fréierer Frist.",
+        "create": "Uleeën"
+      }
+    },
+    "mailOut": {
+      "title": "E-Mail-Versand",
+      "navHint": "Erënnerunge per E-Mail",
+      "intro": "Iwwer dësen SMTP-Server verschéckt d’Applikatioun E-Mailen zu fällegen Erënnerungen – eemol pro Erënnerung, gesammelt an enger E-Mail pro Persoun. Empfänger ass deen, deen sech ëm d’Erënnerung këmmert an am Benotzermenü eng Adress hannerluecht huet.",
+      "enabled": "Erënnerunge per E-Mail verschécken",
+      "enabledHint": "Wann dat ausgeschalt ass, erschéngen d’Erënnerungen nëmmen an der Applikatioun.",
+      "host": "SMTP-Server",
+      "port": "Port",
+      "security": "Verschlësselung",
+      "unencrypted": "Keng",
+      "usernameHint": "Eidel loossen, wann de Server keng Umeldung verlaangt.",
+      "passwordKeepHint": "Eidel loossen, fir dat gespäichert Passwuert ze behalen.",
+      "from": "Absenderadress",
+      "fromHint": "De Server muss se fir Äre Kont erlaben.",
+      "appUrl": "Adress vun der Applikatioun",
+      "appUrlHint": "Fir Linken an den E-Mailen, z. B. https://docs.example.com. Eidel = ouni Linken.",
+      "digestHour": "Versand",
+      "fromHour": "vun {{hour}} Auer un",
+      "saved": "E-Mail-Versand gespäichert",
+      "test": "Testnoriicht un {{address}}",
+      "testNeedsAddress": "Fir d’Testnoriicht hannerleet w.e.g. Är eege E-Mail-Adress am Benotzermenü.",
+      "testSavedHint": "Den Test benotzt déi gespäichert Astellungen – w.e.g. virdrun späicheren."
+    },
+    "backup": {
+      "title": "Sécherung & Import",
+      "navHint": "Alles op eemol sécheren, Exporter importéieren",
+      "intro": "Eng Sécherung enthält alles, fir AIDocuments genee esou ze restauréieren. En Import iwwerhëlt Dokumenter aus dem Export vun enger anerer Installatioun – mat hiren Donnéeën.",
+      "backupTitle": "Sécherung mat engem Klick",
+      "backupText": "En ZIP mat der Datebank, allen Dokumenter mat fréiere Versiounen, de Virschaubiller an dem Schlëssel fir gespäichert Passwierder. D’Applikatioun leeft während der Zäit weider.",
+      "size": "Ëmfang",
+      "sizeValue_one": "ongeféier {{size}} an {{count, number}} Fichier",
+      "sizeValue_other": "ongeféier {{size}} an {{count, number}} Fichieren",
+      "last": "Lescht Sécherung",
+      "never": "nach ni",
+      "keyWarning": "D’Sécherung ass net verschlësselt an enthält de Schlëssel fir déi gespäichert Passwierder (Mailboxen, KI, Zwee-Faktor-Umeldung). Bewaart se esou sécher op wéi d’Dokumenter selwer.",
+      "restore": "Restauréieren: AIDocuments stoppen, den Inhalt vum ZIP an en eidelt Dateverzeechnes auspaken an nei starten. Eng Uleedung läit am ZIP (README.txt).",
+      "encryption": {
+        "label": "Verschlësselung",
+        "configured": "Mam Sécherungspasswuert aus der .env",
+        "own": "Mat engem eegene Passwuert",
+        "none": "Onverschlësselt",
+        "password": "Passwuert",
+        "passwordHint": "Mindestens {{min}} Zeechen. Et gëtt néierens gespäichert – ouni et kann d’Sécherung net méi opgemaach ginn.",
+        "repeat": "Passwuert widderhuelen",
+        "mismatch": "D’Passwierder stëmmen net iwwereneen.",
+        "configuredNote": "Den ZIP gëtt mat AES-256 a mam Passwuert aus AIDOCS_BACKUP_PASSWORD verschlësselt. Bewaart et zousätzlech ausserhalb vum Server op, zum Beispill an engem Passwuertmanager – wann de Server ausfält, braucht Dir et fir ze restauréieren.",
+        "ownNote": "Den ZIP gëtt mat AES-256 verschlësselt. Bewaart d’Passwuert sécher op, zum Beispill an engem Passwuertmanager.",
+        "openWith": "Opmaache léisst e sech mat 7-Zip (Windows, Linux), Keka oder The Unarchiver (macOS) – net mat der agebauter Auspakfunktioun vu Windows oder macOS."
+      },
+      "download": "Sécherung eroflueden",
+      "started": "D’Sécherung gëtt erofgelueden.",
+      "externalDatabase": "D’Sécherung mat engem Klick gëtt et nëmme mat der agebauter Datebank. Mat MariaDB séchert Dir d’Datebank mat hiren eegenen Tools (z. B. mariadb-dump) an dozou d’Dateverzeechnes.",
+      "importTitle": "Export importéieren",
+      "importText": "En ZIP aus „Exportéieren“ an der Dokumentelëscht – och vun enger anerer Installatioun. Titel, Dokumenttyp, Stéchwierder an déi aner Donnéeë bleiwen erhalen; d’KI liest d’Dokumenter net nach eng Kéier. Fichieren, déi schonn do sinn, ginn iwwersprongen.",
+      "file": "ZIP-Fichier",
+      "areaHint": "Heihinner kommen d’Dokumenter – oder nëmmen déi, deenen hire Beräich et hei net gëtt.",
+      "matchAreas": "A Beräicher mam selwechten Numm leeën",
+      "matchAreasHint": "Gëtt et hei e Beräich mam selwechten Numm wéi am Export, da kommen d’Dokumenter dohinner.",
+      "import": "Importéieren",
+      "importing": "Gëtt importéiert …",
+      "result": "Importéiert: {{imported, number}} · schonn do: {{duplicates, number}} · net importéiert: {{failed, number}}",
+      "auto": {
+        "title": "Automatesch Sécherung",
+        "text": "Eemol am Dag leet AIDocuments eng komplett Sécherung als ZIP an en Dossier a behält déi neiste dovun. Am beschten läit den Dossier op enger anerer Festplack oder engem Netzwierklafwierk – wann d’Festplack mat den Donnéeën ausfält, sinn d’Sécherunge soss och fort.",
+        "enable": "All Dag automatesch sécheren",
+        "hour": "Auerzäit",
+        "keep": "Opbewaren",
+        "keepHint": "Zuel vun de Sécherungen; méi al gi geläscht.",
+        "directory": "Dossier",
+        "directoryHint": "Komplette Pad um Server. Eidel loosse fir de Standarddossier. Am Docker-Container muss den Dossier agebonne sinn.",
+        "warnAfterDays": "Warnen no (Deeg)",
+        "warnAfterDaysHint": "Hiweis an der Dokumentelëscht, wann esou laang net geséchert gouf – manuell oder automatesch. 0 = ni warnen.",
+        "lastRun": "Leschte Laf",
+        "nextRun": "Nächste Laf",
+        "running": "Sécherung leeft …",
+        "ok": "gelongen, {{when}}",
+        "failed": "feelgeschloen, {{when}}",
+        "stored_one": "{{count, number}} Sécherung an {{directory}}",
+        "stored_other": "{{count, number}} Sécherungen an {{directory}}",
+        "runNow": "Elo sécheren",
+        "saveFirst": "Späichert fir d’éischt d’Ännerungen.",
+        "runStarted": "D’Sécherung leeft am Hannergrond.",
+        "done": "Sécherung geschriwwen.",
+        "saved": "Astellunge gespäichert.",
+        "externalDatabase": "Déi automatesch Sécherung gëtt et nëmme mat der agebauter Datebank. Mat MariaDB séchert Dir d’Datebank mat hiren eegenen Tools (z. B. en nuetleche mariadb-dump) an dozou d’Dateverzeechnes.",
+        "encrypted": "D’Sécherunge ginn mat AES-256 a mam Sécherungspasswuert aus der .env (AIDOCS_BACKUP_PASSWORD) verschlësselt.",
+        "notEncrypted": "D’Sécherunge ginn net verschlësselt. Fir se ze verschlësselen, AIDOCS_BACKUP_PASSWORD an der .env setzen an AIDocuments nei starten."
+      }
+    },
+    "license": {
+      "title": "Lizenz",
+      "navHint": "Notzungsart a Fräischaltcode"
+    }
+  },
+  "history": {
+    "nav": "Historique",
+    "title": "Historique",
+    "subtitle": "Wat mat Ären Dokumenter geschitt ass – déi neiste Entréeë fir d’éischt.",
+    "empty": "Nach keng Entréeën.",
+    "actions": {
+      "IMPORTED": "Importéiert",
+      "EDITED": "Beaarbecht",
+      "DELETED": "Geläscht"
+    },
+    "changes": {
+      "DETAILS": "Donnéeë geännert",
+      "FILE": "PDF geännert",
+      "ORIGINAL_RESTORED": "Original restauréiert",
+      "DUPLICATE": "als Duplikat",
+      "VERSION_RESTORED": "Versioun restauréiert"
+    },
+    "by": "vun {{user}}",
+    "automatic": "automatesch",
+    "more": "Méi lueden",
+    "undo": "Réckgängeg maachen",
+    "undone": "Réckgängeg gemaach"
+  },
+  "duplicates": {
+    "title": "Méiglechen Duplikat",
+    "subtitle": "Déi zwee Dokumenter hunn dee selwechten Inhalt. Behaalt eent a läscht dat anert – oder vermierkt, datt et keng Duplikater sinn.",
+    "older": "Méi fréi akomm",
+    "newer": "Méi spéit akomm",
+    "deleteThis": "Dëst läschen",
+    "compare": "Niewentenee vergläichen"
+  },
+  "twoFactor": {
+    "title": "Zwee-Faktor-Umeldung",
+    "on": "Aktiv",
+    "off": "Aus",
+    "intro": "Schützt Äre Kont mat engem zweete Faktor: Bei der Umeldung gitt Dir dann zousätzlech e Code aus enger Authenticator-App op Ärem Handy an (z. B. Google Authenticator, Microsoft Authenticator, 1Password, Aegis).",
+    "enable": "Ariichten",
+    "scan": "Scannt de QR-Code mat Ärer Authenticator-App oder gitt de Schlëssel mat der Hand an. Gitt dann de Code aus der App an Äert Passwuert an.",
+    "qrAlt": "QR-Code fir d’Authenticator-App",
+    "secret": "Schlëssel",
+    "confirmCode": "Code aus der App",
+    "activate": "Aktivéieren",
+    "recoveryTitle": "Restauratiounscoden",
+    "recoveryText": "Bewaart dës Restauratiounscoden op enger sécherer Plaz op. All Code funktionéiert eemol, wann Dir d’App net benotze kënnt – zum Beispill wann Ären Handy verluer geet. Si ginn nëmmen elo ugewisen.",
+    "download": "Als Fichier späicheren",
+    "done": "Fäerdeg",
+    "enabled": "Zwee-Faktor-Umeldung ass aktiv",
+    "disabled": "Zwee-Faktor-Umeldung ass ausgeschalt",
+    "disableHint": "Fir se auszeschalten, gitt en aktuelle Code aus der App (oder e Restauratiounscode) an Äert Passwuert an.",
+    "disable": "Ausschalten",
+    "recoveryLeft": "Onbenotzt Restauratiounscoden: {{count}}",
+    "adminCannotDisable": "Als Administrateur kënnt Dir d’Zwee-Faktor-Umeldung net ausschalten."
+  },
+  "confirmCode": {
+    "title": "Ännerung bestätegen",
+    "text": "Ännerunge vu Konten, Mailboxen an Astellunge brauchen en aktuelle Code aus Ärer Authenticator-App. D’Bestätegung gëllt 10 Minutten.",
+    "submit": "Bestätegen",
+    "passkey": "Mat engem Passkey bestätegen"
+  },
+  "share": {
+    "button": "Deelen",
+    "title": "Dokument deelen",
+    "intro": "Erstellt e Link, mat deem eng Persoun ouni Kont genee dëst Dokument opmaache kann.",
+    "recipient": "Mat wiem deelt Dir?",
+    "recipientHint": "Numm vun der Persoun – fir datt Dir méi spéit gesitt, wiem Dir de Link ginn hutt.",
+    "permission": "Däerf d’Persoun d’Dokument beaarbechten?",
+    "viewOnly": "Nëmmen ukucken",
+    "canEdit": "Däerf beaarbechten",
+    "viewHint": "D’Persoun kann de PDF ukucken, drécken an eroflueden.",
+    "editHint": "D’Persoun kann de PDF och markéieren, beschrëften, ënnerschreiwen a späicheren. All Späicheren gëtt eng nei Versioun; Titel, Stéchwierder an aner Donnéeë gesäit si net.",
+    "validity": "Gëlteg fir",
+    "unlimited": "Onbegrenzt",
+    "create": "Link erstellen",
+    "link": "Link",
+    "linkHint": "Wien dëse Link huet, kann d’Dokument opmaachen – gitt en nëmmen un {{name}} weider. Dir kënnt en all Moment an der Dokumentusiicht zréckzéien.",
+    "copy": "Link kopéieren",
+    "copied": "Link kopéiert",
+    "listTitle": "Extern gedeelt",
+    "expired": "ofgelaf",
+    "validUntil": "gëlteg bis {{date}}",
+    "noExpiry": "onbegrenzt gëlteg",
+    "lastOpened": "fir d’lescht opgemaach {{when}} (Oprufen: {{views}})",
+    "neverOpened": "nach net opgemaach",
+    "revoke": "Link zréckzéien",
+    "revokeTitle": "Link fir {{name}} zréckzéien?",
+    "revokeText": "De Link funktionéiert direkt net méi. Kopien, déi d’Persoun schonn erofgelueden huet, bleiwen bei hir.",
+    "revoked": "Link zréckgezunn",
+    "page": {
+      "for": "Gedeelt mat {{name}}",
+      "invalid": "Dëse Link ass ongëlteg oder ofgelaf, oder d’Dokument gouf geläscht. Kontaktéiert w.e.g. d’Persoun, déi en Iech ginn huet."
+    }
+  },
+  "areas": {
+    "general": "Allgemeng",
+    "unknown": "Anere Beräich",
+    "label": "Beräich",
+    "target": "Zilberäich",
+    "access": {
+      "READ": "Nëmme liesen",
+      "EDIT": "Liesen a beaarbechten",
+      "DELETE": "Beaarbechten a läschen"
+    }
+  },
+  "reminders": {
+    "title": "Erënnerungen",
+    "cardTitle": "Erënnerung",
+    "add": "Erënnerung uleeën",
+    "edit": "Erënnerung beaarbechten",
+    "create": "Uleeën",
+    "created": "Erënnerung ugeluecht",
+    "saved": "Erënnerung gespäichert",
+    "deleted": "Erënnerung geläscht",
+    "markedDone": "Erleedegt",
+    "dueDate": "Fälleg den",
+    "note": "Notiz",
+    "notePlaceholder": "z. B. Bezuelung kontrolléieren",
+    "assignee": "Wie këmmert sech drëm?",
+    "assigneeHint": "Dës Persoun gesäit d’Erënnerung ënner „Meng“ a kritt se per E-Mail. Zur Auswiel stinn all déi, déi d’Dokument gesinn.",
+    "me": "{{name}} (ech)",
+    "assignedTo": "fir {{name}}",
+    "doneBy": "erleedegt vun {{name}}",
+    "markDone": "Als erleedegt markéieren",
+    "reopen": "Nees opmaachen",
+    "delete": {
+      "label": "Erënnerung läschen",
+      "title": "Erënnerung läschen?",
+      "text": "D’Erënnerung gëtt ewechgeholl. D’Dokument bleift onverännert."
+    },
+    "accept": "Iwwerhuelen",
+    "dismiss": "Virschlag verwerfen",
+    "suggestionsHint": "D’KI huet an dësem Dokument Datume fonnt:",
+    "none": "Keng oppen Erënnerungen.",
+    "showDone_one": "{{count, number}} erleedegt Erënnerung uweisen",
+    "showDone_other": "{{count, number}} erleedegt Erënnerungen uweisen",
+    "hideDone": "Erleedegt verstoppen",
+    "scope": {
+      "label": "Wéi eng Erënnerungen",
+      "mine": "Meng",
+      "all": "All"
+    },
+    "dueTitle": "Fälleg",
+    "nothingDue": "Haut ass näischt fälleg.",
+    "upcomingTitle": "Geschwënn",
+    "suggestionsTitle": "Proposéiert Datumen",
+    "suggestionsPageHint": "Fristen an den nächste sechs Méint, déi d’KI an den Dokumenter fonnt huet. Iwwerhuelt se als Erënnerung oder verwerft se.",
+    "emptyTitle": "Keng Erënnerungen",
+    "emptyText": "Leet bei engem Dokument eng Erënnerung un – oder iwwerhuelt eng, déi d’KI proposéiert.",
+    "repeat": {
+      "label": "Widderhuelen",
+      "hint": "Wann Dir d’Erënnerung als erleedegt markéiert, gëtt déi nächst am selwechten Ofstand ugeluecht.",
+      "none": "Eemoleg",
+      "m1": "Méintlech",
+      "m3": "All Véierel Joer",
+      "m6": "All hallef Joer",
+      "m12": "Järlech",
+      "m24": "All zwee Joer",
+      "months_one": "All Mount",
+      "months_other": "All {{count}} Méint"
+    },
+    "fromContract": "aus dem Kontrakt"
+  },
+  "pages": {
+    "button": "Säiten",
+    "title": "Säite beaarbechten",
+    "intro": "Säiten zéien oder mat de Feiler réckelen, dréinen oder ewechhuelen. Gespäichert gëtt als nei Versioun – déi al bleift erhalen.",
+    "page": "Säit {{number}}",
+    "wasPage": "virdrun {{number}}",
+    "moveLeft": "No vir",
+    "moveRight": "No hannen",
+    "rotate": "Ëm 90° dréinen",
+    "remove": "Säit ewechhuelen",
+    "keep": "Säit behalen",
+    "noneLeft": "Op d’mannst eng Säit muss bleiwen.",
+    "saveFirst": "Fir d’éischt d’Ännerunge späicheren",
+    "saved": "Säite gespäichert",
+    "split": {
+      "here": "Vun hei un en eegent Dokument",
+      "title": "Dokument trennen?",
+      "text": "Säit {{page}} an all déi folgend ginn en eegent Dokument am selwechte Beräich. Et gëtt wéi en neit Dokument gelies an ageuerdnet; dëst Dokument behält d’Säiten dovir.",
+      "confirm": "Trennen",
+      "done": "Dokument getrennt",
+      "open": "Neit Dokument opmaachen"
+    },
+    "merge": {
+      "button": "Dokumenter uhänken",
+      "title": "Dokumenter uhänken",
+      "intro": "D’Säite vun den ausgewielten Dokumenter kommen an dëser Reiefolleg un d’Enn vun „{{title}}“.",
+      "search": "Dokumenter sichen …",
+      "none": "Keng passend Dokumenter.",
+      "noDeleteRight": "Dir däerft et net läschen – dofir och net uhänken.",
+      "hint": "Déi ugehaangen Dokumenter kommen duerno an d’Poubelle; iwwer den Historique kënnt Dir se 30 Deeg laang zréckhuelen.",
+      "confirm_one": "{{count}} Dokument uhänken",
+      "confirm_other": "{{count}} Dokumenter uhänken",
+      "done_one": "{{count}} Dokument ugehaang",
+      "done_other": "{{count}} Dokumenter ugehaang"
+    }
+  },
+  "contracts": {
+    "nav": "Kontrakter",
+    "title": "Kontrakter",
+    "pageIntro": "Laafzäiten a Kënnegungsfriste vun alle Kontrakter, déi Dir gesinn däerft – fir d’éischt déi, bei deene geschwënn eppes ze maachen ass.",
+    "scope": {
+      "label": "Uweisen",
+      "running": "Lafend",
+      "all": "All"
+    },
+    "emptyTitle": "Nach keng Kontrakter erfaasst",
+    "emptyText": "Maacht en Dokument op, zum Beispill e Stroum- oder Handyskontrakt, a gitt do d’Laafzäit an d’Kënnegungsfrist an. Rechtzäiteg virum Enn vun der Frist erschéngt dann eng Erënnerung.",
+    "cardTitle": "Kontrakt",
+    "none": "Ass dat e Kontrakt? Mat Laafzäit a Kënnegungsfrist erënnert AIDocuments Iech rechtzäiteg un d’Kënnegen.",
+    "add": "Als Kontrakt erfaassen",
+    "edit": "Kontrakt beaarbechten",
+    "intro": "Aus dem Enn vun der Laafzäit an der Kënnegungsfrist ergëtt sech, bis wéini gekënnegt muss sinn. Virdrun erschéngt eng Erënnerung; leeft d’Laafzäit ouni Kënnegung of, da verlängert de Kontrakt sech vu selwer.",
+    "saved": "Kontrakt gespäichert",
+    "removed": "Kontraktdonnéeën ewechgeholl",
+    "remove": {
+      "label": "Kontraktdonnéeën ewechhuelen",
+      "title": "Kontraktdonnéeën ewechhuelen?",
+      "text": "Laafzäit, Kënnegungsfrist an déi oppen Erënnerung dozou ginn ewechgeholl. D’Dokument selwer bleift."
+    },
+    "openEnded": "onbefrist",
+    "months_one": "{{count}} Mount",
+    "months_other": "{{count}} Méint",
+    "amountHint": "z. B. „49,90 € de Mount“",
+    "endDateHint": "Enn vun der aktueller Laafzäit; eidel = onbefrist",
+    "noticeHint": "Méint virum Enn vun der Laafzäit; eidel = bis zum Enn vun der Laafzäit",
+    "renewalHint": "Ouni Kënnegung verlängert de Kontrakt sech ëm esou vill Méint; 0 = en hält op",
+    "cancelledHint": "Da verlängert e sech net méi, an et kënnt keng Erënnerung méi.",
+    "fields": {
+      "partner": "Kontraktpartner",
+      "amount": "Betrag",
+      "startDate": "Ufank vum Kontrakt",
+      "endDate": "Laafzäit bis",
+      "notice": "Kënnegungsfrist (Méint)",
+      "renewal": "Verlängerung (Méint)",
+      "deadline": "Kënnege bis",
+      "reminderDays": "Erënneren (Deeg virdrun)",
+      "cancelled": "Gekënnegt"
+    },
+    "status": {
+      "ACTIVE": "Leeft",
+      "DUE_SOON": "Frist bal do",
+      "NOTICE_MISSED": "Frist verpasst",
+      "CANCELLED": "Gekënnegt",
+      "ENDED": "Ofgelaf",
+      "OPEN_ENDED": "Onbefrist"
+    },
+    "row": {
+      "cancelBy": "kënnege bis {{date}}",
+      "endsOn": "leeft den {{date}} of",
+      "term": "Laafzäit bis {{date}}",
+      "renews_one": "verlängert sech ëm {{count}} Mount",
+      "renews_other": "verlängert sech ëm {{count}} Méint"
+    }
+  },
+  "passkeys": {
+    "title": "Passkeys",
+    "intro": "Mat engem Passkey mellt Dir Iech ouni Passwuert un – fräigeschalt mat Fangerofdrock, Gesiicht oder Apparat-PIN. E gëllt nëmme fir dës Adress; eng gefälscht Websäit kann en net benotzen.",
+    "none": "Nach kee Passkey ugeluecht.",
+    "add": "Passkey derbäisetzen",
+    "create": "Passkey uleeën",
+    "name": "Numm",
+    "nameHint": "Domat Dir e méi spéit erëmerkennt, z. B. „Laptop“ oder „Passwuertmanager“.",
+    "password": "Äert Passwuert",
+    "passwordHint": "Wie e Passkey uleet, kënnt an Zukunft ouni Passwuert eran – dofir eemol zur Bestätegung.",
+    "added": "Passkey ugeluecht",
+    "removed": "Passkey ewechgeholl",
+    "synced": "synchroniséiert",
+    "lastUsed": "fir d’lescht benotzt {{time}}",
+    "created": "ugeluecht {{time}}, nach net benotzt",
+    "unsupported": "Dëse Browser kann hei keng Passkeys benotzen. Passkeys funktionéieren nëmmen iwwer HTTPS (oder localhost).",
+    "unsupportedIp": "Passkeys funktionéieren nëmmen iwwer HTTPS a mat engem Numm an der Adress, net mat enger IP-Adress.",
+    "remove": {
+      "label": "Passkey ewechhuelen",
+      "title": "Passkey ewechhuelen?",
+      "text": "Mat „{{name}}“ kann sech duerno kee méi umellen. Am Passwuertmanager respektiv um Apparat bleift e gespäichert, bis Dir en do läscht.",
+      "confirm": "Ewechhuelen"
+    }
+  },
+  "documentTypes": {
+    "invoice": "Rechnung",
+    "quote": "Offer",
+    "order": "Bestellung",
+    "deliveryNote": "Liwwerschäin",
+    "paymentReminder": "Mahnung",
+    "contract": "Kontrakt",
+    "cancellation": "Kënnegung",
+    "bankStatement": "Kontoauszuch",
+    "insurance": "Versécherung",
+    "tax": "Steier",
+    "payslip": "Lounziedel",
+    "officialLetter": "Bréif vun der Administratioun",
+    "certificate": "Bescheinegung",
+    "reference": "Zeegnis",
+    "medicalLetter": "Dokterbréif",
+    "letter": "Bréif",
+    "report": "Rapport",
+    "manual": "Uleedung",
+    "form": "Formulaire",
+    "other": "Aneres"
+  },
+  "einvoice": {
+    "title": "E-Rechnung",
+    "creditNoteTitle": "Gutschrëft (E-Rechnung)",
+    "amountDue": "Ze bezuelen",
+    "creditAmount": "Gutschrëftbetrag",
+    "dueOn": "fälleg den {{date}}",
+    "exact": "Exakt aus dem XML-Fichier gelies, ouni KI · {{format}}",
+    "downloadXml": "XML eroflueden",
+    "copy": "{{label}} kopéieren",
+    "copied": "{{label}} kopéiert",
+    "copyFailed": "Kopéieren ass hei net méiglech.",
+    "fields": {
+      "number": "Rechnungsnummer",
+      "issueDate": "Rechnungsdatum",
+      "seller": "Rechnungssteller",
+      "buyer": "Empfänger",
+      "vatId": "TVA-Nr.",
+      "buyerReference": "Keeferreferenz",
+      "allowances": "Rabatter",
+      "charges": "Zouschléi",
+      "net": "Netto",
+      "tax": "TVA {{rate}}",
+      "gross": "Brutto",
+      "prepaid": "Scho bezuelt",
+      "reference": "Verwendungszweck",
+      "terms": "Bezuelkonditiounen"
+    },
+    "lines": {
+      "show_one": "{{count, number}} Positioun weisen",
+      "show_other": "{{count, number}} Positioune weisen",
+      "hide": "Positioune verstoppen",
+      "description": "Bezeechnung",
+      "quantity": "Quantitéit",
+      "unitPrice": "Eenzelpräis",
+      "amount": "Betrag"
+    }
+  },
+  "license": {
+    "question": "Wien notzt AIDocuments?",
+    "usage": {
+      "PRIVATE": "Privat",
+      "CLUB": "Veräin",
+      "AUTHORITY": "Administratioun",
+      "BUSINESS": "Entreprise"
+    },
+    "free": "gratis",
+    "needsCode": "mat Fräischaltcode",
+    "freeFor": "Gratis fir Privatpersounen, Veräiner an Administratiounen.",
+    "businessNeedsCode": "Entreprisen schalten AIDocuments mat engem Fräischaltcode fräi.",
+    "intro": "Gitt un, wien AIDocuments notzt. Entreprisen droen hei hire Fräischaltcode an – en nennt d’Firma, fir déi en ausgestallt ass.",
+    "code": "Fräischaltcode",
+    "codeHint": "Fänkt mat AIDOCS- un. Dir kënnt en och méi spéit ënner Astellungen → Lizenz aginn; bis dohin léisst sech alles notzen.",
+    "codeLaterHint": "Fänkt mat AIDOCS- un. Ouni Code léisst sech alles notzen, et gëtt just en Hiweis ugewisen.",
+    "codeKeepHint": "E Code ass gespäichert. Loosst d’Feld eidel, fir en ze behalen, oder gitt en neien an.",
+    "request": "Nach kee Code? Schreift un <mail>{{email}}</mail> – mam Firmenumm, esou wéi en am Code stoe soll.",
+    "requestSubject": "Fräischaltcode fir AIDocuments",
+    "removeCode": "Code ewechhuelen",
+    "saved": "Lizenz gespäichert",
+    "licensedTo": "Fräigeschalt fir {{name}}",
+    "validUntil": "gëlteg bis {{date}}",
+    "unlimited": "onbefrist gëlteg",
+    "number": "Lizenz-Nr. {{id}}",
+    "expired": "De Fräischaltcode fir {{name}} ass den {{date}} ofgelaf.",
+    "storedInvalid": "De gespäicherte Fräischaltcode ass net gëlteg. Gitt en w.e.g. nach eng Kéier an.",
+    "missing": "AIDocuments gëtt hei vun enger Entreprise benotzt, ass awer nach net fräigeschalt. Gitt w.e.g. e Fräischaltcode an.",
+    "missingUser": "Dës Installatioun ass nach net fir de Gebrauch an enger Entreprise fräigeschalt. Wannt Iech w.e.g. un Ären Administrateur.",
+    "freeState": "Gratis Notzung – {{usage}}.",
+    "unset": "Gitt w.e.g. un, wien AIDocuments notzt – fir Privatpersounen, Veräiner an Administratiounen ass et gratis.",
+    "action": "Lizenz opmaachen",
+    "sidebarFree": "Gratis benotzt · {{usage}}",
+    "sidebarUnlicensed": "Nach net fräigeschalt"
+  }
+}

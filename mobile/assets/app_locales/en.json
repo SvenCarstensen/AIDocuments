@@ -1,0 +1,129 @@
+{
+  "nav": {
+    "documents": "Documents",
+    "account": "Account",
+    "reminders": "Reminders"
+  },
+  "server": {
+    "title": "Connect to server",
+    "subtitle": "The address AIDocuments runs at – the same one you use in the browser.",
+    "url": "Server address",
+    "urlHint": "For example https://docs.example.com, or http://192.168.1.20:8080 on your own network.",
+    "connect": "Connect",
+    "notFound": "No AIDocuments server answers at this address: {{reason}}",
+    "invalid": "Please enter a valid address, e.g. https://docs.example.com.",
+    "change": "Choose another server",
+    "current": "Server"
+  },
+  "setup": {
+    "text": "This server has not been set up yet. Please create the administrator account in the browser, then come back here.",
+    "done": "Done – check again"
+  },
+  "twoFactor": {
+    "scanMobile": "On this device: open the key directly in your authenticator app, or enter it there.",
+    "openApp": "Open in authenticator app"
+  },
+  "theme": {
+    "title": "Appearance",
+    "system": "Same as system"
+  },
+  "scan": {
+    "title": "Scan document",
+    "menuHint": "With the camera, one or more pages, straightened",
+    "intro": "Photograph the document page by page. The app finds the edges of the sheet, straightens each page (perspective correction) and uploads all pages together as one document.",
+    "takePhoto": "Photograph page",
+    "takePhotoHint": "Check the corners and move them if needed – then the page is straightened.",
+    "systemScanner": "Automatic scanner",
+    "systemScannerHint": "The device's document scanner: finds and straightens the pages by itself.",
+    "fromGallery": "Photos from library",
+    "corners": "Set corners",
+    "cornersHint": "The corners of the sheet were detected. Drag the points if they are not exact.",
+    "cornersManual": "Drag the four points onto the corners of the sheet.",
+    "cornersInvalid": "The corners cross each other – please arrange them to form a quadrilateral.",
+    "wholeImage": "Use whole image",
+    "resetCorners": "Reset corners",
+    "filter": {
+      "color": "Color",
+      "gray": "Grayscale",
+      "document": "Document"
+    },
+    "accept": "Apply",
+    "acceptNext": "Apply and next page",
+    "preparing": "Preparing photo …",
+    "straightening": "Straightening page …",
+    "finishing": "Putting pages together …",
+    "pages_one": "{{count}} page",
+    "pages_other": "{{count}} pages",
+    "listHint": "All pages become one document. Drag the handle to reorder.",
+    "addPage": "Add page",
+    "upload": "Upload",
+    "recrop": "Adjust corners",
+    "removeTitle": "Remove page?",
+    "removeText": "The page will not be uploaded.",
+    "discardTitle": "Discard scan?",
+    "discardText_one": "The scanned page will not be uploaded.",
+    "discardText_other": "The {{count}} scanned pages will not be uploaded.",
+    "discard": "Discard",
+    "noCamera": "No access to the camera. Please allow it in the device settings.",
+    "cameraUnavailable": "The camera is not available on this device."
+  },
+  "upload": {
+    "photos": "Choose photos",
+    "files": "Choose files",
+    "filesHint": "PDF, images or e-invoices (XML)"
+  },
+  "search": {
+    "placeholder": "Search documents",
+    "placeholderAi": "Ask a question, e.g. “invoices from Telekom 2025”"
+  },
+  "empty": {
+    "libraryHint": "Tap + to scan or upload a document."
+  },
+  "tags": {
+    "none": "No tags"
+  },
+  "pdf": {
+    "fullscreen": "Full screen"
+  },
+  "share": {
+    "send": "Send"
+  },
+  "validity": {
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "year": "1 year"
+  },
+  "relative": {
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "yesterday": "yesterday",
+    "ago": {
+      "minute_one": "{{count}} minute ago",
+      "minute_other": "{{count}} minutes ago",
+      "hour_one": "{{count}} hour ago",
+      "hour_other": "{{count}} hours ago",
+      "day_one": "{{count}} day ago",
+      "day_other": "{{count}} days ago",
+      "week_one": "{{count}} week ago",
+      "week_other": "{{count}} weeks ago"
+    },
+    "in": {
+      "minute_one": "in {{count}} minute",
+      "minute_other": "in {{count}} minutes",
+      "hour_one": "in {{count}} hour",
+      "hour_other": "in {{count}} hours",
+      "day_one": "in {{count}} day",
+      "day_other": "in {{count}} days",
+      "week_one": "in {{count}} week",
+      "week_other": "in {{count}} weeks"
+    }
+  },
+  "duration": {
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "hours_one": "{{count}} h",
+    "hours_other": "{{count}} h",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days"
+  }
+}
