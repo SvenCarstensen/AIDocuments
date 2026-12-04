@@ -63,7 +63,7 @@ All documents shown are fictional samples (see [Development](#development)). Cli
 ## Apps
 
 Besides the web interface there is an app for phone, tablet and desktop – one Flutter code base in
-[`mobile/`](mobile/README.md) for iOS, Android, Windows, Linux and macOS. It talks to your own AIDocuments
+[`apps/`](apps/README.md) for iOS, Android, Windows, Linux and macOS. It talks to your own AIDocuments
 installation: enter the server address on first start and sign in with your account. The app has the same
 languages as the web interface.
 
@@ -76,7 +76,7 @@ languages as the web interface.
 - **Administration stays in the browser** – users, mailboxes, AI and backups are set up in the web interface.
 
 This repository has no ready-made downloads yet: build the app from source with Flutter as described in
-[mobile/README.md](mobile/README.md). The desktop version has been tested on macOS so far; the Linux version
+[apps/README.md](apps/README.md). The desktop version has been tested on macOS so far; the Linux version
 builds, the Windows version is still untested.
 
 ## Technology
@@ -832,7 +832,7 @@ backend/     Spring Boot application
     security/   access control, encryption of stored secrets
     license/    type of use and unlock codes (signature check)
 frontend/    React user interface
-mobile/      Flutter app for iOS, Android, Windows, Linux and macOS
+apps/        Flutter app for iOS, Android, Windows, Linux and macOS
 docker/      start script of the container
 tools/lizenz/  issuing and checking unlock codes
 ```

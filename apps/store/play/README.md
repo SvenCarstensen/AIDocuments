@@ -20,7 +20,7 @@ beide Passwörter, Alias `upload`). Beide Dateien sind per `.gitignore` vom Repo
 ## 2. App-Bundle bauen
 
 ```bash
-cd mobile
+cd apps
 flutter build appbundle --release
 ```
 
