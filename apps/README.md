@@ -1,40 +1,40 @@
-# AIDocuments – App (Flutter: iOS, Android, Windows, Linux und macOS)
+# AIDocuments – app (Flutter: iOS, Android, Windows, Linux and macOS)
 
-Die App für eine AIDocuments-Installation: Dokumentliste, Suche, Detailansicht, Wiedervorlage, Verträge, Verlauf.
-Die Verwaltung (Benutzer, Postfächer, KI, Sicherungen) bleibt in der Web-Oberfläche.
+The app for an AIDocuments installation: document list, search, document page, follow-ups, contracts, history.
+Administration (users, mailboxes, AI, backups) stays in the web interface.
 
-- **Telefon und Tablet** (iOS, Android): Dokumente per Kamera erfassen (Kantenerkennung, Trapezkorrektur, mehrere
-  Seiten als ein Dokument), Dateien über das Teilen-Menü weitergeben.
-- **Desktop** (Windows, Linux, macOS): Navigation links, Filter dauerhaft neben der Liste, PDF neben den Angaben
-  zum Dokument. Hochladen per Dateiauswahl oder durch Hineinziehen in das Fenster, Herunterladen mit
-  „Speichern unter“. F5 bzw. Strg/⌘+R lädt neu, Strg/⌘+F springt in die Suche. Einen Kamera-Scan gibt es hier nicht.
+- **Phone and tablet** (iOS, Android): capture documents with the camera (edge detection, perspective correction,
+  several pages as one document), pass files on through the share menu.
+- **Desktop** (Windows, Linux, macOS): navigation at the left, filters permanently next to the list, PDF next to
+  the details of a document. Upload with the file dialog or by dragging files into the window, download with
+  “Save as”. F5 or Ctrl/⌘+R reloads, Ctrl/⌘+F jumps to the search. There is no camera scan here.
 
 ```bash
-flutter run                      # auf dem angeschlossenen Gerät bzw. Simulator/Emulator
-flutter run -d macos             # Desktop: macos, windows oder linux – jeweils auf dem eigenen System
-flutter test                     # Unit-Tests (Homographie, Eckenerkennung)
-tool/sync_locales.sh             # Sprachdateien aus frontend/src/locales übernehmen
+flutter run                      # on the connected device or simulator/emulator
+flutter run -d macos             # desktop: macos, windows or linux – each on its own system
+flutter test                     # unit tests (homography, corner detection)
+tool/sync_locales.sh             # take over the language files from frontend/src/locales
 ```
 
-Beim ersten Start fragt die App nach der Serveradresse (im Android-Emulator ist der eigene Rechner `10.0.2.2`).
+On first start the app asks for the server address (in the Android emulator your own computer is `10.0.2.2`).
 
-- Veröffentlichung im Google Play Store: [store/play/README.md](store/play/README.md)
-- iOS ab 15.0, Android ab 7.0 (API 24)
-- Mit Xcode 27 scheitert `flutter build ios --simulator` an `lipo`; `flutter run -d <Simulator-ID>` funktioniert.
+- Publishing in the Google Play Store: [store/play/README.md](store/play/README.md)
+- iOS 15.0 or later, Android 7.0 (API 24) or later
+- With Xcode 27 `flutter build ios --simulator` fails at `lipo`; `flutter run -d <simulator ID>` works.
 
-## Desktop bauen
+## Building for desktop
 
-Flutter baut jede Desktop-Fassung nur auf dem System, für das sie gedacht ist.
+Flutter builds each desktop version only on the system it is meant for.
 
-| System  | Befehl                  | Ergebnis                                              | Voraussetzung |
-|---------|-------------------------|-------------------------------------------------------|---------------|
-| macOS   | `flutter build macos`   | `build/macos/Build/Products/Release/AIDocuments.app`  | Xcode; läuft ab macOS 12 |
-| Windows | `flutter build windows` | `build\windows\x64\runner\Release\` (ganzer Ordner)   | Visual Studio mit „Desktopentwicklung mit C++“ |
-| Linux   | `flutter build linux`   | `build/linux/<x64 oder arm64>/release/bundle/` (ganzer Ordner) | `clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev` |
+| System  | Command                 | Result                                                | Requirement |
+|---------|-------------------------|-------------------------------------------------------|-------------|
+| macOS   | `flutter build macos`   | `build/macos/Build/Products/Release/AIDocuments.app`  | Xcode; runs on macOS 12 or later |
+| Windows | `flutter build windows` | `build\windows\x64\runner\Release\` (whole folder)    | Visual Studio with “Desktop development with C++” |
+| Linux   | `flutter build linux`   | `build/linux/<x64 or arm64>/release/bundle/` (whole folder) | `clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev` |
 
-- Unter Linux öffnen sich Dateiauswahl und „Speichern unter“ über `xdg-desktop-portal` – auf üblichen
-  Desktops (GNOME, KDE) ist das vorhanden.
-- Die macOS-App läuft in der Sandbox und darf nur ins Netz sowie an Dateien, die man selbst auswählt
-  (`macos/Runner/*.entitlements`). Zum Weitergeben an andere muss sie signiert und notarisiert werden.
-- Die App-Symbole aller drei Systeme entstehen aus `assets/images/logo.svg`:
-  `dart run tool/desktop_icons.dart` (auf einem Mac, nach einer Änderung am Logo).
+- On Linux the file dialog and “Save as” open through `xdg-desktop-portal` – it is present on the usual desktops
+  (GNOME, KDE).
+- The macOS app runs in the sandbox and may only access the network and files that you select yourself
+  (`macos/Runner/*.entitlements`). To pass it on to others it has to be signed and notarised.
+- The app icons of all three systems are generated from `assets/images/logo.svg`:
+  `dart run tool/desktop_icons.dart` (on a Mac, after a change to the logo).
