@@ -1,10 +1,10 @@
 // Die Dokumentliste: Suche (Stichworte oder KI-Frage), Filter, Sortierung, Kacheln oder Liste, Export als ZIP.
+// In breiten Fenstern stehen die Filter dauerhaft neben der Liste, sonst in einem Blatt von unten.
 
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/api.dart';
@@ -12,7 +12,9 @@ import '../core/document_types.dart';
 import '../core/format.dart';
 import '../core/i18n.dart';
 import '../core/models.dart';
+import '../core/platform.dart';
 import '../core/session.dart';
+import '../ui/deliver.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../widgets/upload.dart';
@@ -22,10 +24,24 @@ import 'duplicate_screen.dart';
 /// Filterwünsche von außen (Schlagwort in der Dokumentansicht, Status-Hinweise).
 final _externalQuery = ValueNotifier<DocumentQuery?>(null);
 
+/// Der Bereich, den die Liste gerade zeigt – dorthin gehen auch Dateien, die in das Fenster gezogen werden.
+String _uploadArea = '';
+
+final _searchFocus = FocusNode();
+
+/// So breit ist die Filterspalte neben der Liste.
+const _filterPaneWidth = 300.0;
+
 class DocumentsScreen extends StatefulWidget {
   const DocumentsScreen({super.key});
 
   static void applyTag(String tag) => _externalQuery.value = DocumentQuery(tags: [tag]);
+
+  /// Leer = der allgemeine Bereich.
+  static String get uploadArea => _uploadArea;
+
+  /// Setzt die Schreibmarke in das Suchfeld (Strg/⌘+F).
+  static void focusSearch() => _searchFocus.requestFocus();
 
   @override
   State<DocumentsScreen> createState() => _DocumentsScreenState();
@@ -58,6 +74,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
   @override
   void initState() {
     super.initState();
+    _uploadArea = '';
     SharedPreferences.getInstance().then((prefs) {
       if (!mounted) return;
       setState(() {
@@ -99,6 +116,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
   }
 
   void _setQuery(DocumentQuery query) {
+    _uploadArea = query.area;
     setState(() => _query = query);
     _reload();
   }
@@ -228,7 +246,8 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
       showMessage(context, t('documents.export.started', {'count': prepared.count}),
           description: t('documents.export.contents'));
       final file = await api.download(api.exportPath(prepared.token), 'aidocuments-export.zip');
-      await SharePlus.instance.share(ShareParams(files: [XFile(file.path, mimeType: 'application/zip')]));
+      if (!mounted) return;
+      await deliverFile(context, file, name: 'aidocuments-export.zip', mimeType: 'application/zip');
     } catch (e) {
       if (mounted) showMessage(context, t('documents.export.failed'), error: true, description: errorMessage(e));
     }
@@ -253,50 +272,85 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
     final s = context.watch<Session>();
     final system = s.system;
     final searching = _query.q.isNotEmpty;
-    return Scaffold(
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => showAddMenu(context, area: _query.area),
-        icon: const Icon(Icons.add),
-        label: Text(t('shell.upload')),
+    final wide = context.isWide;
+    final list = RefreshIndicator(
+      onRefresh: () async {
+        await Future.wait([_reload(silent: true), _loadFacets(), session.refreshSystem()]);
+      },
+      child: CustomScrollView(
+        controller: _scroll,
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          SliverToBoxAdapter(child: _searchBar(context)),
+          SliverToBoxAdapter(child: _notices(context, system)),
+          SliverToBoxAdapter(child: _toolbar(context, system, searching)),
+          if (_query.activeCount > 0) SliverToBoxAdapter(child: _activeFilters(context)),
+          ..._content(context, system, searching),
+          SliverToBoxAdapter(
+            child: Padding(
+              // unter der Liste Platz für den schwebenden Knopf, wo es ihn gibt
+              padding: EdgeInsets.only(bottom: wide ? 24 : 96, top: 8),
+              child: _loadingMore ? const Center(child: CircularProgressIndicator()) : null,
+            ),
+          ),
+        ],
       ),
+    );
+    return Scaffold(
+      // in breiten Fenstern steht „Hochladen“ neben der Suche
+      floatingActionButton: wide
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => showAddMenu(context, area: _query.area),
+              icon: const Icon(Icons.add),
+              label: Text(t('shell.upload')),
+            ),
       body: SafeArea(
         bottom: false,
-        child: RefreshIndicator(
-          onRefresh: () async {
-            await Future.wait([_reload(silent: true), _loadFacets(), session.refreshSystem()]);
-          },
-          child: CustomScrollView(
-            controller: _scroll,
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: [
-              SliverToBoxAdapter(child: _searchBar(context)),
-              SliverToBoxAdapter(child: _notices(context, system)),
-              SliverToBoxAdapter(child: _toolbar(context, system, searching)),
-              if (_query.activeCount > 0) SliverToBoxAdapter(child: _activeFilters(context)),
-              ..._content(context, system, searching),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 96, top: 8),
-                  child: _loadingMore ? const Center(child: CircularProgressIndicator()) : null,
-                ),
-              ),
-            ],
-          ),
-        ),
+        child: context.isTwoPane
+            ? Row(children: [
+                SizedBox(width: _filterPaneWidth, child: _filterPane(context, system)),
+                const VerticalDivider(width: 1),
+                Expanded(child: list),
+              ])
+            : list,
       ),
     );
   }
 
+  /// Die Filter als Spalte neben der Liste – jede Auswahl gilt sofort.
+  Widget _filterPane(BuildContext context, SystemInfo? system) => Column(children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 10, 8, 0),
+          child: SizedBox(
+            height: 48,
+            child: Row(children: [
+              Expanded(
+                child: Text(t('documents.filters.title'),
+                    style: context.text.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+              ),
+              if (_query.activeCount > 0)
+                TextButton(onPressed: () => _setQuery(_query.cleared()), child: Text(t('documents.filters.removeAll'))),
+            ]),
+          ),
+        ),
+        Expanded(
+          child: _FilterPanel(query: _query, facets: _facets, system: system, compact: true, onChanged: _setQuery),
+        ),
+      ]);
+
   Widget _searchBar(BuildContext context) {
     final aiAvailable = session.aiEnabled;
+    final wide = context.isWide;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
       child: Row(children: [
-        const Logo(size: 30),
-        const SizedBox(width: 10),
+        // in breiten Fenstern steht das Logo in der Leiste links
+        if (!wide) ...[const Logo(size: 30), const SizedBox(width: 10)],
         Expanded(
           child: TextField(
             controller: _search,
+            focusNode: _searchFocus,
             textInputAction: TextInputAction.search,
             onChanged: _onSearchChanged,
             onSubmitted: _onSearchSubmitted,
@@ -328,6 +382,14 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
             ),
           ),
         ),
+        if (wide) ...[
+          const SizedBox(width: 12),
+          FilledButton.icon(
+            onPressed: () => showAddMenu(context, area: _query.area),
+            icon: const Icon(Icons.add, size: 20),
+            label: Text(t('shell.upload')),
+          ),
+        ],
       ]),
     );
   }
@@ -377,15 +439,16 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
               const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
           ]),
         ),
-        IconButton(
-          tooltip: t('documents.filters.title'),
-          onPressed: () => _openFilters(context, system),
-          icon: Badge(
-            isLabelVisible: _query.activeCount > 0,
-            label: Text('${_query.activeCount}'),
-            child: const Icon(Icons.tune),
+        if (!context.isTwoPane)
+          IconButton(
+            tooltip: t('documents.filters.title'),
+            onPressed: () => _openFilters(context, system),
+            icon: Badge(
+              isLabelVisible: _query.activeCount > 0,
+              label: Text('${_query.activeCount}'),
+              child: const Icon(Icons.tune),
+            ),
           ),
-        ),
         PopupMenuButton<String>(
           tooltip: t('documents.sort.label'),
           icon: const Icon(Icons.sort),
@@ -477,7 +540,9 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
         SliverToBoxAdapter(
           child: libraryEmpty
               ? EmptyState(
-                  icon: Icons.folder_open_outlined, title: t('documents.empty.libraryTitle'), text: t('app.empty.libraryHint'))
+                  icon: Icons.folder_open_outlined,
+                  title: t('documents.empty.libraryTitle'),
+                  text: t(isDesktop ? 'app.desktop.libraryHint' : 'app.empty.libraryHint'))
               : EmptyState(
                   icon: Icons.search_off,
                   title: t('documents.empty.noResultsTitle'),
@@ -636,6 +701,7 @@ class _DocumentCard extends StatelessWidget {
 /// So oft muss ein Schlagwort vorkommen, damit es in der Übersicht der Filter erscheint.
 const _minTagCount = 3;
 
+/// Die Filter als Blatt von unten: erst „Anwenden“ übernimmt die Auswahl.
 class _FilterSheet extends StatefulWidget {
   const _FilterSheet({required this.query, required this.facets, required this.system});
   final DocumentQuery query;
@@ -647,6 +713,72 @@ class _FilterSheet extends StatefulWidget {
 
 class _FilterSheetState extends State<_FilterSheet> {
   late DocumentQuery _q = widget.query;
+
+  @override
+  Widget build(BuildContext context) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.85,
+        maxChildSize: 0.95,
+        builder: (context, controller) => Column(children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 12, 0),
+            child: Row(children: [
+              Expanded(child: Text(t('documents.filters.title'), style: context.text.titleLarge)),
+              TextButton(onPressed: () => setState(() => _q = _q.cleared()), child: Text(t('documents.filters.removeAll'))),
+            ]),
+          ),
+          Expanded(
+            child: _FilterPanel(
+              query: _q,
+              facets: widget.facets,
+              system: widget.system,
+              controller: controller,
+              onChanged: (q) => setState(() => _q = q),
+            ),
+          ),
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              child: SizedBox(
+                width: double.infinity,
+                height: 46,
+                child: FilledButton(
+                  onPressed: () => Navigator.pop(context, _q),
+                  child: Text(t('documents.filters.apply')),
+                ),
+              ),
+            ),
+          ),
+        ]),
+      );
+}
+
+/// Die Filter selbst: Bereich, Art, Schlagworte, Korrespondent, Datum, Status. Meldet jede Änderung.
+class _FilterPanel extends StatefulWidget {
+  const _FilterPanel({
+    required this.query,
+    required this.facets,
+    required this.system,
+    required this.onChanged,
+    this.controller,
+    this.compact = false,
+  });
+  final DocumentQuery query;
+  final Facets? facets;
+  final SystemInfo? system;
+  final ValueChanged<DocumentQuery> onChanged;
+  final ScrollController? controller;
+
+  /// Schmale Spalte: die beiden Datumsfelder untereinander.
+  final bool compact;
+  @override
+  State<_FilterPanel> createState() => _FilterPanelState();
+}
+
+class _FilterPanelState extends State<_FilterPanel> {
+  DocumentQuery get _q => widget.query;
+  void _set(DocumentQuery query) => widget.onChanged(query);
   bool _allTags = false;
   bool _allCorrespondents = false;
 
@@ -685,119 +817,85 @@ class _FilterSheetState extends State<_FilterSheet> {
     final correspondents = facets == null
         ? const <FacetCount>[]
         : (_allCorrespondents ? facets.correspondents : facets.correspondents.take(7).toList());
-    return DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.85,
-      maxChildSize: 0.95,
-      builder: (context, controller) => Column(children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 12, 0),
-          child: Row(children: [
-            Expanded(child: Text(t('documents.filters.title'), style: context.text.titleLarge)),
-            TextButton(onPressed: () => setState(() => _q = _q.cleared()), child: Text(t('documents.filters.removeAll'))),
-          ]),
-        ),
-        Expanded(
-          child: ListView(controller: controller, children: [
-            if (facets == null)
-              const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()))
-            else if (facets.categories.isEmpty && facets.tags.isEmpty && facets.correspondents.isEmpty)
-              Padding(padding: const EdgeInsets.all(20), child: Notice(t('documents.filters.hint'), icon: Icons.auto_awesome)),
-            if (areas.length > 1)
-              _section(t('areas.label'), [
-                for (final area in areas)
-                  _facet(session.areaName(area), area.documentCount, _q.area == area.id,
-                      () => setState(() => _q = _q.copyWith(area: _q.area == area.id ? '' : area.id))),
-              ]),
-            if (facets != null && facets.categories.isNotEmpty)
-              _section(t('document.fields.category'), [
-                for (final f in facets.categories)
-                  _facet(documentTypeLabel(f.name), f.count, _q.category == f.name,
-                      () => setState(() => _q = _q.copyWith(category: _q.category == f.name ? '' : f.name))),
-              ]),
-            if (frequentTags.isNotEmpty)
-              _section(t('document.fields.tags'), [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                  child: Wrap(spacing: 6, runSpacing: 6, children: [
-                    for (final f in tags)
-                      TagChip(f.name, count: f.count, active: _q.tags.contains(f.name), onTap: () {
-                        final next = [..._q.tags];
-                        next.contains(f.name) ? next.remove(f.name) : next.add(f.name);
-                        setState(() => _q = _q.copyWith(tags: next));
-                      }),
-                  ]),
-                ),
-                if (frequentTags.length > 18)
-                  TextButton(
-                    onPressed: () => setState(() => _allTags = !_allTags),
-                    child: Text(_allTags ? t('documents.filters.showLess') : t('documents.filters.showAll')),
-                  ),
-              ]),
-            if (correspondents.isNotEmpty)
-              _section(t('document.fields.correspondent'), [
-                for (final f in correspondents)
-                  _facet(f.name, f.count, _q.correspondent == f.name,
-                      () => setState(() => _q = _q.copyWith(correspondent: _q.correspondent == f.name ? '' : f.name))),
-                if (facets!.correspondents.length > 7)
-                  TextButton(
-                    onPressed: () => setState(() => _allCorrespondents = !_allCorrespondents),
-                    child: Text(_allCorrespondents ? t('documents.filters.showLess') : t('documents.filters.showAll')),
-                  ),
-              ]),
-            _section(t('document.fields.documentDate'), [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                child: Row(children: [
-                  Expanded(
-                    child: DateField(
-                      label: t('documents.filters.dateFrom'),
-                      value: _q.from,
-                      onChanged: (v) => setState(() => _q = _q.copyWith(from: v ?? '')),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: DateField(
-                      label: t('documents.filters.dateTo'),
-                      value: _q.to,
-                      onChanged: (v) => setState(() => _q = _q.copyWith(to: v ?? '')),
-                    ),
-                  ),
-                ]),
-              ),
+    final from = DateField(
+      label: t('documents.filters.dateFrom'),
+      value: _q.from,
+      onChanged: (v) => _set(_q.copyWith(from: v ?? '')),
+    );
+    final to = DateField(
+      label: t('documents.filters.dateTo'),
+      value: _q.to,
+      onChanged: (v) => _set(_q.copyWith(to: v ?? '')),
+    );
+    return ListView(controller: widget.controller, children: [
+      if (facets == null)
+        const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()))
+      else if (facets.categories.isEmpty && facets.tags.isEmpty && facets.correspondents.isEmpty)
+        Padding(padding: const EdgeInsets.all(20), child: Notice(t('documents.filters.hint'), icon: Icons.auto_awesome)),
+      if (areas.length > 1)
+        _section(t('areas.label'), [
+          for (final area in areas)
+            _facet(session.areaName(area), area.documentCount, _q.area == area.id,
+                () => _set(_q.copyWith(area: _q.area == area.id ? '' : area.id))),
+        ]),
+      if (facets != null && facets.categories.isNotEmpty)
+        _section(t('document.fields.category'), [
+          for (final f in facets.categories)
+            _facet(documentTypeLabel(f.name), f.count, _q.category == f.name,
+                () => _set(_q.copyWith(category: _q.category == f.name ? '' : f.name))),
+        ]),
+      if (frequentTags.isNotEmpty)
+        _section(t('document.fields.tags'), [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: Wrap(spacing: 6, runSpacing: 6, children: [
+              for (final f in tags)
+                TagChip(f.name, count: f.count, active: _q.tags.contains(f.name), onTap: () {
+                  final next = [..._q.tags];
+                  next.contains(f.name) ? next.remove(f.name) : next.add(f.name);
+                  _set(_q.copyWith(tags: next));
+                }),
             ]),
-            if (system != null &&
-                (system.failed > 0 || system.duplicates > 0 || system.retentionExpired > 0 || _q.retentionExpired))
-              _section(t('documents.filters.status'), [
-                if (system.failed > 0)
-                  _facet(t('documents.filters.failed'), system.failed, _q.status == 'FAILED',
-                      () => setState(() => _q = _q.copyWith(status: _q.status == 'FAILED' ? '' : 'FAILED'))),
-                if (system.duplicates > 0)
-                  _facet(t('documents.filters.duplicates'), system.duplicates, _q.duplicates,
-                      () => setState(() => _q = _q.copyWith(duplicates: !_q.duplicates))),
-                if (system.retentionExpired > 0 || _q.retentionExpired)
-                  _facet(t('documents.filters.retentionExpired'), system.retentionExpired, _q.retentionExpired,
-                      () => setState(() => _q = _q.copyWith(retentionExpired: !_q.retentionExpired))),
-              ]),
-            const SizedBox(height: 16),
-          ]),
-        ),
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-            child: SizedBox(
-              width: double.infinity,
-              height: 46,
-              child: FilledButton(
-                onPressed: () => Navigator.pop(context, _q),
-                child: Text(t('documents.filters.apply')),
-              ),
-            ),
           ),
+          if (frequentTags.length > 18)
+            TextButton(
+              onPressed: () => setState(() => _allTags = !_allTags),
+              child: Text(_allTags ? t('documents.filters.showLess') : t('documents.filters.showAll')),
+            ),
+        ]),
+      if (correspondents.isNotEmpty)
+        _section(t('document.fields.correspondent'), [
+          for (final f in correspondents)
+            _facet(f.name, f.count, _q.correspondent == f.name,
+                () => _set(_q.copyWith(correspondent: _q.correspondent == f.name ? '' : f.name))),
+          if (facets!.correspondents.length > 7)
+            TextButton(
+              onPressed: () => setState(() => _allCorrespondents = !_allCorrespondents),
+              child: Text(_allCorrespondents ? t('documents.filters.showLess') : t('documents.filters.showAll')),
+            ),
+        ]),
+      _section(t('document.fields.documentDate'), [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          child: widget.compact
+              ? Column(children: [from, const SizedBox(height: 10), to])
+              : Row(children: [Expanded(child: from), const SizedBox(width: 10), Expanded(child: to)]),
         ),
       ]),
-    );
+      if (system != null &&
+          (system.failed > 0 || system.duplicates > 0 || system.retentionExpired > 0 || _q.retentionExpired))
+        _section(t('documents.filters.status'), [
+          if (system.failed > 0)
+            _facet(t('documents.filters.failed'), system.failed, _q.status == 'FAILED',
+                () => _set(_q.copyWith(status: _q.status == 'FAILED' ? '' : 'FAILED'))),
+          if (system.duplicates > 0)
+            _facet(t('documents.filters.duplicates'), system.duplicates, _q.duplicates,
+                () => _set(_q.copyWith(duplicates: !_q.duplicates))),
+          if (system.retentionExpired > 0 || _q.retentionExpired)
+            _facet(t('documents.filters.retentionExpired'), system.retentionExpired, _q.retentionExpired,
+                () => _set(_q.copyWith(retentionExpired: !_q.retentionExpired))),
+        ]),
+      const SizedBox(height: 16),
+    ]);
   }
 }

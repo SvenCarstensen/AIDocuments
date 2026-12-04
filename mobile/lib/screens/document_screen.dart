@@ -1,17 +1,19 @@
 // Ein Dokument: PDF-Ansicht, Hinweise, Wiedervorlage, Vertrag, E-Rechnung, Freigaben, Übersicht/Volltext/Fragen –
 // und die Aktionen Herunterladen, Bearbeiten, Seiten, Fassungen, Teilen, Löschen.
+// In breiten Fenstern steht das PDF in voller Höhe links, alles Übrige in einer Spalte rechts daneben.
 
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../core/api.dart';
 import '../core/document_types.dart';
 import '../core/format.dart';
 import '../core/i18n.dart';
 import '../core/models.dart';
+import '../core/platform.dart';
 import '../core/session.dart';
+import '../ui/deliver.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../widgets/contracts.dart';
@@ -81,7 +83,8 @@ class _DocumentScreenState extends State<DocumentScreen> {
   Future<void> _share(Doc doc) async {
     try {
       final file = await api.download(api.filePath(doc.id), _pdfName(doc), query: {'download': 'true'});
-      await SharePlus.instance.share(ShareParams(files: [XFile(file.path, mimeType: 'application/pdf')], subject: doc.title));
+      if (!mounted) return;
+      await deliverFile(context, file, name: _pdfName(doc), mimeType: 'application/pdf', subject: doc.title);
     } catch (e) {
       if (mounted) showError(context, e);
     }
@@ -137,7 +140,7 @@ class _DocumentScreenState extends State<DocumentScreen> {
       appBar: AppBar(
         title: Text(doc.title, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
-          IconButton(tooltip: t('document.download'), icon: const Icon(Icons.ios_share), onPressed: () => _share(doc)),
+          IconButton(tooltip: t('document.download'), icon: Icon(deliverIcon), onPressed: () => _share(doc)),
           if (editable)
             IconButton(
               tooltip: t('common.edit'),
@@ -157,40 +160,57 @@ class _DocumentScreenState extends State<DocumentScreen> {
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          await _load();
-          session.changed({Topic.reminders, Topic.contracts, Topic.shares});
+      body: context.isTwoPane
+          ? LayoutBuilder(
+              builder: (context, constraints) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 4, 0, 12),
+                    child: PdfPreview(doc: doc, height: constraints.maxHeight - 16),
+                  ),
+                ),
+                SizedBox(width: _detailsPaneWidth, child: _details(context, doc, showPdf: false)),
+              ]),
+            )
+          : _details(context, doc, showPdf: true),
+    );
+  }
+
+  /// Alles zum Dokument untereinander; [showPdf] zeigt die PDF-Ansicht mit in der Spalte (schmale Fenster).
+  Widget _details(BuildContext context, Doc doc, {required bool showPdf}) {
+    final editable = doc.canEdit;
+    return RefreshIndicator(
+      onRefresh: () async {
+        await _load();
+        session.changed({Topic.reminders, Topic.contracts, Topic.shares});
+      },
+      child: ListView(padding: const EdgeInsets.fromLTRB(12, 4, 12, 32), children: [
+        _header(context, doc),
+        const SizedBox(height: 12),
+        if (showPdf) ...[PdfPreview(doc: doc), const SizedBox(height: 12)],
+        ..._notices(context, doc),
+        if (doc.eInvoice != null) ...[EInvoiceCard(doc: doc), const SizedBox(height: 12)],
+        if (editable) SharesCard(doc: doc),
+        RemindersCard(doc: doc),
+        const SizedBox(height: 12),
+        ContractCard(doc: doc),
+        SegmentedButton<int>(
+          segments: [
+            ButtonSegment(value: 0, label: Text(t('document.tabs.overview'))),
+            ButtonSegment(value: 1, label: Text(t('document.tabs.text'))),
+            ButtonSegment(value: 2, label: Text(t('document.tabs.chat'))),
+          ],
+          selected: {_tab},
+          showSelectedIcon: false,
+          onSelectionChanged: (value) => setState(() => _tab = value.first),
+        ),
+        const SizedBox(height: 12),
+        switch (_tab) {
+          0 => _overview(context, doc),
+          1 => _FullText(doc: doc),
+          _ => DocumentChat(doc: doc),
         },
-        child: ListView(padding: const EdgeInsets.fromLTRB(12, 4, 12, 32), children: [
-          _header(context, doc),
-          const SizedBox(height: 12),
-          PdfPreview(doc: doc),
-          const SizedBox(height: 12),
-          ..._notices(context, doc),
-          if (doc.eInvoice != null) ...[EInvoiceCard(doc: doc), const SizedBox(height: 12)],
-          if (editable) SharesCard(doc: doc),
-          RemindersCard(doc: doc),
-          const SizedBox(height: 12),
-          ContractCard(doc: doc),
-          SegmentedButton<int>(
-            segments: [
-              ButtonSegment(value: 0, label: Text(t('document.tabs.overview'))),
-              ButtonSegment(value: 1, label: Text(t('document.tabs.text'))),
-              ButtonSegment(value: 2, label: Text(t('document.tabs.chat'))),
-            ],
-            selected: {_tab},
-            showSelectedIcon: false,
-            onSelectionChanged: (value) => setState(() => _tab = value.first),
-          ),
-          const SizedBox(height: 12),
-          switch (_tab) {
-            0 => _overview(context, doc),
-            1 => _FullText(doc: doc),
-            _ => DocumentChat(doc: doc),
-          },
-        ]),
-      ),
+      ]),
     );
   }
 
@@ -292,6 +312,9 @@ class _DocumentScreenState extends State<DocumentScreen> {
         ),
       ]);
 }
+
+/// So breit ist die Spalte mit den Angaben neben dem PDF.
+const _detailsPaneWidth = 460.0;
 
 String _pdfName(Doc doc) {
   final base = doc.originalFilename.replaceAll(RegExp(r'\.[^.]+$'), '');

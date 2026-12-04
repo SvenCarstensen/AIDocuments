@@ -79,6 +79,11 @@
   "empty": {
     "libraryHint": "Tap + to scan or upload a document."
   },
+  "desktop": {
+    "refresh": "Refresh",
+    "saved": "Saved",
+    "libraryHint": "Drag files into this window or click “Upload”."
+  },
   "tags": {
     "none": "No tags"
   },

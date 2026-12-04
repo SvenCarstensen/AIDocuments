@@ -43,6 +43,9 @@ class Session extends ChangeNotifier {
     if (topics.contains(Topic.areas)) unawaited(refreshAreas());
   }
 
+  /// Alles neu laden – am Desktop der Ersatz für das Herunterziehen einer Liste.
+  void refreshAll() => changed(Topic.values.toSet());
+
   Future<void> start() async {
     api.onExpired = () {
       if (phase == Phase.ready) unawaited(loadStatus());

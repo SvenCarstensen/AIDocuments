@@ -1,9 +1,12 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/i18n.dart';
+import 'core/platform.dart';
 import 'core/session.dart';
 import 'screens/auth_screens.dart';
 import 'screens/home_shell.dart';
@@ -67,7 +70,30 @@ class AiDocumentsApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      builder: (context, child) => isDesktop ? _DesktopShortcuts(child: child!) : child!,
       home: const Root(),
+    );
+  }
+}
+
+/// Am Desktop überall: F5 bzw. Strg/⌘+R lädt alle Daten neu – der Ersatz für das Herunterziehen einer Liste.
+class _DesktopShortcuts extends StatelessWidget {
+  const _DesktopShortcuts({required this.child});
+  final Widget child;
+
+  static void _refresh() {
+    if (session.phase == Phase.ready) session.refreshAll();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mac = defaultTargetPlatform == TargetPlatform.macOS;
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.f5): _refresh,
+        SingleActivator(LogicalKeyboardKey.keyR, meta: mac, control: !mac): _refresh,
+      },
+      child: child,
     );
   }
 }

@@ -79,6 +79,11 @@
   "empty": {
     "libraryHint": "Tippen Sie auf +, um ein Dokument zu scannen oder hochzuladen."
   },
+  "desktop": {
+    "refresh": "Aktualisieren",
+    "saved": "Gespeichert",
+    "libraryHint": "Ziehen Sie Dateien in dieses Fenster oder klicken Sie auf „Hochladen“."
+  },
   "tags": {
     "none": "Keine Schlagwörter"
   },

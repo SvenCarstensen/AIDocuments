@@ -1,5 +1,6 @@
 // Dokumente hinzufügen: scannen (Kamera, mit Trapezkorrektur), Fotos oder Dateien wählen, hochladen –
 // das Ergebnis in einer Meldung zusammengefasst, wie useUpload in der Web-Oberfläche.
+// Am Desktop: Dateien wählen oder in das Fenster ziehen (siehe drop_zone.dart).
 
 import 'dart:io';
 
@@ -11,6 +12,7 @@ import 'package:path_provider/path_provider.dart';
 import '../core/api.dart';
 import '../core/i18n.dart';
 import '../core/models.dart';
+import '../core/platform.dart';
 import '../core/session.dart';
 import '../scan/scan_screen.dart';
 import '../ui/widgets.dart';
@@ -24,34 +26,10 @@ bool _isSupported(File file) =>
 const _maxCombinedPhotos = 100;
 const _maxCombinedBytes = 240 * 1024 * 1024;
 
-/// Auswahl im Hochladen-Menü.
+/// Dokumente hinzufügen – am Telefon mit Auswahl der Quelle.
 Future<void> showAddMenu(BuildContext context, {String area = ''}) async {
-  final choice = await showModalBottomSheet<String>(
-    context: context,
-    showDragHandle: true,
-    builder: (context) => SafeArea(
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        ListTile(
-          leading: const Icon(Icons.document_scanner_outlined),
-          title: Text(t('app.scan.title')),
-          subtitle: Text(t('app.scan.menuHint')),
-          onTap: () => Navigator.pop(context, 'scan'),
-        ),
-        ListTile(
-          leading: const Icon(Icons.photo_library_outlined),
-          title: Text(t('app.upload.photos')),
-          onTap: () => Navigator.pop(context, 'photos'),
-        ),
-        ListTile(
-          leading: const Icon(Icons.folder_open_outlined),
-          title: Text(t('app.upload.files')),
-          subtitle: Text(t('app.upload.filesHint')),
-          onTap: () => Navigator.pop(context, 'files'),
-        ),
-        const SizedBox(height: 8),
-      ]),
-    ),
-  );
+  // Am Desktop gibt es weder Kamera noch Mediathek – dort gleich die Dateiauswahl
+  final choice = isDesktop ? 'files' : await _chooseSource(context);
   if (!context.mounted || choice == null) return;
   switch (choice) {
     case 'scan':
@@ -88,6 +66,34 @@ Future<void> showAddMenu(BuildContext context, {String area = ''}) async {
       }
   }
 }
+
+/// Auswahl im Hochladen-Menü: scannen, Fotos oder Dateien.
+Future<String?> _chooseSource(BuildContext context) => showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(
+            leading: const Icon(Icons.document_scanner_outlined),
+            title: Text(t('app.scan.title')),
+            subtitle: Text(t('app.scan.menuHint')),
+            onTap: () => Navigator.pop(context, 'scan'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.photo_library_outlined),
+            title: Text(t('app.upload.photos')),
+            onTap: () => Navigator.pop(context, 'photos'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.folder_open_outlined),
+            title: Text(t('app.upload.files')),
+            subtitle: Text(t('app.upload.filesHint')),
+            onTap: () => Navigator.pop(context, 'files'),
+          ),
+          const SizedBox(height: 8),
+        ]),
+      ),
+    );
 
 /// Löscht eine Datei nur, wenn sie im Zwischenspeicher der App liegt (Kopie der Fotoauswahl).
 Future<void> _deleteIfTemporary(File file) async {

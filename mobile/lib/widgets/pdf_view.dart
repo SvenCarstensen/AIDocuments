@@ -5,11 +5,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:pdfrx/pdfrx.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../core/api.dart';
 import '../core/i18n.dart';
 import '../core/models.dart';
+import '../ui/deliver.dart';
 import '../ui/widgets.dart';
 
 final _files = <String, Future<File>>{};
@@ -104,11 +104,12 @@ class PdfScreen extends StatelessWidget {
           actions: [
             IconButton(
               tooltip: t('document.download'),
-              icon: const Icon(Icons.ios_share),
+              icon: Icon(deliverIcon),
               onPressed: () async {
                 try {
                   final file = await cachedPdf(path, stamp, name);
-                  await SharePlus.instance.share(ShareParams(files: [XFile(file.path, mimeType: 'application/pdf')]));
+                  if (!context.mounted) return;
+                  await deliverFile(context, file, name: name, mimeType: 'application/pdf');
                 } catch (e) {
                   if (context.mounted) showError(context, e);
                 }

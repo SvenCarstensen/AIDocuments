@@ -152,8 +152,9 @@ class Api {
   /// Lädt eine Datei in den Zwischenspeicher der App (zum Anzeigen oder Weitergeben).
   Future<File> download(String path, String filename, {Map<String, dynamic>? query}) async {
     final data = await bytes(path, query: query);
-    final dir = await getTemporaryDirectory();
-    final safe = filename.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_');
+    // unter macOS gibt es den Ordner erst, wenn die App ihn anlegt
+    final dir = await (await getTemporaryDirectory()).create(recursive: true);
+    final safe =filename.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_');
     final file = File('${dir.path}/${DateTime.now().microsecondsSinceEpoch}_$safe');
     await file.writeAsBytes(data, flush: true);
     return file;

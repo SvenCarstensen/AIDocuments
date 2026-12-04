@@ -51,6 +51,7 @@ dependencies:
   flutter_svg: ^2.5.1
   cunning_document_scanner: ^3.1.0
   image: ^4.13.1
+  desktop_drop: ^0.8.0
 
 dev_dependencies:
   flutter_test:

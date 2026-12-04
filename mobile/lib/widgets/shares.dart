@@ -8,6 +8,7 @@ import '../core/api.dart';
 import '../core/format.dart';
 import '../core/i18n.dart';
 import '../core/models.dart';
+import '../core/platform.dart';
 import '../core/session.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -87,15 +88,18 @@ class _CreateShareSheetState extends State<_CreateShareSheet> {
                   onPressed: () => _copy(context, api.shareLink(created.token)),
                 ),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: FilledButton.icon(
-                  icon: const Icon(Icons.ios_share, size: 18),
-                  label: Text(t('app.share.send')),
-                  onPressed: () => SharePlus.instance
-                      .share(ShareParams(text: api.shareLink(created.token), subject: widget.doc.title)),
+              // am Desktop gibt es kein Teilen-Menü – dort genügt die Zwischenablage
+              if (!isDesktop) ...[
+                const SizedBox(width: 8),
+                Expanded(
+                  child: FilledButton.icon(
+                    icon: const Icon(Icons.ios_share, size: 18),
+                    label: Text(t('app.share.send')),
+                    onPressed: () => SharePlus.instance
+                        .share(ShareParams(text: api.shareLink(created.token), subject: widget.doc.title)),
+                  ),
                 ),
-              ),
+              ],
             ]),
           ] else ...[
             Text(t('share.intro'), style: TextStyle(color: context.colors.onSurfaceVariant)),

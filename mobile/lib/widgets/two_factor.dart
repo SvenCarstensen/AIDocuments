@@ -6,13 +6,14 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/api.dart';
 import '../core/i18n.dart';
 import '../core/models.dart';
+import '../core/platform.dart';
 import '../core/session.dart';
+import '../ui/deliver.dart';
 import '../ui/widgets.dart';
 
 class TwoFactorSetupFlow extends StatefulWidget {
@@ -86,9 +87,10 @@ class _TwoFactorSetupFlowState extends State<TwoFactorSetupFlow> {
         const SizedBox(height: 12),
         Wrap(alignment: WrapAlignment.end, spacing: 8, children: [
           OutlinedButton.icon(
-            icon: const Icon(Icons.ios_share, size: 18),
+            icon: Icon(deliverIcon, size: 18),
             label: Text(t('twoFactor.download')),
-            onPressed: () => SharePlus.instance.share(ShareParams(text: text, subject: t('twoFactor.recoveryTitle'))),
+            onPressed: () => deliverText(context, text,
+                name: 'aidocuments-recovery-codes.txt', subject: t('twoFactor.recoveryTitle')),
           ),
           FilledButton(onPressed: widget.onFinished, child: Text(t('twoFactor.done'))),
         ]),
@@ -106,13 +108,16 @@ class _TwoFactorSetupFlowState extends State<TwoFactorSetupFlow> {
       final grouped = RegExp('.{1,4}').allMatches(setup.secret).map((m) => m.group(0)).join(' ');
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         ?error,
-        Text(t('app.twoFactor.scanMobile')),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          icon: const Icon(Icons.open_in_new, size: 18),
-          label: Text(t('app.twoFactor.openApp')),
-          onPressed: () => launchUrl(Uri.parse(setup.uri), mode: LaunchMode.externalApplication),
-        ),
+        // Am Desktop liegt die Authenticator-App auf dem Handy: QR-Code scannen statt den Schlüssel hier zu öffnen
+        Text(isDesktop ? t('twoFactor.scan') : t('app.twoFactor.scanMobile')),
+        if (!isDesktop) ...[
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.open_in_new, size: 18),
+            label: Text(t('app.twoFactor.openApp')),
+            onPressed: () => launchUrl(Uri.parse(setup.uri), mode: LaunchMode.externalApplication),
+          ),
+        ],
         const SizedBox(height: 12),
         if (qr != null) Center(child: qr),
         const SizedBox(height: 10),

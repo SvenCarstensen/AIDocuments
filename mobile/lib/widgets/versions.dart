@@ -1,13 +1,13 @@
 // Die Fassungen der PDF-Datei: ansehen, weitergeben, wiederherstellen (als neue Fassung).
 
 import 'package:flutter/material.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../core/api.dart';
 import '../core/format.dart';
 import '../core/i18n.dart';
 import '../core/models.dart';
 import '../core/session.dart';
+import '../ui/deliver.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'pdf_view.dart';
@@ -67,8 +67,10 @@ class _VersionsScreen extends StatelessWidget {
                       onSelected: (action) async {
                         if (action == 'share') {
                           try {
-                            final file = await cachedPdf(api.versionPath(doc.id, v.number), 'v${v.number}', '${doc.title} (${v.number}).pdf');
-                            await SharePlus.instance.share(ShareParams(files: [XFile(file.path, mimeType: 'application/pdf')]));
+                            final name = '${doc.title} (${v.number}).pdf';
+                            final file = await cachedPdf(api.versionPath(doc.id, v.number), 'v${v.number}', name);
+                            if (!context.mounted) return;
+                            await deliverFile(context, file, name: name, mimeType: 'application/pdf');
                           } catch (e) {
                             if (context.mounted) showError(context, e);
                           }

@@ -2,12 +2,12 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../core/api.dart';
 import '../core/format.dart';
 import '../core/i18n.dart';
 import '../core/models.dart';
+import '../ui/deliver.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
@@ -56,8 +56,10 @@ class _EInvoiceCardState extends State<EInvoiceCard> {
       trailing: TextButton(
         onPressed: () async {
           try {
-            final file = await api.download(api.eInvoiceXmlPath(widget.doc.id), '${inv.number ?? widget.doc.id}.xml');
-            await SharePlus.instance.share(ShareParams(files: [XFile(file.path, mimeType: 'application/xml')]));
+            final name = '${inv.number ?? widget.doc.id}.xml';
+            final file = await api.download(api.eInvoiceXmlPath(widget.doc.id), name);
+            if (!context.mounted) return;
+            await deliverFile(context, file, name: name, mimeType: 'application/xml');
           } catch (e) {
             if (context.mounted) showError(context, e);
           }
