@@ -60,11 +60,31 @@ All documents shown are fictional samples (see [Development](#development)). Cli
 | [![Shared document](docs/screenshots/shared-document.png)](docs/screenshots/shared-document.png)<br>**Sharing** – links for people without an account, plus contract details | [![Edit pages](docs/screenshots/edit-pages.png)](docs/screenshots/edit-pages.png)<br>**Edit pages** – reorder, rotate, remove, split |
 | [![Automatic backup](docs/screenshots/settings-backup.png)](docs/screenshots/settings-backup.png)<br>**Automatic backup** – nightly into a folder of your choice | [![Dark theme](docs/screenshots/documents-dark.png)](docs/screenshots/documents-dark.png)<br>**Dark theme** |
 
+## Apps
+
+Besides the web interface there is an app for phone, tablet and desktop – one Flutter code base in
+[`mobile/`](mobile/README.md) for iOS, Android, Windows, Linux and macOS. It talks to your own AIDocuments
+installation: enter the server address on first start and sign in with your account. The app has the same
+languages as the web interface.
+
+- **Phone and tablet** (iOS 15 or later, Android 7 or later) – document list with search and filters, document
+  page with PDF, summary and key facts, questions about a document, follow-ups, contracts and history. Paper is
+  captured with the camera: edge detection, perspective correction, several pages as one document.
+- **Desktop** (Windows, Linux, macOS 12 or later) – navigation at the left edge, the filters permanently next to
+  the list and the PDF next to the details of a document. Upload with the file dialog or by dragging files into
+  the window, download with “Save as”. There is no camera scan here.
+- **Administration stays in the browser** – users, mailboxes, AI and backups are set up in the web interface.
+
+This repository has no ready-made downloads yet: build the app from source with Flutter as described in
+[mobile/README.md](mobile/README.md). The desktop version has been tested on macOS so far; the Linux version
+builds, the Windows version is still untested.
+
 ## Technology
 
 - **Backend:** Spring Boot 4 (Java 21), SQLite (built in) or MariaDB, Apache Lucene (full-text search), PDFBox,
   Anthropic Java SDK, a custom client for OpenAI-compatible servers
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query
+- **Apps:** Flutter (Dart) for iOS, Android, Windows, Linux and macOS – see [Apps](#apps)
 
 ## Features
 
@@ -812,6 +832,7 @@ backend/     Spring Boot application
     security/   access control, encryption of stored secrets
     license/    type of use and unlock codes (signature check)
 frontend/    React user interface
+mobile/      Flutter app for iOS, Android, Windows, Linux and macOS
 docker/      start script of the container
 tools/lizenz/  issuing and checking unlock codes
 ```
