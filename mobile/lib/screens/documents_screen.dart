@@ -54,7 +54,8 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
   final _search = TextEditingController();
   final _scroll = ScrollController();
   bool _aiMode = true;
-  bool _grid = false;
+  // Am Desktop ist Platz für Kacheln – dort die Vorgabe, bis man selbst umschaltet
+  bool _grid = isDesktop;
   bool _asking = false;
 
   final List<Doc> _items = [];
@@ -79,7 +80,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
       if (!mounted) return;
       setState(() {
         _aiMode = prefs.getString('searchMode') != 'keywords';
-        _grid = prefs.getString('view') == 'grid';
+        _grid = (prefs.getString('view') ?? (isDesktop ? 'grid' : 'list')) == 'grid';
       });
     });
     _scroll.addListener(() {
