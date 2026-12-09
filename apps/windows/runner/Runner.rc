@@ -89,11 +89,11 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "Sven Carstensen" "\0"
+            VALUE "CompanyName", "AppCreation GmbH" "\0"
             VALUE "FileDescription", "AIDocuments" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "aidocuments" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 Sven Carstensen. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 AppCreation GmbH. All rights reserved." "\0"
             VALUE "OriginalFilename", "aidocuments.exe" "\0"
             VALUE "ProductName", "AIDocuments" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"

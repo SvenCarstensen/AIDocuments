@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "The camera is used to scan documents.";
+"NSPhotoLibraryUsageDescription" = "Photos from your library can be uploaded as documents.";
+"NSLocalNetworkUsageDescription" = "The app connects to your AIDocuments server on the local network.";

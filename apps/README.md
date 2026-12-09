@@ -20,7 +20,10 @@ On first start the app asks for the server address (in the Android emulator your
 
 - Publishing in the Google Play Store: [store/play/README.md](store/play/README.md)
 - iOS 15.0 or later, Android 7.0 (API 24) or later
-- With Xcode 27 `flutter build ios --simulator` fails at `lipo`; `flutter run -d <simulator ID>` works.
+- Xcode 27 needs Flutter 3.50 or later (older versions fail at `lipo`). The Android build uses Gradle 9.5.0, Android
+  Gradle Plugin 9.3.1 and Kotlin 2.4.20, the versions Flutter 3.50 expects.
+- After a Flutter upgrade run `flutter clean --include-xcode-workspace` once; otherwise the Apple builds stop at
+  stale precompiled files.
 
 ## Building for desktop
 

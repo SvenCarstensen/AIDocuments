@@ -11,4 +11,4 @@ PRODUCT_NAME = AIDocuments
 PRODUCT_BUNDLE_IDENTIFIER = de.appcreation.aidocuments
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 Sven Carstensen. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 AppCreation GmbH. All rights reserved.
