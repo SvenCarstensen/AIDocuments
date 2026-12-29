@@ -1,0 +1,183 @@
+name: Desktop apps
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      release_ref:
+        description: Tag or commit to build (defaults to the workflow commit)
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: 3.50.2
+  FLUTTER_SUPPRESS_ANALYTICS: 'true'
+
+jobs:
+  desktop:
+    name: ${{ matrix.platform }} x64
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Linux
+            runner: ubuntu-22.04
+          - platform: Windows
+            runner: windows-2025
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: apps
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.release_ref || github.sha }}
+          persist-credentials: false
+
+      - name: Read app version
+        shell: bash
+        run: |
+          release=$(sed -nE 's/^version:[[:space:]]+([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)[[:space:]]*$/\1+\2/p' pubspec.yaml)
+          if [[ ! "$release" =~ ^[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+$ ]]; then
+            echo 'Expected a semantic version and build number in apps/pubspec.yaml' >&2
+            exit 1
+          fi
+          version=${release%+*}
+          if [[ "$GITHUB_REF" == refs/tags/* && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Release tag $GITHUB_REF_NAME does not match app version $version" >&2
+            exit 1
+          fi
+          printf 'APP_VERSION=%s\nAPP_BUILD=%s\n' "$version" "${release#*+}" >> "$GITHUB_ENV"
+          printf 'App version `%s` from commit `%s`\n' "$release" "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install Linux build tools and Flutter
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libgl1-mesa-dri xvfb xauth xdotool
+          archive=flutter_linux_${FLUTTER_VERSION}-stable.tar.xz
+          curl --fail --location --retry 3 --silent --show-error \
+            "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/$archive" \
+            --output "$RUNNER_TEMP/$archive"
+          printf '%s  %s\n' 7a625ddf6a3370342e36e9a8b81092150f02455457ba81a17286e1ad0fd71462 "$RUNNER_TEMP/$archive" | sha256sum --check
+          tar -xJf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/$archive"
+          printf '%s\n' "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Install Flutter for Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = "flutter_windows_${env:FLUTTER_VERSION}-stable.zip"
+          $path = Join-Path $env:RUNNER_TEMP $archive
+          curl.exe --fail --location --retry 3 --silent --show-error `
+            "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/$archive" `
+            --output $path
+          if ($LASTEXITCODE -ne 0) { throw 'Flutter SDK download failed' }
+          $expected = '66e36808bef44e7eea605e13cb18e809ff6529d4fbda8bb330a0a1e6603775e8'
+          if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $expected) {
+            throw 'Unexpected Flutter SDK checksum'
+          }
+          tar.exe -xf $path -C $env:RUNNER_TEMP
+          if ($LASTEXITCODE -ne 0) { throw 'Flutter SDK extraction failed' }
+          Remove-Item -LiteralPath $path
+          Join-Path $env:RUNNER_TEMP 'flutter/bin' | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+
+      - name: Restore locked dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Run Flutter tests
+        run: flutter test --no-pub
+
+      - name: Build Linux release
+        if: runner.os == 'Linux'
+        run: flutter build linux --release --no-pub
+
+      - name: Build Windows release
+        if: runner.os == 'Windows'
+        run: flutter build windows --release --no-pub
+
+      - name: Package and launch Linux release
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          mkdir -p release "$RUNNER_TEMP/smoke"
+          archive=release/AIDocuments-$APP_VERSION-linux-x64.tar.gz
+          tar -czf "$archive" -C build/linux/x64/release/bundle .
+          tar -xzf "$archive" -C "$RUNNER_TEMP/smoke"
+          cd "$RUNNER_TEMP/smoke"
+          test -x aidocuments
+          test -s lib/libapp.so
+          test -s lib/libflutter_linux_gtk.so
+          test -s data/icudtl.dat
+          test -d data/flutter_assets
+          dependencies=$(LD_LIBRARY_PATH="$PWD/lib" ldd ./aidocuments lib/*.so)
+          if [[ "$dependencies" == *'not found'* ]]; then
+            printf '%s\n' "$dependencies" >&2
+            exit 1
+          fi
+          LIBGL_ALWAYS_SOFTWARE=1 GDK_BACKEND=x11 xvfb-run -a bash -euo pipefail <<'SMOKE'
+          ./aidocuments > "$RUNNER_TEMP/aidocuments-smoke.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            kill -0 "$pid" 2>/dev/null || break
+            if xdotool search --onlyvisible --name '^AIDocuments$' >/dev/null 2>&1; then
+              echo 'AIDocuments opened its first Flutter window.'
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/aidocuments-smoke.log" >&2
+          echo 'AIDocuments did not open a window' >&2
+          exit 1
+          SMOKE
+
+      - name: Package and launch Windows release
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path release | Out-Null
+          $bundle = (Resolve-Path 'build/windows/x64/runner/Release').Path
+          $archive = Join-Path (Resolve-Path release).Path "AIDocuments-$env:APP_VERSION-windows-x64.zip"
+          [System.IO.Compression.ZipFile]::CreateFromDirectory($bundle, $archive)
+          $smoke = Join-Path $env:RUNNER_TEMP 'smoke'
+          Expand-Archive -LiteralPath $archive -DestinationPath $smoke
+          foreach ($file in 'aidocuments.exe', 'flutter_windows.dll', 'data/app.so', 'data/icudtl.dat') {
+            if ((Get-Item -LiteralPath (Join-Path $smoke $file)).Length -eq 0) {
+              throw "Empty bundle file: $file"
+            }
+          }
+          $exe = Get-Item -LiteralPath (Join-Path $smoke 'aidocuments.exe')
+          $version = $exe.VersionInfo
+          $productVersion = "$($version.ProductMajorPart).$($version.ProductMinorPart).$($version.ProductBuildPart).$($version.ProductPrivatePart)"
+          if ($productVersion -ne "$env:APP_VERSION.$env:APP_BUILD") {
+            throw "Unexpected Windows product version: $productVersion"
+          }
+          $process = Start-Process -FilePath $exe.FullName -WorkingDirectory $smoke -PassThru
+          try {
+            $deadline = (Get-Date).AddSeconds(30)
+            do {
+              Start-Sleep -Milliseconds 500
+              $process.Refresh()
+              if ($process.HasExited) { throw "AIDocuments exited with code $($process.ExitCode)" }
+            } until ($process.MainWindowTitle -eq 'AIDocuments' -or (Get-Date) -ge $deadline)
+            if ($process.MainWindowTitle -ne 'AIDocuments') { throw 'AIDocuments did not open a window' }
+            Write-Output 'AIDocuments opened its first Flutter window.'
+          } finally {
+            Stop-Process -Id $process.Id -ErrorAction SilentlyContinue
+          }
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: AIDocuments-${{ matrix.platform }}-x64
+          path: apps/release/*
+          if-no-files-found: error
+          compression-level: 0
