@@ -25,8 +25,18 @@ jobs:
         include:
           - platform: Linux
             runner: ubuntu-22.04
+            bundle: build/linux/x64/release/bundle
+            pdfium_archive: pdfium-linux-x64.tgz
+            pdfium_sha256: e76e0a37aefb843d56f04657475ce612157021b1ebc53d801f2fbfcc537ccf64
+            pdfium_member: lib/libpdfium.so
+            pdfium_binary: lib/libpdfium.so
           - platform: Windows
             runner: windows-2025
+            bundle: build/windows/x64/runner/Release
+            pdfium_archive: pdfium-win-x64.tgz
+            pdfium_sha256: 2e7af12674ac3716cb0e20369bb9fb269ceadfa2f0b0597097a520e6834175a0
+            pdfium_member: bin/pdfium.dll
+            pdfium_binary: pdfium.dll
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     defaults:
@@ -66,7 +76,7 @@ jobs:
           curl --fail --location --retry 3 --silent --show-error \
             "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/$archive" \
             --output "$RUNNER_TEMP/$archive"
-          printf '%s  %s\n' 7a625ddf6a3370342e36e9a8b81092150f02455457ba81a17286e1ad0fd71462 "$RUNNER_TEMP/$archive" | sha256sum --check
+          printf '%s  %s\n' 7a625ddf6a3370342e36e9a8b81092150f02455457ba81a17286e1ad0fd71462 "$RUNNER_TEMP/$archive" | sha256sum -c -
           tar -xJf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
           rm "$RUNNER_TEMP/$archive"
           printf '%s\n' "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
@@ -104,13 +114,36 @@ jobs:
         if: runner.os == 'Windows'
         run: flutter build windows --release --no-pub
 
+      - name: Include distribution notices
+        shell: bash
+        env:
+          BUNDLE: ${{ matrix.bundle }}
+          PDFIUM_ARCHIVE: ${{ matrix.pdfium_archive }}
+          PDFIUM_SHA256: ${{ matrix.pdfium_sha256 }}
+          PDFIUM_MEMBER: ${{ matrix.pdfium_member }}
+          PDFIUM_BINARY: ${{ matrix.pdfium_binary }}
+        run: |
+          archive=$(mktemp)
+          trap 'rm -f "$archive"' EXIT
+          # Match the native asset fetched by the locked pdfium_dart package.
+          curl --fail --location --retry 3 --silent --show-error \
+            "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F7811/$PDFIUM_ARCHIVE" \
+            --output "$archive"
+          printf '%s  %s\n' "$PDFIUM_SHA256" "$archive" | sha256sum -c -
+          tar -xOzf "$archive" "$PDFIUM_MEMBER" | cmp - "$BUNDLE/$PDFIUM_BINARY"
+          cp ../LICENSE.md "$BUNDLE/"
+          mkdir -p "$BUNDLE/licenses/PDFium"
+          tar -xzf "$archive" -C "$BUNDLE/licenses/PDFium" LICENSE licenses
+
       - name: Package and launch Linux release
         if: runner.os == 'Linux'
         shell: bash
+        env:
+          BUNDLE: ${{ matrix.bundle }}
         run: |
           mkdir -p release "$RUNNER_TEMP/smoke"
           archive=release/AIDocuments-$APP_VERSION-linux-x64.tar.gz
-          tar -czf "$archive" -C build/linux/x64/release/bundle .
+          tar -czf "$archive" -C "$BUNDLE" .
           tar -xzf "$archive" -C "$RUNNER_TEMP/smoke"
           cd "$RUNNER_TEMP/smoke"
           test -x aidocuments
@@ -143,9 +176,11 @@ jobs:
       - name: Package and launch Windows release
         if: runner.os == 'Windows'
         shell: pwsh
+        env:
+          BUNDLE: ${{ matrix.bundle }}
         run: |
           New-Item -ItemType Directory -Path release | Out-Null
-          $bundle = (Resolve-Path 'build/windows/x64/runner/Release').Path
+          $bundle = (Resolve-Path $env:BUNDLE).Path
           $archive = Join-Path (Resolve-Path release).Path "AIDocuments-$env:APP_VERSION-windows-x64.zip"
           [System.IO.Compression.ZipFile]::CreateFromDirectory($bundle, $archive)
           $smoke = Join-Path $env:RUNNER_TEMP 'smoke'
