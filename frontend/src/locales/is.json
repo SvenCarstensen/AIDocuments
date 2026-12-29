@@ -49,10 +49,8 @@
       "passkey": "Skrá inn með aðgangslykli"
     },
     "setup": {
-      "title": "Setja upp AIDocuments",
+      "title": "Fyrsta ræsing AIDocuments",
       "subtitle": "Byrjaðu á að stofna stjórnandaaðganginn. Síðan geturðu bætt við fleiri notendum í stillingunum.",
-      "code": "Uppsetningarkóði",
-      "codeHint": "Birtist í annál þjónsins við ræsingu (Docker: docker compose logs).",
       "adminAccount": "Stjórnandaaðgangur",
       "repeatPassword": "Endurtaka lykilorð",
       "submit": "Stofna aðgang og byrja",

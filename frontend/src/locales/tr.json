@@ -49,10 +49,8 @@
       "passkey": "Geçiş anahtarıyla oturum aç"
     },
     "setup": {
-      "title": "AIDocuments kurulumu",
+      "title": "AIDocuments’ın ilk açılışı",
       "subtitle": "Önce yönetici hesabını oluşturun. Diğer kullanıcıları daha sonra ayarlardan ekleyebilirsiniz.",
-      "code": "Kurulum kodu",
-      "codeHint": "Başlangıçta sunucu günlüğünde gösterilir (Docker: docker compose logs).",
       "adminAccount": "Yönetici hesabı",
       "repeatPassword": "Parolayı tekrarlayın",
       "submit": "Hesabı oluştur ve başla",

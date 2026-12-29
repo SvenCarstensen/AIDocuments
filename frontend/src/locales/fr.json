@@ -50,10 +50,8 @@
       "passkey": "Se connecter avec une clé d’accès"
     },
     "setup": {
-      "title": "Configurer AIDocuments",
+      "title": "Premier lancement d’AIDocuments",
       "subtitle": "Commencez par créer le compte administrateur. Vous pourrez ensuite ajouter d’autres utilisateurs dans les paramètres.",
-      "code": "Code de configuration",
-      "codeHint": "Affiché dans le journal du serveur au démarrage (Docker : docker compose logs).",
       "adminAccount": "Compte administrateur",
       "repeatPassword": "Répéter le mot de passe",
       "submit": "Créer le compte et commencer",

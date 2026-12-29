@@ -48,9 +48,14 @@ class DocumentsScreen extends StatefulWidget {
 }
 
 const _pageSize = 30;
+const _sortPreference = 'documents.sort';
 
 class _DocumentsScreenState extends State<DocumentsScreen> {
+  static Future<void>? _sortWrite;
+
   DocumentQuery _query = DocumentQuery();
+  SortOrder? _sortChoice;
+  bool _preferencesLoaded = false;
   final _search = TextEditingController();
   final _scroll = ScrollController();
   bool _aiMode = true;
@@ -68,6 +73,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
   Facets? _facets;
 
   int _generation = 0;
+  Future<void>? _reloadRequest;
   Timer? _debounce;
   Timer? _poll;
   StreamSubscription<Set<Topic>>? _sub;
@@ -76,13 +82,6 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
   void initState() {
     super.initState();
     _uploadArea = '';
-    SharedPreferences.getInstance().then((prefs) {
-      if (!mounted) return;
-      setState(() {
-        _aiMode = prefs.getString('searchMode') != 'keywords';
-        _grid = (prefs.getString('view') ?? (isDesktop ? 'grid' : 'list')) == 'grid';
-      });
-    });
     _scroll.addListener(() {
       if (_scroll.position.pixels > _scroll.position.maxScrollExtent - 600) _loadMore();
     });
@@ -90,13 +89,34 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
       if (topics.contains(Topic.documents) || topics.contains(Topic.document)) _reload(silent: true);
     });
     _externalQuery.addListener(_onExternal);
-    _reload();
-    _loadFacets();
+    unawaited(_initializePreferences());
     // Solange etwas verarbeitet wird, eng nachfragen; sonst gelegentlich nach neuen Eingängen sehen.
     _poll = Timer.periodic(const Duration(seconds: 5), (tick) {
+      if (_reloadRequest != null) return;
       final working = (session.system?.processing ?? 0) > 0 || _items.any((d) => d.busy);
       if (working || tick.tick % 6 == 0) _reload(silent: true);
     });
+  }
+
+  Future<void> _initializePreferences() async {
+    SharedPreferences? prefs;
+    try {
+      final pendingWrite = _sortWrite;
+      if (pendingWrite != null) await pendingWrite;
+      prefs = await SharedPreferences.getInstance();
+    } catch (_) {
+      debugPrint('Dokumenteinstellungen konnten nicht geladen werden.');
+    }
+    if (!mounted) return;
+    setState(() {
+      _aiMode = prefs?.get('searchMode') != 'keywords';
+      _grid = (prefs?.get('view') ?? (isDesktop ? 'grid' : 'list')) == 'grid';
+      _sortChoice = SortOrder.values.asNameMap()[prefs?.get(_sortPreference)];
+      _query = _withSelectedSort(_query);
+      _preferencesLoaded = true;
+    });
+    unawaited(_reload());
+    unawaited(_loadFacets());
   }
 
   @override
@@ -113,12 +133,48 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
     if (query == null) return;
     _externalQuery.value = null;
     _search.clear();
+    _debounce?.cancel();
     _setQuery(query);
   }
 
-  void _setQuery(DocumentQuery query) {
+  DocumentQuery _withSelectedSort(DocumentQuery query) {
+    final sort = switch (_sortChoice) {
+      null when query.q.isEmpty => SortOrder.date,
+      SortOrder.relevance when query.q.isEmpty => SortOrder.newest,
+      final choice => choice,
+    };
+    return query.copyWith(sort: sort, clearSort: sort == null);
+  }
+
+  void _selectSort(SortOrder order) {
+    _sortChoice = order;
+    _setQuery(_query);
+    // Schnelle Auswahlen in derselben Reihenfolge schreiben, auch wenn die Liste neu geöffnet wird.
+    final write = (_sortWrite ?? Future<void>.value()).then((_) async {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        if (await prefs.setString(_sortPreference, order.name)) return;
+      } catch (_) {}
+      debugPrint('Die Sortierung der Dokumentliste konnte nicht gespeichert werden.');
+    });
+    _sortWrite = write;
+    unawaited(write.whenComplete(() {
+      if (identical(_sortWrite, write)) _sortWrite = null;
+    }));
+  }
+
+  void _setQuery(DocumentQuery nextQuery) {
+    final query = _withSelectedSort(nextQuery);
     _uploadArea = query.area;
-    setState(() => _query = query);
+    setState(() {
+      if (_query.sort != query.sort) {
+        _items.clear();
+        _total = 0;
+        _page = 0;
+        _hasMore = false;
+      }
+      _query = query;
+    });
     _reload();
   }
 
@@ -129,27 +185,54 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
     } catch (_) {}
   }
 
-  /// Lädt die erste Seite neu; [silent] behält die Liste beim Nachladen sichtbar und bis dahin geladene Seiten.
+  /// Lädt die erste Seite neu. Im Hintergrund bleiben die bisherigen Seiten sichtbar und werden neu geladen.
   Future<void> _reload({bool silent = false}) async {
+    if (!_preferencesLoaded) return;
     final generation = ++_generation;
-    if (!silent) {
+    final pageCount = silent && !_loading ? _page + 1 + (_loadingMore ? 1 : 0) : 1;
+    if (!silent || _loadingMore) {
       setState(() {
-        _loading = true;
-        _error = null;
+        _loadingMore = false;
+        if (!silent) {
+          _loading = true;
+          _error = null;
+        }
       });
     }
+
+    final request = _reloadPages(_query, generation, pageCount, silent: silent);
+    _reloadRequest = request;
     try {
-      // Bei einer Hintergrundabfrage so viel neu holen, wie schon geladen war.
-      final size = silent ? (_items.length.clamp(_pageSize, maxPageSize)) : _pageSize;
-      final result = await api.documents(_query, 0, size);
-      if (!mounted || generation != _generation) return;
+      await request;
+    } finally {
+      if (identical(_reloadRequest, request)) _reloadRequest = null;
+    }
+  }
+
+  Future<void> _reloadPages(DocumentQuery query, int generation, int pageCount, {required bool silent}) async {
+    try {
+      // Ganze 30er-Seiten bündeln, damit der nächste Abruf am gleichen Seitenübergang beginnt.
+      final pagesPerBatch = pageCount.clamp(1, maxPageSize ~/ _pageSize);
+      final items = <String, Doc>{};
+      var pagesLoaded = 0;
+      late PageResult<Doc> result;
+      do {
+        final batchPages = pageCount - pagesLoaded >= pagesPerBatch ? pagesPerBatch : 1;
+        result = await api.documents(query, pagesLoaded ~/ batchPages, batchPages * _pageSize);
+        if (!mounted || generation != _generation) return;
+        for (final doc in result.items) {
+          items.putIfAbsent(doc.id, () => doc);
+        }
+        pagesLoaded += batchPages;
+      } while (result.hasMore && pagesLoaded < pageCount);
+
       setState(() {
         _items
           ..clear()
-          ..addAll(result.items);
+          ..addAll(items.values);
         _total = result.total;
-        _page = (result.items.length / _pageSize).ceil() - 1;
-        _hasMore = result.items.length < result.total;
+        _page = pagesLoaded - 1;
+        _hasMore = result.hasMore;
         _loading = false;
         _error = null;
       });
@@ -168,6 +251,9 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
     setState(() => _loadingMore = true);
     final generation = _generation;
     try {
+      final pending = _reloadRequest;
+      if (pending != null) await pending;
+      if (!mounted || generation != _generation || !_hasMore) return;
       final result = await api.documents(_query, _page + 1, _pageSize);
       if (!mounted || generation != _generation) return;
       // Kommen währenddessen neue Dokumente hinzu, verschieben sich die Seiten – jedes nur einmal zeigen.
@@ -179,20 +265,23 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
         _hasMore = result.hasMore;
       });
     } catch (e) {
-      if (mounted) showError(context, e);
+      if (mounted && generation == _generation) showError(context, e);
     } finally {
-      if (mounted) setState(() => _loadingMore = false);
+      if (mounted && generation == _generation) setState(() => _loadingMore = false);
     }
   }
 
   bool get _aiActive => session.aiEnabled && _aiMode;
+
+  void _setSearchText(String text) => _setQuery(_query.copyWith(q: text, clearAi: true));
 
   void _onSearchChanged(String value) {
     setState(() {});
     if (_aiActive) return; // die KI-Suche fragt erst beim Absenden
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 300), () {
-      if (value.trim() != _query.q) _setQuery(_query.copyWith(q: value.trim(), clearAi: true, clearSort: true));
+      final text = value.trim();
+      if (text != _query.q) _setSearchText(text);
     });
   }
 
@@ -200,12 +289,13 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
     final text = value.trim();
     _debounce?.cancel();
     if (!_aiActive || text.isEmpty) {
-      _setQuery(_query.copyWith(q: text, clearAi: true, clearSort: true));
+      _setSearchText(text);
       return;
     }
     setState(() => _asking = true);
     try {
       final result = await api.askSearch(text);
+      if (!mounted) return;
       _setQuery(DocumentQuery(
         q: result.text,
         category: result.category ?? '',
@@ -216,7 +306,8 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
         aiQuestion: result.question,
       ));
     } catch (e) {
-      if (mounted) showMessage(context, '${errorMessage(e)} ${t('shell.search.askFailed')}', error: true);
+      if (!mounted) return;
+      showMessage(context, '${errorMessage(e)} ${t('shell.search.askFailed')}', error: true);
       _setQuery(DocumentQuery(q: text));
     } finally {
       if (mounted) setState(() => _asking = false);
@@ -225,11 +316,12 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
 
   Future<void> _toggleMode() async {
     final next = !_aiMode;
+    _debounce?.cancel();
     setState(() {
       _aiMode = next;
       _search.clear();
     });
-    if (_query.q.isNotEmpty || _query.aiQuestion != null) _setQuery(_query.copyWith(q: '', clearAi: true, clearSort: true));
+    if (_query.q.isNotEmpty || _query.aiQuestion != null) _setSearchText('');
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('searchMode', next ? 'ai' : 'keywords');
   }
@@ -376,8 +468,9 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
                       tooltip: t('shell.search.clear'),
                       icon: const Icon(Icons.close),
                       onPressed: () {
+                        _debounce?.cancel();
                         _search.clear();
-                        _setQuery(_query.copyWith(q: '', clearAi: true, clearSort: true));
+                        _setSearchText('');
                       },
                     ),
             ),
@@ -450,10 +543,11 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
               child: const Icon(Icons.tune),
             ),
           ),
-        PopupMenuButton<String>(
+        PopupMenuButton<SortOrder>(
           tooltip: t('documents.sort.label'),
           icon: const Icon(Icons.sort),
-          onSelected: (value) => _setQuery(_query.copyWith(sort: SortOrder.values.byName(value))),
+          enabled: _preferencesLoaded,
+          onSelected: _selectSort,
           itemBuilder: (_) => [
             if (searching) _sortItem(SortOrder.relevance, t('documents.sort.relevance')),
             _sortItem(SortOrder.newest, t('documents.sort.newest')),
@@ -490,8 +584,8 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
     );
   }
 
-  PopupMenuItem<String> _sortItem(SortOrder order, String label) => PopupMenuItem(
-        value: order.name,
+  PopupMenuItem<SortOrder> _sortItem(SortOrder order, String label) => PopupMenuItem(
+        value: order,
         child: Row(children: [
           SizedBox(width: 28, child: _query.sort == order ? const Icon(Icons.check, size: 18) : null),
           Text(label),
@@ -567,7 +661,14 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
               childAspectRatio: 0.66,
             ),
             delegate: SliverChildBuilderDelegate(
-              (context, index) => _DocumentCard(doc: _items[index], onTap: () => _open(_items[index])),
+              (context, index) {
+                final doc = _items[index];
+                return _DocumentCard(
+                  doc: doc,
+                  metadata: metaLine(doc, sort: _query.sort),
+                  onTap: () => _open(doc),
+                );
+              },
               childCount: _items.length,
             ),
           ),
@@ -578,12 +679,16 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
       SliverList.separated(
         itemCount: _items.length,
         separatorBuilder: (_, _) => const Divider(height: 1, indent: 84),
-        itemBuilder: (context, index) => _DocumentRow(
-          doc: _items[index],
-          activeTags: _query.tags,
-          onTap: () => _open(_items[index]),
-          onTag: _toggleTag,
-        ),
+        itemBuilder: (context, index) {
+          final doc = _items[index];
+          return _DocumentRow(
+            doc: doc,
+            metadata: metaLine(doc, sort: _query.sort),
+            activeTags: _query.tags,
+            onTap: () => _open(doc),
+            onTag: _toggleTag,
+          );
+        },
       ),
     ];
   }
@@ -600,8 +705,15 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
 }
 
 class _DocumentRow extends StatelessWidget {
-  const _DocumentRow({required this.doc, required this.activeTags, required this.onTap, required this.onTag});
+  const _DocumentRow({
+    required this.doc,
+    required this.metadata,
+    required this.activeTags,
+    required this.onTap,
+    required this.onTag,
+  });
   final Doc doc;
+  final String metadata;
   final List<String> activeTags;
   final VoidCallback onTap;
   final ValueChanged<String> onTag;
@@ -634,7 +746,7 @@ class _DocumentRow extends StatelessWidget {
               Wrap(spacing: 6, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 if (doc.category != null) Pill(documentTypeLabel(doc.category!)),
                 StatusPill(doc),
-                Text(metaLine(doc), style: muted),
+                if (metadata.isNotEmpty) Text(metadata, style: muted),
               ]),
               if (doc.snippet != null || doc.summary != null) ...[
                 const SizedBox(height: 4),
@@ -657,8 +769,9 @@ class _DocumentRow extends StatelessWidget {
 }
 
 class _DocumentCard extends StatelessWidget {
-  const _DocumentCard({required this.doc, required this.onTap});
+  const _DocumentCard({required this.doc, required this.metadata, required this.onTap});
   final Doc doc;
+  final String metadata;
   final VoidCallback onTap;
 
   @override
@@ -687,11 +800,13 @@ class _DocumentCard extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(doc.title,
                     maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
-                const SizedBox(height: 2),
-                Text(metaLine(doc),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
+                if (metadata.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(metadata,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
+                ],
               ]),
             ),
           ]),

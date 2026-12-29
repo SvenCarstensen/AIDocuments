@@ -40,7 +40,7 @@ export default async function setup() {
     await new Promise((done) => mock.close(done))
   }
   try {
-    writeShotState(await seed(instance.base, instance.setupCode))
+    writeShotState(await seed(instance.base))
   } catch (error) {
     await stopAll()
     throw error
@@ -51,11 +51,11 @@ export default async function setup() {
   }
 }
 
-async function seed(base: string, setupCode: string): Promise<ShotState> {
+async function seed(base: string): Promise<ShotState> {
   const username = 'alex'
   const password = `Shots-${Math.random().toString(36).slice(2)}-${Date.now().toString(36)}`
   const admin = new Client(base, 'en-GB')
-  await admin.call('POST', '/api/auth/setup', { username, password, setupCode })
+  await admin.call('POST', '/api/auth/setup', { username, password })
   const { secret } = await admin.call<{ secret: string }>('POST', '/api/auth/two-factor/setup')
   const totpStep = Math.floor(Date.now() / 30_000)
   await admin.call('POST', '/api/auth/two-factor/enable', { password, code: totpAt(secret, totpStep) })

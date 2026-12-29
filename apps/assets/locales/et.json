@@ -49,10 +49,8 @@
       "passkey": "Logi sisse pääsuvõtmega"
     },
     "setup": {
-      "title": "AIDocumentsi seadistamine",
+      "title": "AIDocumentsi esmakordne käivitamine",
       "subtitle": "Loo esmalt administraatorikonto. Teisi kasutajaid saad hiljem lisada seadetes.",
-      "code": "Seadistuskood",
-      "codeHint": "Kuvatakse käivitamisel serveri logis (Docker: docker compose logs).",
       "adminAccount": "Administraatorikonto",
       "repeatPassword": "Korda parooli",
       "submit": "Loo konto ja alusta",

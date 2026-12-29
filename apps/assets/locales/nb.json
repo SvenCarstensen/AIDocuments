@@ -49,10 +49,8 @@
       "passkey": "Logg inn med passnøkkel"
     },
     "setup": {
-      "title": "Sett opp AIDocuments",
+      "title": "Første gang du åpner AIDocuments",
       "subtitle": "Start med å opprette administratorkontoen. Etterpå kan du legge til flere brukere i innstillingene.",
-      "code": "Oppsettskode",
-      "codeHint": "Vises i serverloggen ved oppstart (Docker: docker compose logs).",
       "adminAccount": "Administratorkonto",
       "repeatPassword": "Gjenta passord",
       "submit": "Opprett konto og kom i gang",

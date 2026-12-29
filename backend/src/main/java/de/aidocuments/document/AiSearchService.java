@@ -37,7 +37,7 @@ public class AiSearchService {
 
     private static final String SYSTEM_PROMPT = """
             Du übersetzt Suchanfragen in natürlicher Sprache in die Filter einer Dokumentenverwaltung. Die \
-            Dokumentenverwaltung sucht danach selbst; du lieferst nur die Filter, über das Werkzeug suche_ausfuehren.
+            Dokumentenverwaltung sucht danach selbst. Gib ausschließlich die Filter für die Suche zurück.
 
             - category: genau eine der genannten Dokumentarten, wenn die Frage eine Art von Dokument meint \
             („Rechnungen“ → Rechnung), sonst leer.
@@ -69,7 +69,7 @@ public class AiSearchService {
                 + "\nAbsender: " + String.join("; ", correspondents)
                 + "\nSchlagworte: " + String.join(", ", tags);
         String json = ai.callTool(SYSTEM_PROMPT.formatted(LocalDate.now()), user, TOOL,
-                "Führt die Suche in der Dokumentenverwaltung mit diesen Filtern aus.", schema(), 6000);
+                "Liefert die Filter für die Suche in der Dokumentenverwaltung.", schema(), 6000);
         JsonNode node;
         try {
             int start = json.indexOf('{');

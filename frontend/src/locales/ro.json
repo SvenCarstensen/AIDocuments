@@ -50,10 +50,8 @@
       "passkey": "Autentificare cu o cheie de acces"
     },
     "setup": {
-      "title": "Configurați AIDocuments",
+      "title": "Prima pornire a aplicației AIDocuments",
       "subtitle": "Începeți prin a crea contul de administrator. Ulterior puteți adăuga alți utilizatori din setări.",
-      "code": "Cod de configurare",
-      "codeHint": "Apare în jurnalul serverului la pornire (Docker: docker compose logs).",
       "adminAccount": "Cont de administrator",
       "repeatPassword": "Repetați parola",
       "submit": "Creați contul și începeți",

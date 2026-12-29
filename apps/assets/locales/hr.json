@@ -50,10 +50,8 @@
       "passkey": "Prijava pristupnim ključem"
     },
     "setup": {
-      "title": "Postavljanje aplikacije AIDocuments",
+      "title": "Prvo pokretanje aplikacije AIDocuments",
       "subtitle": "Počnite izradom administratorskog računa. Dodatne korisnike možete kasnije dodati u postavkama.",
-      "code": "Kod za postavljanje",
-      "codeHint": "Prikazuje se u zapisniku poslužitelja pri pokretanju (Docker: docker compose logs).",
       "adminAccount": "Administratorski račun",
       "repeatPassword": "Ponovite lozinku",
       "submit": "Izradi račun i započni",

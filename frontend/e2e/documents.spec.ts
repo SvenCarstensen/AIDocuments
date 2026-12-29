@@ -8,6 +8,94 @@ const isoInMonths = (months: number) => {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-01`
 }
 
+test('Dokumentliste zeigt Hinzufüge- oder Dokumentdatum nach Sortierung in Kacheln und Zeilen', async ({ page, state }) => {
+  const dateFormat = new Intl.DateTimeFormat('de-DE', {
+    day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Berlin',
+  })
+  const [contractUploadDate, undatedUploadDate] = await Promise.all(
+    [state.documents.contract, state.documents.readOnly].map(async (id) => {
+      const response = await page.request.get(`/api/documents/${id}`)
+      expect(response.ok()).toBe(true)
+      const { createdAt } = await response.json()
+      return dateFormat.format(new Date(createdAt))
+    }),
+  )
+
+  await page.goto('/documents')
+  const sort = page.getByLabel(t('documents.sort.label'))
+  const articles = page.getByRole('article')
+  const titles = articles.getByRole('heading', { level: 3 })
+  const contract = articles.filter({ has: page.getByRole('heading', { name: 'Stromvertrag', exact: true }) })
+  await expect(sort).toHaveValue('date')
+  for (const view of ['grid', 'list']) {
+    await page.getByRole('button', { name: t(`documents.view.${view}`) }).click()
+    await expect(titles).toHaveText(['Stromvertrag', 'Dreiseiter', 'Leseprobe'])
+    await expect(page.getByText('04.03.2025', { exact: true })).toBeVisible()
+    await expect(page.getByText('10.09.1965', { exact: true })).toBeVisible()
+    await expect(page.getByText('Lesearchiv', { exact: true })).toBeVisible()
+    await expect(contract.getByText(contractUploadDate, { exact: true })).toHaveCount(0)
+    await expect(page.getByText(`Lesearchiv · ${undatedUploadDate}`, { exact: true })).toHaveCount(0)
+  }
+
+  await sort.selectOption({ label: t('documents.sort.newest') })
+  for (const view of ['grid', 'list']) {
+    await page.getByRole('button', { name: t(`documents.view.${view}`) }).click()
+    await expect(titles).toHaveText(['Leseprobe', 'Dreiseiter', 'Stromvertrag'])
+    await expect(contract.getByText(contractUploadDate, { exact: true })).toBeVisible()
+    await expect(contract.getByText('04.03.2025', { exact: true })).toHaveCount(0)
+    await expect(page.getByText(`Lesearchiv · ${undatedUploadDate}`, { exact: true })).toBeVisible()
+  }
+})
+
+test('Ohne Sortierwahl gelten Dokumentdatum und Relevanz je nach Suchbegriff', async ({ page }) => {
+  await page.goto('/documents')
+  const sort = page.getByLabel(t('documents.sort.label'))
+  const search = page.getByLabel(t('shell.search.label'))
+  await expect(sort).toHaveValue('date')
+
+  const relevanceRequest = page.waitForRequest((request) => {
+    const url = new URL(request.url())
+    return url.pathname === '/api/documents' && url.searchParams.get('sort') === 'relevance'
+  })
+  await search.fill('Stromvertrag')
+  expect(new URL((await relevanceRequest).url()).searchParams.get('q')).toBe('Stromvertrag')
+  await expect(sort).toHaveValue('relevance')
+
+  await search.clear()
+  await expect(sort).toHaveValue('date')
+  await page.goto('/documents?q=Stromvertrag&sort=unbekannt')
+  await expect(sort).toHaveValue('relevance')
+})
+
+test('Sortierwahl bleibt gespeichert und eine URL-Sortierung gilt für ihren Verlaufseintrag', async ({ page }) => {
+  await page.goto('/documents?q=Stromvertrag&sort=date&tag=Test')
+  const sort = page.getByLabel(t('documents.sort.label'))
+  await expect(sort).toHaveValue('date')
+  await page.getByRole('button', { name: t('documents.filters.removeAll') }).click()
+  await expect(page).toHaveURL(/\?q=Stromvertrag&sort=date$/)
+  await expect(sort).toHaveValue('date')
+
+  await sort.selectOption('newest')
+  await expect(page).toHaveURL(/\?q=Stromvertrag&sort=newest$/)
+  await page.goBack()
+  await expect(sort).toHaveValue('date')
+  await page.goForward()
+  await expect(sort).toHaveValue('newest')
+
+  await page.goto('/documents?q=Stromvertrag&sort=relevance')
+  await expect(sort).toHaveValue('relevance')
+  await page.goto('/documents')
+  await expect(sort).toHaveValue('newest')
+  await page.goto('/documents?q=Stromvertrag')
+  await expect(sort).toHaveValue('newest')
+
+  await sort.selectOption('relevance')
+  await page.goto('/documents')
+  await expect(sort).toHaveValue('newest')
+  await page.goto('/documents?q=Stromvertrag')
+  await expect(sort).toHaveValue('relevance')
+})
+
 test.describe('Dokumentansicht als Admin', () => {
   test('Vertrag erfassen: Kündigungsfrist steht in der Karte und in der Wiedervorlage', async ({ page, state }) => {
     await page.goto(`/documents/${state.documents.contract}`)

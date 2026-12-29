@@ -336,9 +336,15 @@ class Snippet extends StatelessWidget {
   }
 }
 
-/// "Stadtwerke · 28.02.2025" – was davon bekannt ist; sonst das Eingangsdatum.
-String metaLine(Doc doc) =>
-    [doc.correspondent, formatDate(doc.documentDate ?? doc.createdAt)].where((s) => s != null && s.isNotEmpty).join(' · ');
+/// "Stadtwerke · 28.02.2025" – was davon bekannt ist.
+String metaLine(Doc doc, {required SortOrder sort}) {
+  final date = switch (sort) {
+    SortOrder.newest => doc.createdAt,
+    SortOrder.date => doc.documentDate,
+    SortOrder.relevance => doc.documentDate ?? doc.createdAt,
+  };
+  return [doc.correspondent, formatDate(date)].where((s) => s != null && s.isNotEmpty).join(' · ');
+}
 
 IconData sourceIcon(DocumentSource source) => switch (source) {
       DocumentSource.MAIL => Icons.mail_outline,

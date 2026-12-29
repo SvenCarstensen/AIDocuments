@@ -51,10 +51,12 @@ class Api {
 
   /// Richtet die Verbindung zu einem Server ein; die Cookies (Sitzung) bleiben je Server erhalten.
   Future<void> configure(String url) async {
-    _base = Uri.parse(url.endsWith('/') ? url : '$url/');
+    final base = _serverBase(url);
     final dir = await getApplicationSupportDirectory();
-    final key = _base!.authority.replaceAll(RegExp(r'[^A-Za-z0-9]'), '_');
-    _jar = PersistCookieJar(storage: FileStorage('${dir.path}/cookies/$key/'));
+    final key = base.authority.replaceAll(RegExp(r'[^A-Za-z0-9]'), '_');
+    final jar = PersistCookieJar(storage: FileStorage('${dir.path}/cookies/$key/'));
+    _base = base;
+    _jar = jar;
     _dio = Dio(BaseOptions(
       baseUrl: baseUrl,
       connectTimeout: const Duration(seconds: 15),
@@ -64,10 +66,56 @@ class Api {
       listFormat: ListFormat.multi,
       followRedirects: false,
     ));
-    _dio.interceptors.add(CookieManager(_jar!));
+    _dio.interceptors.add(CookieManager(jar));
   }
 
+  static Uri _serverBase(String url) => Uri.parse(url.endsWith('/') ? url : '$url/');
+
   Future<void> clearCookies() async => _jar?.deleteAll();
+
+  /// URL und Cookies für die Admin-Einstellungen des ausgewählten Servers.
+  Future<({Uri url, List<Map<String, Object>> cookies})?> adminSettingsPage(String serverUrl) async {
+    final base = _base;
+    final jar = _jar;
+    if (base == null || jar == null || base != _serverBase(serverUrl)) return null;
+    if ((base.scheme != 'https' && base.scheme != 'http') ||
+        base.host.isEmpty ||
+        base.authority.contains('@') ||
+        base.hasQuery ||
+        base.hasFragment) {
+      return null;
+    }
+
+    final url = base.resolve('settings/mailboxes');
+    final cookies = <Map<String, Object>>[];
+    final included = <(String, String)>{};
+    for (final cookie in await jar.loadForRequest(url)) {
+      if (cookie.name != 'JSESSIONID' && cookie.name != 'XSRF-TOKEN') continue;
+      final path = cookie.path;
+      if (path == null || !path.startsWith('/') || cookie.value.isEmpty) continue;
+      final pathPrefix = path.endsWith('/') ? path : '$path/';
+      if (url.path != path && !url.path.startsWith(pathPrefix)) continue;
+      // CookieJar 4.x prüft Secure und Ablauf nicht gemeinsam. Für WebKit müssen beide Prüfungen gelten.
+      if (cookie.secure && url.scheme != 'https') continue;
+      final domain = cookie.domain;
+      final stored = domain == null
+          ? jar.hostCookies[url.host]
+          : jar.domainCookies[domain.startsWith('.') ? domain.substring(1) : domain];
+      // Nach einem Neustart enthält die Pfad-Map des CookieJar JSON-deserialisierte Maps.
+      final storedCookie = stored?.cast<String, Map<String, dynamic>>()[path]?[cookie.name];
+      if (storedCookie is! SerializableCookie || storedCookie.isExpired()) continue;
+      if (!included.add((cookie.name, path))) continue;
+      cookies.add({
+        'name': cookie.name,
+        'value': cookie.value,
+        'path': path,
+        'secure': cookie.secure,
+        'httpOnly': cookie.httpOnly,
+      });
+    }
+    if (!identical(jar, _jar)) return null;
+    return (url: url, cookies: cookies);
+  }
 
   Future<String?> _csrfToken() async {
     final cookies = await _jar!.loadForRequest(_base!);

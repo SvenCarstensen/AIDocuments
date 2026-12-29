@@ -49,10 +49,8 @@
       "passkey": "Mit Passkey anmelden"
     },
     "setup": {
-      "title": "AIDocuments einrichten",
-      "subtitle": "Lege zuerst das Administratorkonto an. Weitere Benutzer kannst du danach in den Einstellungen hinzufügen.",
-      "code": "Einrichtungscode",
-      "codeHint": "Steht beim Start im Protokoll des Servers (Docker: docker compose logs).",
+      "title": "Erster Start von AIDocuments",
+      "subtitle": "Lege das erste Administratorkonto an. Weitere Benutzer kannst du danach unter Einstellungen → Benutzer anlegen.",
       "adminAccount": "Administratorkonto",
       "repeatPassword": "Passwort wiederholen",
       "submit": "Konto anlegen und starten",

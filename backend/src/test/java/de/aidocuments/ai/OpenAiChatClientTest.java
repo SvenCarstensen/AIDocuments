@@ -10,6 +10,8 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -134,6 +136,38 @@ class OpenAiChatClientTest {
                     assertThat(e.status()).isEqualTo(500);
                     assertThat(e.getMessage().length()).isLessThanOrEqualTo(OpenAiChatClient.MAX_ERROR_BYTES);
                 });
+    }
+
+    @Test
+    void appliesDeadlineWhileReadingCompletionBody() {
+        CountDownLatch bodyStarted = new CountDownLatch(1);
+        CountDownLatch releaseBody = new CountDownLatch(1);
+        server.createContext("/v1/chat/completions", exchange -> {
+            try (exchange) {
+                exchange.getRequestBody().readAllBytes();
+                byte[] bytes = "{\"choices\":[]}".getBytes(StandardCharsets.UTF_8);
+                exchange.sendResponseHeaders(200, bytes.length);
+                exchange.getResponseBody().write(bytes, 0, 1);
+                exchange.getResponseBody().flush();
+                bodyStarted.countDown();
+                if (!releaseBody.await(5, TimeUnit.SECONDS)) {
+                    exchange.getResponseBody().write(bytes, 1, bytes.length - 1);
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        });
+
+        try {
+            assertThatThrownBy(() -> new OpenAiChatClient(baseUrl, "").completeStructured("m", "s",
+                    List.of(OpenAiChatClient.Part.text("a")), "t", "d", AiAnalysisService.resultSchema(),
+                    1024, "max_completion_tokens", Duration.ofSeconds(1)))
+                    .isInstanceOfSatisfying(OpenAiChatClient.ConnectionException.class,
+                            error -> assertThat(error.timeout()).isTrue());
+            assertThat(bodyStarted.getCount()).isZero();
+        } finally {
+            releaseBody.countDown();
+        }
     }
 
     @Test

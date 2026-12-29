@@ -51,10 +51,8 @@
       "passkey": "Prijava s ključem za dostop"
     },
     "setup": {
-      "title": "Nastavitev AIDocuments",
+      "title": "Prvi zagon aplikacije AIDocuments",
       "subtitle": "Začnite z ustvarjanjem skrbniškega računa. Dodatne uporabnike lahko pozneje dodate v nastavitvah.",
-      "code": "Koda za nastavitev",
-      "codeHint": "Izpiše se v dnevniku strežnika ob zagonu (Docker: docker compose logs).",
       "adminAccount": "Skrbniški račun",
       "repeatPassword": "Ponovite geslo",
       "submit": "Ustvari račun in začni",

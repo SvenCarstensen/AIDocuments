@@ -59,6 +59,15 @@ class BuiltinOcrServiceTest {
     }
 
     @Test
+    void transcribesTheFirstPageHeaderAsOneTextBlock() throws Exception {
+        BuiltinOcrService service = service(fakeTesseract("deu", "echo 'Rechnungsdatum: 17.03.24'"), "deu", 5);
+
+        assertThat(service.transcribeFirstPageHeader(scan(3, null))).isEqualTo("Rechnungsdatum: 17.03.24");
+        assertThat(Files.readAllLines(tmp.resolve("aufrufe.txt")))
+                .containsExactly("stdin stdout -l deu --dpi 300 --psm 6");
+    }
+
+    @Test
     void usesOnlyInstalledLanguagesAndIsOffWithoutAny() throws Exception {
         Path tesseract = fakeTesseract("eng osd", "echo Text");
         BuiltinOcrService service = service(tesseract, "deu+eng", 5);

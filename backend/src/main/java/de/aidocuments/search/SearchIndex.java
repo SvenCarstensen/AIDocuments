@@ -111,8 +111,9 @@ public class SearchIndex {
     /**
      * Aufbau der Index-Einträge. Wird er geändert (neues Feld), erhöhen – beim Start wird der Index dann neu aufgebaut.
      * 2: Bereich (area_k)
+     * 3: Sortierfeld für das Dokumentdatum ohne Ersatzwert aus dem Eingangstag
      */
-    static final int FORMAT = 2;
+    static final int FORMAT = 3;
     private static final String FORMAT_FILE = "aidocuments-format";
     private static final String P_DOC_DATE = "docdate_p";
     private static final String S_DOC_DATE = "docdate_s";
@@ -296,7 +297,7 @@ public class SearchIndex {
                     case NEWEST -> searcher.search(query, needed,
                             new Sort(new SortField(S_CREATED, SortField.Type.LONG, true)));
                     case DOCUMENT_DATE -> searcher.search(query, needed, new Sort(
-                            new SortField(S_DOC_DATE, SortField.Type.LONG, true),
+                            new SortField(S_DOC_DATE, SortField.Type.LONG, true, Long.MIN_VALUE),
                             new SortField(S_CREATED, SortField.Type.LONG, true)));
                 };
                 ScoreDoc[] scoreDocs = top.scoreDocs;
@@ -457,11 +458,14 @@ public class SearchIndex {
         doc.getTags().forEach(tag -> addKeyword(lucene, K_TAG, tag));
 
         long created = doc.getCreatedAt().toEpochMilli();
-        LocalDate effectiveDate = doc.getDocumentDate() != null
-                ? doc.getDocumentDate()
+        LocalDate documentDate = doc.getDocumentDate();
+        // Der Datumsfilter erfasst bei undatierten Dokumenten den Eingangstag.
+        LocalDate filterDate = documentDate != null ? documentDate
                 : doc.getCreatedAt().atZone(ZoneId.systemDefault()).toLocalDate();
-        lucene.add(new LongPoint(P_DOC_DATE, effectiveDate.toEpochDay()));
-        lucene.add(new NumericDocValuesField(S_DOC_DATE, effectiveDate.toEpochDay()));
+        lucene.add(new LongPoint(P_DOC_DATE, filterDate.toEpochDay()));
+        if (documentDate != null) {
+            lucene.add(new NumericDocValuesField(S_DOC_DATE, documentDate.toEpochDay()));
+        }
         lucene.add(new NumericDocValuesField(S_CREATED, created));
         return lucene;
     }

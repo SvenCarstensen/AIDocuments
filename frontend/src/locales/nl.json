@@ -49,10 +49,8 @@
       "passkey": "Inloggen met een toegangssleutel"
     },
     "setup": {
-      "title": "AIDocuments instellen",
+      "title": "AIDocuments voor het eerst openen",
       "subtitle": "Maak eerst het beheerdersaccount aan. Daarna kun je in de instellingen meer gebruikers toevoegen.",
-      "code": "Installatiecode",
-      "codeHint": "Staat bij het starten in het serverlogboek (Docker: docker compose logs).",
       "adminAccount": "Beheerdersaccount",
       "repeatPassword": "Wachtwoord herhalen",
       "submit": "Account aanmaken en beginnen",

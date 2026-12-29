@@ -46,6 +46,11 @@ public class AppUserRepository {
         return jdbc.sql("SELECT COUNT(*) FROM users").query(Long.class).single();
     }
 
+    /** Erste Anweisung der Setup-Transaktion: Schreibsperre in SQLite bzw. Zeilensperre in MariaDB. */
+    void lockInitialSetup() {
+        jdbc.sql("UPDATE initial_setup_lock SET id = id WHERE id = 1").update();
+    }
+
     public long countByRoleAndEnabled(Role role, boolean enabled) {
         return jdbc.sql("SELECT COUNT(*) FROM users WHERE role = ? AND enabled = ?").param(role.name()).param(enabled)
                 .query(Long.class).single();

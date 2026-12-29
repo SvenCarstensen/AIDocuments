@@ -156,13 +156,15 @@ function SearchBox() {
   }, [urlQuery])
 
   function apply(value: string, replace: boolean) {
-    const next = new URLSearchParams(onList ? params : undefined)
+    // Während der Tippverzögerung kann sich die Sortierung oder ein Filter geändert haben.
+    const onCurrentList = window.location.pathname === '/documents'
+    const next = new URLSearchParams(onCurrentList ? window.location.search : undefined)
     const trimmed = value.trim()
     if (trimmed) next.set('q', trimmed)
     else next.delete('q')
     next.delete('ai')
     lastPushed.current = trimmed
-    navigate({ pathname: '/documents', search: next.toString() }, { replace: replace && onList })
+    navigate({ pathname: '/documents', search: next.toString() }, { replace: replace && onCurrentList })
   }
 
   const ask = useMutation({

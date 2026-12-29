@@ -722,8 +722,8 @@ export const MAX_PAGE_SIZE = 100
 
 export const api = {
   authStatus: () => request<AuthStatus>('/api/auth/status'),
-  setup: (username: string, password: string, setupCode: string, usage: LicenseUsage, licenseCode: string) =>
-    request<User>('/api/auth/setup', json('POST', { username, password, setupCode, usage, licenseCode })),
+  setup: (username: string, password: string, usage: LicenseUsage, licenseCode: string) =>
+    request<User>('/api/auth/setup', json('POST', { username, password, usage, licenseCode })),
   login: (username: string, password: string) =>
     request<LoginResult>('/api/auth/login', json('POST', { username, password })),
   passkeyLoginOptions: () => request<RequestOptionsJson>('/api/auth/passkey/options', { method: 'POST' }),

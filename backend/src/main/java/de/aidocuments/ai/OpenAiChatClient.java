@@ -4,23 +4,29 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.HttpTimeoutException;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Flow;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 /**
  * Schlanker Client für die OpenAI-Schnittstelle (Chat Completions) – gesprochen von OpenAI, Moonshot,
- * LM Studio und vielen selbst betriebenen Servern. Bewusst ohne weiteres SDK: Gebraucht werden genau
- * zwei Aufrufe, und die Server unterscheiden sich in Details, die sich hier an einer Stelle abfangen lassen.
+ * LM Studio und vielen selbst betriebenen Servern. Unterschiede zwischen den Servern werden hier abgefangen.
  */
 final class OpenAiChatClient {
 
@@ -37,15 +43,15 @@ final class OpenAiChatClient {
     }
 
     /**
-     * Antwort des Modells: die Argumente des Werkzeugaufrufs (JSON) und/oder freier Text.
+     * Antwort des Modells: die Argumente des Werkzeugaufrufs (JSON) und/oder Nachrichteninhalt.
      *
      * @param truncated        der Server hat die Antwort am Token-Limit abgeschnitten
      * @param completionTokens erzeugte Token laut Server, {@code -1} ohne Angabe. Bei Modellen, die vor dem
      *                         Antworten „nachdenken“, zählt das Nachdenken mit – und gegen das Limit.
      * @param reasoningChars   Länge des mitgelieferten Nachdenkens in Zeichen (0, wenn der Server keines liefert)
      */
-    record Reply(String toolArguments, String text, boolean truncated, String refusal, long completionTokens,
-                 int reasoningChars) {
+    record Reply(String toolArguments, String text, boolean truncated, String refusal, boolean contentFiltered,
+                 long completionTokens, int reasoningChars) {
     }
 
     /** Der Server hat mit einem Fehlerstatus geantwortet. */
@@ -133,42 +139,69 @@ final class OpenAiChatClient {
      */
     Reply complete(String model, String system, List<Part> userParts, String toolName, String toolDescription,
                    Map<String, Object> toolSchema, long maxTokens, String tokenLimitField, Duration timeout) {
-        ObjectNode request = JSON.createObjectNode();
-        request.put("model", model);
-        request.put(tokenLimitField, maxTokens);
-
-        ArrayNode messages = request.putArray("messages");
-        messages.addObject().put("role", "system").put("content", system);
-        addUserMessage(messages, userParts);
-
+        ObjectNode request = multipartRequest(model, system, userParts, maxTokens, tokenLimitField);
         ObjectNode function = request.putArray("tools").addObject().put("type", "function").putObject("function");
         function.put("name", toolName);
         function.put("description", toolDescription);
         function.set("parameters", JSON.valueToTree(toolSchema));
         request.put("tool_choice", "auto");
+        return replyOf(postCompletion(request, timeout), toolName);
+    }
 
-        JsonNode body = send(HttpRequest.newBuilder(URI.create(baseUrl + "/chat/completions"))
+    /** Das Modell antwortet mit JSON nach dem Schema im Nachrichteninhalt. */
+    Reply completeStructured(String model, String system, List<Part> userParts, String schemaName,
+                             String schemaDescription, Map<String, Object> schema, long maxTokens,
+                             String tokenLimitField, Duration timeout) {
+        ObjectNode request = multipartRequest(model, system, userParts, maxTokens, tokenLimitField);
+        ObjectNode format = request.putObject("response_format").put("type", "json_schema").putObject("json_schema");
+        format.put("name", schemaName);
+        format.put("description", schemaDescription);
+        format.put("strict", true);
+        format.set("schema", JSON.valueToTree(schema));
+        return replyOf(postCompletion(request, timeout), null);
+    }
+
+    private static ObjectNode multipartRequest(String model, String system, List<Part> userParts, long maxTokens,
+                                               String tokenLimitField) {
+        ObjectNode request = JSON.createObjectNode();
+        request.put("model", model);
+        request.put(tokenLimitField, maxTokens);
+        ArrayNode messages = request.putArray("messages");
+        messages.addObject().put("role", "system").put("content", system);
+        addUserMessage(messages, userParts);
+        return request;
+    }
+
+    private JsonNode postCompletion(ObjectNode request, Duration timeout) {
+        return send(HttpRequest.newBuilder(URI.create(baseUrl + "/chat/completions"))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(request.toString(), StandardCharsets.UTF_8)), timeout);
+    }
 
+    private static Reply replyOf(JsonNode body, String toolName) {
         JsonNode choice = body.path("choices").path(0);
         JsonNode message = choice.path("message");
-        String arguments = null;
+        String finishReason = choice.path("finish_reason").asText();
+        return new Reply(
+                toolName == null ? null : toolArgumentsOf(message, toolName),
+                textOf(message.path("content")),
+                "length".equals(finishReason),
+                message.hasNonNull("refusal") ? message.get("refusal").asText() : null,
+                "content_filter".equals(finishReason),
+                body.path("usage").path("completion_tokens").asLong(-1),
+                reasoningOf(message).length());
+    }
+
+    private static String toolArgumentsOf(JsonNode message, String toolName) {
         for (JsonNode call : message.path("tool_calls")) {
             JsonNode fn = call.path("function");
             if (toolName.equals(fn.path("name").asText()) && fn.hasNonNull("arguments")) {
                 // laut Schnittstelle ein JSON-Text; manche Server liefern gleich das Objekt
-                arguments = fn.get("arguments").isTextual() ? fn.get("arguments").asText() : fn.get("arguments").toString();
-                break;
+                JsonNode arguments = fn.get("arguments");
+                return arguments.isTextual() ? arguments.asText() : arguments.toString();
             }
         }
-        return new Reply(
-                arguments,
-                textOf(message.path("content")),
-                "length".equals(choice.path("finish_reason").asText()),
-                message.hasNonNull("refusal") ? message.get("refusal").asText() : null,
-                body.path("usage").path("completion_tokens").asLong(-1),
-                reasoningOf(message).length());
+        return null;
     }
 
     /** Das Nachdenken heißt je nach Server "reasoning_content" (llama.cpp, vLLM, DeepSeek) oder "reasoning". */
@@ -194,16 +227,7 @@ final class OpenAiChatClient {
         for (Turn turn : turns) {
             messages.addObject().put("role", turn.fromUser() ? "user" : "assistant").put("content", turn.text());
         }
-        JsonNode body = send(HttpRequest.newBuilder(URI.create(baseUrl + "/chat/completions"))
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(request.toString(), StandardCharsets.UTF_8)), timeout);
-        JsonNode choice = body.path("choices").path(0);
-        JsonNode message = choice.path("message");
-        return new Reply(null, textOf(message.path("content")),
-                "length".equals(choice.path("finish_reason").asText()),
-                message.hasNonNull("refusal") ? message.get("refusal").asText() : null,
-                body.path("usage").path("completion_tokens").asLong(-1),
-                reasoningOf(message).length());
+        return replyOf(postCompletion(request, timeout), null);
     }
 
     private static void addUserMessage(ArrayNode messages, List<Part> userParts) {
@@ -235,45 +259,97 @@ final class OpenAiChatClient {
         if (apiKey != null && !apiKey.isBlank()) {
             builder.header("Authorization", "Bearer " + apiKey);
         }
-        int status;
-        byte[] body;
-        boolean tooLarge;
+        CompletableFuture<HttpResponse<ReceivedBody>> pending = http.sendAsync(builder.build(), info ->
+                new BoundedBodySubscriber(info.statusCode() >= 300 ? MAX_ERROR_BYTES : maxBodyBytes));
+        HttpResponse<ReceivedBody> response;
         try {
-            HttpResponse<java.io.InputStream> response = http.send(builder.build(),
-                    HttpResponse.BodyHandlers.ofInputStream());
-            status = response.statusCode();
-            // auch eine Weiterleitung (der nicht gefolgt wird) ist ein Fehler, keine Antwort
-            int limit = status >= 300 ? MAX_ERROR_BYTES : maxBodyBytes;
-            try (java.io.InputStream in = response.body()) {
-                body = in.readNBytes(limit + 1);
-            }
-            tooLarge = body.length > limit;
-            if (tooLarge) {
-                body = java.util.Arrays.copyOf(body, limit);
-            }
-        } catch (HttpTimeoutException e) {
+            // Die Zeitgrenze umfasst auch den Antwortkörper, nachdem die HTTP-Header angekommen sind.
+            response = pending.get(timeout.toNanos(), TimeUnit.NANOSECONDS);
+        } catch (TimeoutException e) {
+            pending.cancel(true);
             throw new ConnectionException("Zeitüberschreitung", true, e);
-        } catch (IOException e) {
-            throw new ConnectionException(e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName(),
-                    false, e);
+        } catch (ExecutionException e) {
+            Throwable cause = e.getCause();
+            if (cause instanceof HttpTimeoutException) {
+                throw new ConnectionException("Zeitüberschreitung", true, cause);
+            }
+            String message = cause.getMessage() != null ? cause.getMessage() : cause.getClass().getSimpleName();
+            throw new ConnectionException(message, false, cause);
         } catch (InterruptedException e) {
+            pending.cancel(true);
             Thread.currentThread().interrupt();
             throw new ConnectionException("unterbrochen", false, e);
         }
+        int status = response.statusCode();
+        ReceivedBody body = response.body();
         if (status >= 300 && status < 400) {
             throw new StatusException(status, "redirect not followed (HTTP " + status + ")");
         }
         if (status >= 400) {
-            throw new StatusException(status, errorMessage(new String(body, StandardCharsets.UTF_8)));
+            throw new StatusException(status, errorMessage(new String(body.bytes(), StandardCharsets.UTF_8)));
         }
-        if (tooLarge) {
+        if (body.tooLarge()) {
             // wie eine unbrauchbare Antwort – ohne sie ganz einzulesen
             throw new NotJsonException(new IOException("Antwort größer als " + (maxBodyBytes >> 20) + " MB"));
         }
         try {
-            return JSON.readTree(body);
+            return JSON.readTree(body.bytes());
         } catch (IOException e) {
             throw new NotJsonException(e);
+        }
+    }
+
+    private record ReceivedBody(byte[] bytes, boolean tooLarge) {
+    }
+
+    /** Liest höchstens das passende Limit für den Status und beendet dann den Empfang. */
+    private static final class BoundedBodySubscriber implements HttpResponse.BodySubscriber<ReceivedBody> {
+        private final CompletableFuture<ReceivedBody> result = new CompletableFuture<>();
+        private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        private final byte[] buffer = new byte[8192];
+        private final int limit;
+        private Flow.Subscription subscription;
+
+        BoundedBodySubscriber(int limit) {
+            this.limit = limit;
+        }
+
+        @Override
+        public CompletableFuture<ReceivedBody> getBody() {
+            return result;
+        }
+
+        @Override
+        public void onSubscribe(Flow.Subscription subscription) {
+            this.subscription = subscription;
+            subscription.request(1);
+        }
+
+        @Override
+        public void onNext(List<ByteBuffer> buffers) {
+            for (ByteBuffer source : buffers) {
+                while (source.hasRemaining()) {
+                    int count = Math.min(source.remaining(), Math.min(buffer.length, limit - bytes.size()));
+                    if (count == 0) {
+                        result.complete(new ReceivedBody(bytes.toByteArray(), true));
+                        subscription.cancel();
+                        return;
+                    }
+                    source.get(buffer, 0, count);
+                    bytes.write(buffer, 0, count);
+                }
+            }
+            subscription.request(1);
+        }
+
+        @Override
+        public void onError(Throwable error) {
+            result.completeExceptionally(error);
+        }
+
+        @Override
+        public void onComplete() {
+            result.complete(new ReceivedBody(bytes.toByteArray(), false));
         }
     }
 

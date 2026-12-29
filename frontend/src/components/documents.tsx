@@ -1,7 +1,7 @@
 import { AlertCircle, FileText, FolderInput, Loader2, Mail, ScanText, Upload } from 'lucide-react'
 import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { type Doc, type DocumentSource, thumbnailUrl } from '../lib/api'
+import { type Doc, type DocumentSource, type SortOrder, thumbnailUrl } from '../lib/api'
 import { cx, formatDate } from '../lib/format'
 import { Badge } from './ui'
 
@@ -109,9 +109,15 @@ export const sourceInfo: Record<DocumentSource, { icon: typeof Mail }> = {
   UPLOAD: { icon: Upload },
 }
 
-/** "Stadtwerke · 28.02.2025" – was davon bekannt ist; sonst das Eingangsdatum. */
-export function metaLine(doc: Doc): string {
-  const parts = [doc.correspondent, formatDate(doc.documentDate ?? doc.createdAt)].filter(Boolean)
+/** "Stadtwerke · 28.02.2025" – was davon bekannt ist. */
+export function metaLine(doc: Doc, sort: SortOrder): string {
+  let date = doc.documentDate
+  if (sort === 'newest') {
+    date = doc.createdAt
+  } else if (sort !== 'date') {
+    date ??= doc.createdAt
+  }
+  const parts = [doc.correspondent, formatDate(date)].filter(Boolean)
   return parts.join(' · ')
 }
 

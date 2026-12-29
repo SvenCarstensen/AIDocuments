@@ -12,8 +12,27 @@ import '../ui/widgets.dart';
 import '../widgets/language_picker.dart';
 import '../widgets/two_factor.dart';
 
-class AccountScreen extends StatelessWidget {
+class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
+
+  @override
+  State<AccountScreen> createState() => _AccountScreenState();
+}
+
+class _AccountScreenState extends State<AccountScreen> {
+  bool _openingSettings = false;
+
+  Future<void> _openSettings(Session activeSession) async {
+    if (_openingSettings) return;
+    setState(() => _openingSettings = true);
+    try {
+      await activeSession.openAdminSettings();
+    } catch (e) {
+      if (mounted) showError(context, e);
+    } finally {
+      if (mounted) setState(() => _openingSettings = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +60,16 @@ class AccountScreen extends StatelessWidget {
                   '${system.aiEnabled ? t('shell.userMenu.aiActive') : t('shell.userMenu.aiNotConfigured')}'),
         ),
         const Divider(),
+        if (s.canOpenAdminSettings)
+          ListTile(
+            key: const ValueKey('admin-settings'),
+            leading: const Icon(Icons.settings_outlined),
+            title: Text(t('settings.title')),
+            trailing: _openingSettings
+                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                : const Icon(Icons.chevron_right),
+            onTap: _openingSettings ? null : () => _openSettings(s),
+          ),
         ListTile(
           leading: const Icon(Icons.alternate_email),
           title: Text(t('shell.notifications.title')),

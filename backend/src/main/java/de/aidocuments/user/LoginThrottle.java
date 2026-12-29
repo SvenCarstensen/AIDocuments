@@ -13,7 +13,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.stereotype.Component;
 
 /**
- * Bremst das Durchprobieren von Passwörtern (und Einrichtungscodes) auf mehreren Ebenen:
+ * Bremst das Durchprobieren von Passwörtern auf mehreren Ebenen:
  *
  * <ul>
  *   <li>je Konto und Absender (IP-Adresse): nach fünf Fehlversuchen fünf Minuten Pause – gegen gezieltes Raten,
@@ -80,7 +80,7 @@ public class LoginThrottle {
     /**
      * Zählt einen Versuch für Konto und Adresse, sofern keine Grenze erreicht ist.
      *
-     * @param username Benutzername, {@code null} für Versuche ohne Konto (Einrichtungscode)
+     * @param username Benutzername, {@code null} für Versuche ohne Konto
      * @return der gezählte Versuch, oder {@code null}, wenn eine Pause gilt
      */
     public Attempt begin(String username, String rawAddress) {

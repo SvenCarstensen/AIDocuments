@@ -87,7 +87,7 @@ DEINE DATEN BLEIBEN BEI DIR
 • Keine Werbung, keine Analyse-Dienste, kein Tracking
 • Anmeldung mit Zwei-Faktor-Code
 
-Die Verwaltung (Benutzer, Postfächer, KI-Einstellungen, Sicherungen) erledigst du weiterhin in der Web-Oberfläche. Papier scannst du mit der App für iPhone und iPad.
+Als Administrator kannst du Postfächer, Benutzer, KI-Einstellungen und Sicherungen in der Mac-App verwalten. Papier scannst du mit der App für iPhone und iPad.
 
 ## Kategorien
 

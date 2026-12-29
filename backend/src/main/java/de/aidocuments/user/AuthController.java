@@ -50,15 +50,12 @@ public class AuthController {
     private final CsrfTokenRepository csrfTokens;
     private final TwoFactorService twoFactor;
     private final PasskeyService passkeys;
-    private final de.aidocuments.license.LicenseService license;
     private final SessionTimeouts sessionTimeouts;
 
     public AuthController(UserService userService, AuthenticationManager authenticationManager,
                           LoginThrottle throttle, CsrfTokenRepository csrfTokens, TwoFactorService twoFactor,
-                          PasskeyService passkeys, de.aidocuments.license.LicenseService license,
-                          SessionTimeouts sessionTimeouts) {
+                          PasskeyService passkeys, SessionTimeouts sessionTimeouts) {
         this.sessionTimeouts = sessionTimeouts;
-        this.license = license;
         this.passkeys = passkeys;
         this.twoFactor = twoFactor;
         this.csrfTokens = csrfTokens;
@@ -81,23 +78,9 @@ public class AuthController {
     @PostMapping("/setup")
     public UserDto setup(@Valid @RequestBody SetupRequest body, HttpServletRequest request,
                          HttpServletResponse response) {
-        LoginThrottle.Attempt attempt = begin(null, request);
-        try {
-            // erst den Freischaltcode prüfen: Ein falscher soll nicht ein halb eingerichtetes System hinterlassen
-            if (body.usage() == de.aidocuments.license.LicenseService.Usage.BUSINESS) {
-                license.check(body.licenseCode());
-            }
-            userService.createInitialAdmin(body.username(), body.password(), body.setupCode());
-        } catch (ApiException e) {
-            if (e.getStatus() != HttpStatus.UNAUTHORIZED) {
-                attempt.discard(); // nur ein falscher Code zählt als Rateversuch
-            }
-            throw e;
-        }
-        attempt.succeeded();
-        if (body.usage() != null) {
-            license.update(body.usage(), body.licenseCode() == null ? "" : body.licenseCode(), body.username());
-        }
+        // Eingerichtete Instanzen können ohne Schreibsperre antworten.
+        userService.requireInitialSetup();
+        userService.createInitialAdmin(body);
         return authenticate(body.username(), body.password(), request, response);
     }
 

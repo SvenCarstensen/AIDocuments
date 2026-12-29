@@ -194,7 +194,6 @@ export function SetupPage({ onDone }: { onDone: (user: User) => void }) {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [repeat, setRepeat] = useState('')
-  const [setupCode, setSetupCode] = useState('')
   const [usage, setUsage] = useState<LicenseUsage | null>(null)
   const [licenseCode, setLicenseCode] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -208,7 +207,7 @@ export function SetupPage({ onDone }: { onDone: (user: User) => void }) {
     setBusy(true)
     setError(null)
     try {
-      onDone(await api.setup(username, password, setupCode, usage, usage === 'BUSINESS' ? licenseCode.trim() : ''))
+      onDone(await api.setup(username, password, usage, usage === 'BUSINESS' ? licenseCode.trim() : ''))
     } catch (e) {
       setError(errorMessage(e))
       setBusy(false)
@@ -242,27 +241,11 @@ export function SetupPage({ onDone }: { onDone: (user: User) => void }) {
       }
     >
       <form onSubmit={submit} className="flex flex-col gap-4">
-        <div className="flex items-center gap-2 text-[13px] font-medium text-brand-ink">
+        <h2 className="flex items-center gap-2 text-[13px] font-medium text-brand-ink">
           <ShieldCheck className="size-4" aria-hidden />
           {t('auth.setup.adminAccount')}
-        </div>
+        </h2>
         {error && <Alert tone="danger">{error}</Alert>}
-        <Field label={t('auth.setup.code')} hint={t('auth.setup.codeHint')}>
-          {(id) => (
-            <Input
-              id={id}
-              value={setupCode}
-              onChange={(e) => setSetupCode(e.target.value)}
-              autoComplete="one-time-code"
-              autoCapitalize="characters"
-              spellCheck={false}
-              placeholder="XXXX-XXXX-XXXX"
-              className="font-mono tracking-wider"
-              autoFocus
-              required
-            />
-          )}
-        </Field>
         <Field label={t('common.username')} hint={t('common.usernameHint')}>
           {(id) => (
             <Input
@@ -272,6 +255,7 @@ export function SetupPage({ onDone }: { onDone: (user: User) => void }) {
               autoComplete="username"
               autoCapitalize="none"
               pattern="[A-Za-z0-9._@\-]{3,50}"
+              autoFocus
               required
             />
           )}

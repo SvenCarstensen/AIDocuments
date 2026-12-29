@@ -12,7 +12,7 @@ import { BACKEND_PORT, E2E_DIR } from '../playwright.config.ts'
 export default async function globalSetup() {
   const instance = await startBackend(E2E_DIR, BACKEND_PORT)
   try {
-    writeState(await seed(instance.base, instance.setupCode))
+    writeState(await seed(instance.base))
   } catch (error) {
     await instance.stop()
     throw error
@@ -25,14 +25,14 @@ export default async function globalSetup() {
 
 const password = () => `Test-${Math.random().toString(36).slice(2)}-${Date.now().toString(36)}`
 
-async function seed(base: string, setupCode: string): Promise<E2eState> {
+async function seed(base: string): Promise<E2eState> {
   const users: E2eState['users'] = {
     admin: { username: 'e2e-admin', password: password() },
     reader: { username: 'e2e-leser', password: password() },
     passkey: { username: 'e2e-passkey', password: password() },
   }
   const admin = new Client(base)
-  await admin.call('POST', '/api/auth/setup', { ...users.admin, setupCode, usage: 'PRIVATE' })
+  await admin.call('POST', '/api/auth/setup', { ...users.admin, usage: 'PRIVATE' })
   // Admins brauchen die Zwei-Faktor-Anmeldung; der erste Code richtet sie ein und gilt als Bestätigung
   const { secret } = await admin.call<{ secret: string }>('POST', '/api/auth/two-factor/setup')
   users.admin.totpSecret = secret
@@ -69,6 +69,10 @@ async function seed(base: string, setupCode: string): Promise<E2eState> {
     if (system.processing === 0 && system.documents === 3) break
     await new Promise((done) => setTimeout(done, 500))
   }
+  await admin.call('PUT', `/api/documents/${documents.contract}`, { documentDate: '2025-03-04' })
+  await admin.call('PUT', `/api/documents/${documents.threePages}`, { documentDate: '1965-09-10' })
+  await admin.call('PUT', `/api/documents/${documents.readOnly}`, { correspondent: 'Lesearchiv', documentDate: null })
+
   return {
     dir: E2E_DIR,
     backendUrl: base,

@@ -49,10 +49,8 @@
       "passkey": "Bejelentkezés azonosítókulccsal"
     },
     "setup": {
-      "title": "Az AIDocuments beállítása",
+      "title": "Az AIDocuments első indítása",
       "subtitle": "Először hozd létre az adminisztrátori fiókot. További felhasználókat később a beállításokban adhatsz hozzá.",
-      "code": "Beállítási kód",
-      "codeHint": "Induláskor megjelenik a szerver naplójában (Docker: docker compose logs).",
       "adminAccount": "Adminisztrátori fiók",
       "repeatPassword": "Jelszó megismétlése",
       "submit": "Fiók létrehozása és indítás",

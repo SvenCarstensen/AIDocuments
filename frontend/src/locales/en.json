@@ -49,10 +49,8 @@
       "passkey": "Sign in with a passkey"
     },
     "setup": {
-      "title": "Set up AIDocuments",
-      "subtitle": "Start by creating the administrator account. You can add more users in the settings afterwards.",
-      "code": "Setup code",
-      "codeHint": "Shown in the server log at startup (Docker: docker compose logs).",
+      "title": "First launch of AIDocuments",
+      "subtitle": "Create the first administrator account. You can then add more users under Settings → Users.",
       "adminAccount": "Administrator account",
       "repeatPassword": "Repeat password",
       "submit": "Create account and get started",

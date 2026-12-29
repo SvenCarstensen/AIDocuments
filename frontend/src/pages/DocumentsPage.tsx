@@ -29,12 +29,28 @@ function storedPageSize(): PageSize {
   return '20'
 }
 
-/** Filter und Suchbegriff leben in der Adresse – so bleiben sie beim Neuladen, Teilen und Zurückgehen erhalten. */
+const SORT_PREFERENCE = 'documents.sort'
+
+function parseSortOrder(value: string | null): SortOrder | null {
+  return value === 'relevance' || value === 'newest' || value === 'date' ? value : null
+}
+
+function storedSortOrder(): SortOrder | null {
+  try {
+    return parseSortOrder(localStorage.getItem(SORT_PREFERENCE))
+  } catch {
+    return null
+  }
+}
+
+/** Filter, Suchbegriff und explizite URL-Sortierung bleiben beim Teilen und Zurückgehen erhalten. */
 function useDocumentFilters() {
   const [params, setParams] = useSearchParams()
+  const [sortPreference, setSortPreference] = useState(storedSortOrder)
+  const urlSort = parseSortOrder(params.get('sort'))
   const filters = useMemo<DocumentQuery>(() => {
-    const q = params.get('q') ?? ''
-    const sort = params.get('sort') as SortOrder | null
+    const q = params.get('q')?.trim() ?? ''
+    const sort = urlSort ?? sortPreference ?? (q ? 'relevance' : 'date')
     return {
       q,
       category: params.get('category') ?? '',
@@ -44,42 +60,58 @@ function useDocumentFilters() {
       duplicates: params.get('duplicates') === '1',
       from: params.get('from') ?? '',
       to: params.get('to') ?? '',
-      sort: sort ?? (q ? 'relevance' : 'newest'),
+      sort: sort === 'relevance' && !q ? 'newest' : sort,
       area: params.get('area') ?? '',
       retentionExpired: params.get('retention') === 'expired',
     }
-  }, [params])
+  }, [params, sortPreference, urlSort])
 
   /** @param replace ersetzt den Verlaufseintrag – für Änderungen, die nicht der Anwender ausgelöst hat */
   function set(key: string, value: string, replace = false) {
-    const next = new URLSearchParams(params)
+    // Bei zwei schnellen Aktionen kann der Browser schon weiter sein als der gerenderte Router-Stand.
+    const next = new URLSearchParams(window.location.search)
     if (value) next.set(key, value)
     else next.delete(key)
     setParams(next, { replace })
   }
+  function chooseSort(value: string) {
+    const sort = parseSortOrder(value)
+    if (!sort) return
+    setSortPreference(sort)
+    try {
+      localStorage.setItem(SORT_PREFERENCE, sort)
+    } catch {
+      /* ohne Speicher gilt die Wahl bis zum Neuladen */
+    }
+    set('sort', sort)
+  }
   function toggleTag(tag: string) {
-    const next = new URLSearchParams(params)
+    const next = new URLSearchParams(window.location.search)
     const tags = next.getAll('tag')
     next.delete('tag')
     ;(tags.includes(tag) ? tags.filter((t) => t !== tag) : [...tags, tag]).forEach((t) => next.append('tag', t))
     setParams(next)
   }
   function clearFilters() {
+    const current = new URLSearchParams(window.location.search)
     const next = new URLSearchParams()
-    if (filters.q) next.set('q', filters.q)
+    const q = current.get('q')
+    const sort = parseSortOrder(current.get('sort'))
+    if (q) next.set('q', q)
+    if (sort) next.set('sort', sort)
     setParams(next)
   }
   const activeCount =
     [filters.area, filters.category, filters.correspondent, filters.status, filters.duplicates, filters.retentionExpired, filters.from, filters.to].filter(Boolean)
       .length +
     filters.tags.length
-  return { filters, set, toggleTag, clearFilters, activeCount }
+  return { filters, set, chooseSort, toggleTag, clearFilters, activeCount }
 }
 
 export function DocumentsPage() {
   const { t } = useTranslation()
   const { isAdmin } = useAuth()
-  const { filters, set, toggleTag, clearFilters, activeCount } = useDocumentFilters()
+  const { filters, set, chooseSort, toggleTag, clearFilters, activeCount } = useDocumentFilters()
   const [searchParams] = useSearchParams()
   // Frage der KI-Suche – die Filter darunter zeigen, wie sie verstanden wurde
   const aiQuestion = searchParams.get('ai')
@@ -299,7 +331,7 @@ export function DocumentsPage() {
           <Select
             aria-label={t('documents.sort.label')}
             value={filters.sort}
-            onChange={(event) => set('sort', event.target.value)}
+            onChange={(event) => chooseSort(event.target.value)}
             className="!h-8 !w-auto !text-[13px]"
           >
             {searching && <option value="relevance">{t('documents.sort.relevance')}</option>}
@@ -372,13 +404,27 @@ export function DocumentsPage() {
         ) : view === 'grid' ? (
           <div key="grid" className="grid auto-rows-fr grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-4">
             {items.map((doc) => (
-              <DocumentCard key={doc.id} doc={doc} activeTags={filters.tags} onTag={toggleTag} compareDuplicates={filters.duplicates} />
+              <DocumentCard
+                key={doc.id}
+                doc={doc}
+                metadata={metaLine(doc, filters.sort)}
+                activeTags={filters.tags}
+                onTag={toggleTag}
+                compareDuplicates={filters.duplicates}
+              />
             ))}
           </div>
         ) : (
           <div key="list" className="overflow-hidden rounded-xl border border-line bg-surface shadow-card">
             {items.map((doc) => (
-              <DocumentRow key={doc.id} doc={doc} activeTags={filters.tags} onTag={toggleTag} compareDuplicates={filters.duplicates} />
+              <DocumentRow
+                key={doc.id}
+                doc={doc}
+                metadata={metaLine(doc, filters.sort)}
+                activeTags={filters.tags}
+                onTag={toggleTag}
+                compareDuplicates={filters.duplicates}
+              />
             ))}
           </div>
         )}
@@ -730,6 +776,7 @@ function MoreToggle({ open, onClick }: { open: boolean; onClick: () => void }) {
 
 interface DocItemProps {
   doc: Doc
+  metadata: string
   activeTags: string[]
   onTag: (tag: string) => void
   /** in der Liste der möglichen Duplikate: zum Vergleich beider Dokumente statt zum einzelnen */
@@ -740,7 +787,7 @@ function docHref(doc: Doc, compareDuplicates?: boolean) {
   return compareDuplicates && doc.duplicateOf ? `/duplicates/${doc.id}` : `/documents/${doc.id}`
 }
 
-function DocumentCard({ doc, activeTags, onTag, compareDuplicates }: DocItemProps) {
+function DocumentCard({ doc, metadata, activeTags, onTag, compareDuplicates }: DocItemProps) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-card transition duration-150 focus-within:border-brand hover:-translate-y-0.5 hover:border-line-strong hover:shadow-pop">
       <div className="relative aspect-[5/4] overflow-hidden border-b border-line bg-raised">
@@ -756,7 +803,7 @@ function DocumentCard({ doc, activeTags, onTag, compareDuplicates }: DocItemProp
             {doc.title}
           </Link>
         </h3>
-        <p className="truncate text-xs text-muted">{metaLine(doc)}</p>
+        {metadata && <p className="truncate text-xs text-muted">{metadata}</p>}
         {doc.snippet ? (
           <Snippet text={doc.snippet} className="line-clamp-3 text-xs leading-relaxed text-muted" />
         ) : (
@@ -775,7 +822,7 @@ function DocumentCard({ doc, activeTags, onTag, compareDuplicates }: DocItemProp
   )
 }
 
-function DocumentRow({ doc, activeTags, onTag, compareDuplicates }: DocItemProps) {
+function DocumentRow({ doc, metadata, activeTags, onTag, compareDuplicates }: DocItemProps) {
   return (
     <article className="relative flex gap-4 border-b border-line px-4 py-3.5 transition-colors last:border-b-0 hover:bg-raised/70">
       <div className="h-[76px] w-[58px] shrink-0 overflow-hidden rounded-md border border-line bg-raised">
@@ -791,7 +838,7 @@ function DocumentRow({ doc, activeTags, onTag, compareDuplicates }: DocItemProps
           {doc.category && <Badge>{documentTypeLabel(doc.category)}</Badge>}
           <StatusBadge doc={doc} />
         </div>
-        <p className="truncate text-xs text-muted">{metaLine(doc)}</p>
+        {metadata && <p className="truncate text-xs text-muted">{metadata}</p>}
         {doc.snippet ? (
           <Snippet text={doc.snippet} className="line-clamp-2 text-[13px] leading-relaxed text-muted" />
         ) : (

@@ -1,12 +1,12 @@
 package de.aidocuments.user;
 
+import de.aidocuments.license.LicenseService;
 import de.aidocuments.user.UserDtos.CreateUserRequest;
+import de.aidocuments.user.UserDtos.SetupRequest;
 import de.aidocuments.user.UserDtos.UpdateUserRequest;
 import de.aidocuments.user.UserDtos.UserDto;
 import de.aidocuments.web.ApiException;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.SecureRandom;
 import java.time.Instant;
 import java.util.Comparator;
 import java.util.List;
@@ -14,25 +14,20 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.boot.context.event.ApplicationReadyEvent;
-import org.springframework.context.event.EventListener;
 import org.springframework.dao.DuplicateKeyException;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class UserService implements UserDetailsService {
 
-    private static final Logger log = LoggerFactory.getLogger(UserService.class);
-
     private final AppUserRepository users;
     private final PasswordEncoder passwordEncoder;
+    private final LicenseService license;
     /** Zähler je Benutzer; jede sicherheitsrelevante Änderung macht bestehende Sitzungen ungültig. */
     private final Map<String, Long> versions = new ConcurrentHashMap<>();
 
@@ -44,8 +39,10 @@ public class UserService implements UserDetailsService {
 
     public UserService(AppUserRepository users, PasswordEncoder passwordEncoder,
                        de.aidocuments.area.AreaRepository areas, de.aidocuments.reminder.ReminderRepository reminders,
-                       de.aidocuments.contract.ContractRepository contracts, PasskeyService passkeys) {
+                       de.aidocuments.contract.ContractRepository contracts, PasskeyService passkeys,
+                       LicenseService license) {
         this.passkeys = passkeys;
+        this.license = license;
         this.reminders = reminders;
         this.contracts = contracts;
         this.users = users;
@@ -64,58 +61,22 @@ public class UserService implements UserDetailsService {
         return users.count() == 0;
     }
 
-    /**
-     * Einmaliger Code für die Ersteinrichtung. Ohne ihn könnte jeder, der eine frisch gestartete, aus dem Internet
-     * erreichbare Instanz zuerst aufruft, sich selbst zum Administrator machen. Der Code steht nur im Protokoll des
-     * Servers – wer ihn kennt, hat Zugriff auf den Server und ist damit der Betreiber.
-     */
-    private volatile String setupCode;
-
-    @EventListener(ApplicationReadyEvent.class)
-    public void announceSetupCode() {
-        if (setupRequired()) {
-            log.warn("""
-
-                    ================================================================
-                      AIDocuments ist noch nicht eingerichtet.
-                      Einrichtungscode für das Administratorkonto: {}
-                      (Initial setup code – enter it on the setup page.)
-                    ================================================================""", setupCode());
-        }
-    }
-
-    /** Der Einrichtungscode dieses Starts – nur für das Protokoll und für Tests. */
-    public synchronized String setupCode() {
-        if (setupCode == null) {
-            StringBuilder code = new StringBuilder();
-            for (int i = 0; i < 12; i++) {
-                if (i > 0 && i % 4 == 0) {
-                    code.append('-');
-                }
-                code.append(SETUP_CODE_ALPHABET.charAt(random.nextInt(SETUP_CODE_ALPHABET.length())));
-            }
-            setupCode = code.toString();
-        }
-        return setupCode;
-    }
-
-    private static final String SETUP_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    private final SecureRandom random = new SecureRandom();
-
-    /** Legt beim allerersten Start das Administratorkonto an – nur mit dem Einrichtungscode aus dem Protokoll. */
-    public synchronized AppUser createInitialAdmin(String username, String password, String code) {
+    void requireInitialSetup() {
         if (!setupRequired()) {
             throw ApiException.conflict("error.setup.alreadyDone");
         }
-        String given = code == null ? "" : code.strip().toUpperCase(Locale.ROOT).replaceAll("[\\s-]", "");
-        String expected = setupCode().replace("-", "");
-        if (!MessageDigest.isEqual(given.getBytes(StandardCharsets.UTF_8), expected.getBytes(StandardCharsets.UTF_8))) {
-            throw ApiException.of(HttpStatus.UNAUTHORIZED, "error.setup.wrongCode");
+    }
+
+    /** Legt das erste Administratorkonto und die gewählte Nutzungsart gemeinsam an. */
+    @Transactional
+    public void createInitialAdmin(SetupRequest request) {
+        users.lockInitialSetup();
+        requireInitialSetup();
+        users.save(new AppUser(newId(), normalize(request.username()), encode(request.password()), Role.ADMIN));
+        if (request.usage() != null) {
+            license.update(request.usage(), request.licenseCode() == null ? "" : request.licenseCode(),
+                    request.username());
         }
-        AppUser admin = users.save(
-                new AppUser(newId(), normalize(username), encode(password), Role.ADMIN));
-        setupCode = null;
-        return admin;
     }
 
     public List<UserDto> list() {

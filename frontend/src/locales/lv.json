@@ -50,10 +50,8 @@
       "passkey": "Pierakstīties ar piekļuves atslēgu"
     },
     "setup": {
-      "title": "AIDocuments iestatīšana",
+      "title": "Pirmā AIDocuments palaišana",
       "subtitle": "Vispirms izveidojiet administratora kontu. Citus lietotājus vēlāk varēsiet pievienot iestatījumos.",
-      "code": "Iestatīšanas kods",
-      "codeHint": "Tiek parādīts servera žurnālā startēšanas laikā (Docker: docker compose logs).",
       "adminAccount": "Administratora konts",
       "repeatPassword": "Atkārtojiet paroli",
       "submit": "Izveidot kontu un sākt",

@@ -89,12 +89,26 @@ public class BuiltinOcrService {
         return new Result(text.toString(), List.copyOf(notes));
     }
 
-    /** Eine Seite durch Tesseract: Bild auf die Standardeingabe, Text von der Standardausgabe. */
-    private String recognize(byte[] png) throws AiException {
+    /** Liest den sichtbaren Rechnungskopf als zusammenhängenden Textblock. */
+    public String transcribeFirstPageHeader(Path pdf) throws AiException {
+        if (!isAvailable()) {
+            throw new AiException(Msg.of("ai.error.notConfigured"));
+        }
+        try {
+            return recognize(pdfExtractor.renderFirstPageHeader(pdf, config.dpi()), "--psm", "6");
+        } catch (IOException | RuntimeException e) {
+            throw new AiException(Msg.of("ai.error.renderFailed"), e);
+        }
+    }
+
+    /** Eine Seite oder ein Ausschnitt durch Tesseract: Bild hinein, Text heraus. */
+    private String recognize(byte[] png, String... options) throws AiException {
         Process process;
         try {
-            process = new ProcessBuilder(config.command(), "stdin", "stdout", "-l", languages,
-                    "--dpi", String.valueOf(config.dpi()))
+            List<String> command = new ArrayList<>(List.of(config.command(), "stdin", "stdout", "-l", languages,
+                    "--dpi", String.valueOf(config.dpi())));
+            command.addAll(List.of(options));
+            process = new ProcessBuilder(command)
                     .redirectError(ProcessBuilder.Redirect.DISCARD)
                     .start();
         } catch (IOException e) {

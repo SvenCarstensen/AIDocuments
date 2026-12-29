@@ -52,10 +52,8 @@
       "passkey": "Idħol b’passkey"
     },
     "setup": {
-      "title": "Issettja AIDocuments",
+      "title": "L-ewwel darba li tiftaħ AIDocuments",
       "subtitle": "Ibda billi toħloq il-kont tal-amministratur. Wara tista’ żżid aktar utenti fis-settings.",
-      "code": "Kodiċi tal-issettjar",
-      "codeHint": "Jidher fil-log tas-server mal-bidu (Docker: docker compose logs).",
       "adminAccount": "Kont tal-amministratur",
       "repeatPassword": "Irrepeti l-password",
       "submit": "Oħloq il-kont u ibda",

@@ -2,8 +2,12 @@ package de.aidocuments.ai;
 
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import java.time.LocalDate;
+import java.time.Year;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
+import java.time.temporal.ChronoField;
 import java.util.List;
 
 /**
@@ -27,8 +31,7 @@ public record DocumentAnalysis(
                 + "gebräuchlichen Kurzform ohne Anschrift. Leerer String, wenn nicht erkennbar.")
         String correspondent,
 
-        @JsonPropertyDescription("Datum des Dokuments (Ausstellungs- bzw. Briefdatum) im Format JJJJ-MM-TT. "
-                + "Leerer String, wenn das Dokument kein Datum trägt.")
+        @JsonPropertyDescription(DocumentAnalysis.DATE_DESCRIPTION)
         String documentDate,
 
         @JsonPropertyDescription("Sprache des Dokuments als ISO-639-1-Code, z. B. 'de' oder 'en'.")
@@ -48,22 +51,37 @@ public record DocumentAnalysis(
                 + "Text des Dokuments in Lesereihenfolge, Seiten durch eine Leerzeile getrennt. Sonst leerer String.")
         String fullText) {
 
-    private static final DateTimeFormatter GERMAN_DATE = DateTimeFormatter.ofPattern("d.M.uuuu");
+    static final String DATE_DESCRIPTION = "Ausstellungs- oder Briefdatum, bei Rechnungen das Rechnungsdatum. "
+            + "Leistungs-, Auftrags- und Fälligkeitsdaten sind separate Angaben. "
+            + "Format JJJJ-MM-TT. Leerer String, wenn das Ausstellungsdatum fehlt oder unlesbar ist.";
 
-    /** Liest ein Datum im verlangten Format JJJJ-MM-TT, ersatzweise TT.MM.JJJJ; sonst {@code null}. */
+    private static final DateTimeFormatter GERMAN_DATE = DateTimeFormatter.ofPattern("d.M.uuuu")
+            .withResolverStyle(ResolverStyle.STRICT);
+    private static final DateTimeFormatter SHORT_GERMAN_DATE = new DateTimeFormatterBuilder()
+            .appendPattern("d.M.")
+            .appendValueReduced(ChronoField.YEAR, 2, 2, 1970)
+            .toFormatter()
+            .withResolverStyle(ResolverStyle.STRICT);
+
+    /** Liest ein Belegdatum als JJJJ-MM-TT, TT.MM.JJJJ oder TT.MM.JJ. */
     public static LocalDate parseDate(String value) {
         if (value == null || value.isBlank()) {
             return null;
         }
         String text = value.strip();
+        int yearStart = text.lastIndexOf('.') + 1;
         try {
-            return LocalDate.parse(text);
-        } catch (DateTimeParseException notIso) {
-            try {
-                return LocalDate.parse(text, GERMAN_DATE);
-            } catch (DateTimeParseException notGerman) {
-                return null;
+            if (yearStart == 0) {
+                return LocalDate.parse(text);
             }
+            if (text.length() - yearStart != 2) {
+                return LocalDate.parse(text, GERMAN_DATE);
+            }
+            LocalDate date = LocalDate.parse(text, SHORT_GERMAN_DATE);
+            // Zweistellige Jahre gehören ins feste Fenster 1970–2069 und höchstens ins laufende Jahr.
+            return date.getYear() <= Year.now().getValue() ? date : null;
+        } catch (DateTimeParseException invalid) {
+            return null;
         }
     }
 

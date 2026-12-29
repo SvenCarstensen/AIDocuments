@@ -15,6 +15,10 @@
     "change": "Anderen Server wählen",
     "current": "Server"
   },
+  "adminSettings": {
+    "openError": "Die Einstellungen konnten nicht geöffnet werden.",
+    "sessionRequired": "Melden Sie sich erneut an, um die Einstellungen zu öffnen."
+  },
   "setup": {
     "text": "Dieser Server ist noch nicht eingerichtet. Legen Sie das Administratorkonto bitte im Browser an und kommen Sie dann hierher zurück.",
     "done": "Erledigt – erneut prüfen"

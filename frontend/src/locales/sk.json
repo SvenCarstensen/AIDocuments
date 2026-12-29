@@ -51,10 +51,8 @@
       "passkey": "Prihlásiť sa prístupovým kľúčom"
     },
     "setup": {
-      "title": "Nastavenie AIDocuments",
+      "title": "Prvé spustenie aplikácie AIDocuments",
       "subtitle": "Začnite vytvorením účtu správcu. Ďalších používateľov môžete neskôr pridať v nastaveniach.",
-      "code": "Inštalačný kód",
-      "codeHint": "Zobrazí sa v protokole servera pri spustení (Docker: docker compose logs).",
       "adminAccount": "Účet správcu",
       "repeatPassword": "Heslo znova",
       "submit": "Vytvoriť účet a začať",

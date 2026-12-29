@@ -4,6 +4,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api.dart';
@@ -18,6 +19,7 @@ enum Topic { documents, document, reminders, contracts, history, system, areas, 
 class Session extends ChangeNotifier {
   Session._();
   static final Session instance = Session._();
+  static const _adminSettings = MethodChannel('de.appcreation.aidocuments/admin_settings');
 
   Phase phase = Phase.starting;
   String? serverUrl;
@@ -31,9 +33,64 @@ class Session extends ChangeNotifier {
   Stream<Set<Topic>> get changes => _changes.stream;
 
   Timer? _poll;
+  int _sessionRevision = 0;
+  bool _loggingOut = false;
 
   bool get isAdmin => user?.isAdmin ?? false;
   bool get aiEnabled => system?.aiEnabled ?? false;
+  bool get canOpenAdminSettings =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.macOS && phase == Phase.ready && isAdmin && !_loggingOut;
+
+  Future<void> openAdminSettings() async {
+    if (!canOpenAdminSettings) return;
+    final server = serverUrl;
+    if (server == null || !api.configured) throw _adminSettingsError();
+    final revision = _sessionRevision;
+    final account = user!.id;
+    final base = api.baseUri;
+    bool stillCurrent() =>
+        canOpenAdminSettings &&
+        _sessionRevision == revision &&
+        serverUrl == server &&
+        user?.id == account &&
+        identical(api.baseUri, base);
+
+    try {
+      final page = await api.adminSettingsPage(server);
+      if (!stillCurrent()) return;
+      if (page == null) throw _adminSettingsError();
+      if (!page.cookies.any((cookie) => cookie['name'] == 'JSESSIONID')) {
+        throw ApiError(0, t('app.adminSettings.sessionRequired'));
+      }
+      await _adminSettings.invokeMethod<void>('open', {
+        'url': page.url.toString(),
+        'cookies': page.cookies,
+        'title': t('settings.title'),
+        'closeLabel': t('common.close'),
+        'language': I18n.instance.language,
+        'loadError': t('errors.unreachable'),
+      });
+    } on ApiError {
+      rethrow;
+    } catch (_) {
+      if (stillCurrent()) throw _adminSettingsError();
+      return;
+    }
+
+    if (!stillCurrent()) return;
+    final AuthStatus status;
+    try {
+      status = await api.authStatus();
+    } catch (_) {
+      if (stillCurrent()) throw ApiError(0, t('errors.unreachable'));
+      return;
+    }
+    if (!stillCurrent()) return;
+    _applyStatus(status, loadAppData: false);
+    if (phase == Phase.ready) refreshAll();
+  }
+
+  ApiError _adminSettingsError() => ApiError(0, t('app.adminSettings.openError'));
 
   /// Daten haben sich geändert – Seiten zu diesen Themen laden neu.
   void changed(Set<Topic> topics) {
@@ -68,6 +125,7 @@ class Session extends ChangeNotifier {
     normalized = normalized.replaceAll(RegExp(r'/+$'), '');
     final uri = Uri.tryParse(normalized);
     if (uri == null || uri.host.isEmpty) throw ApiError(0, t('app.server.invalid'));
+    _sessionRevision++;
     await api.configure(normalized);
     final status = await api.authStatus();
     final prefs = await SharedPreferences.getInstance();
@@ -77,6 +135,7 @@ class Session extends ChangeNotifier {
   }
 
   Future<void> changeServer() async {
+    _sessionRevision++;
     _poll?.cancel();
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('serverUrl');
@@ -98,7 +157,7 @@ class Session extends ChangeNotifier {
     }
   }
 
-  void _applyStatus(AuthStatus status) {
+  void _applyStatus(AuthStatus status, {bool loadAppData = true}) {
     user = status.user;
     if (status.setupRequired) {
       phase = Phase.setupRequired;
@@ -109,25 +168,32 @@ class Session extends ChangeNotifier {
       phase = Phase.twoFactorRequired;
     } else {
       phase = Phase.ready;
-      unawaited(_loadAppData());
+      if (loadAppData) unawaited(_loadAppData());
     }
     notifyListeners();
   }
 
   void signedIn(User signedIn) {
+    _sessionRevision++;
     _applyStatus(AuthStatus(setupRequired: false, user: signedIn));
   }
 
   Future<void> logout() async {
+    _sessionRevision++;
+    _loggingOut = true;
     try {
-      await api.logout();
-    } catch (_) {/* die Sitzung endet hier ohnehin */}
-    await api.clearCookies();
-    _poll?.cancel();
-    user = null;
-    system = null;
-    areas = const [];
-    phase = Phase.login;
+      try {
+        await api.logout();
+      } catch (_) {/* die Sitzung endet hier ohnehin */}
+      await api.clearCookies();
+      _poll?.cancel();
+      user = null;
+      system = null;
+      areas = const [];
+      phase = Phase.login;
+    } finally {
+      _loggingOut = false;
+    }
     notifyListeners();
   }
 

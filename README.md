@@ -17,19 +17,17 @@ docker run -d --name aidocuments --restart unless-stopped \
   ghcr.io/svencarstensen/aidocuments:latest
 ```
 
-1. Read the one-time setup code from the log – the line starts with `Einrichtungscode`:
-   `docker logs aidocuments 2>&1 | grep Einrichtungscode`
-2. Open <http://localhost:8080>, enter the code and create the administrator account. Administrators sign in with
-   a second factor, so have an authenticator app ready (or add a passkey later).
-3. Choose who uses AIDocuments – free for private individuals, clubs and public authorities; businesses
-   [request an unlock code](#free-use-and-unlock-codes).
+1. Open <http://localhost:8080> and enter a username and password for the first administrator account.
+2. Choose who uses AIDocuments. Private individuals, clubs and public authorities can use it for free. Businesses
+   can [request an unlock code](#free-use-and-unlock-codes).
+3. Create the account and set up two-factor authentication with an authenticator app.
 4. Drop a few PDFs into the upload, or set up a mailbox, the AI and the automatic backup under *Settings*.
 
-`127.0.0.1:8080` keeps the application on this computer. To use it from other devices in your network, publish
-`-p 8080:8080` instead; to reach it from the internet, put it behind a reverse proxy with HTTPS – see
-[Production with Docker](#production-with-docker), which also covers Docker Compose, MariaDB, the import folder and
-backups. Updating: `docker pull ghcr.io/svencarstensen/aidocuments:latest`, then remove and start the container
-again with the same command – all data lives in the volume `aidocuments-data`.
+`127.0.0.1:8080` keeps the application on this computer. After creating the first administrator account, publish
+`-p 8080:8080` to allow access from other devices on your network. For internet access, use a reverse proxy with
+HTTPS as described in [Production with Docker](#production-with-docker), which also covers Docker Compose, MariaDB,
+the import folder and backups. To update, run `docker pull ghcr.io/svencarstensen/aidocuments:latest`, then remove
+the container and start it again with the same command. Your data stays in the `aidocuments-data` volume.
 
 ## Highlights
 
@@ -73,7 +71,7 @@ languages as the web interface.
 - **Desktop** (Windows, Linux, macOS 12 or later) – navigation at the left edge, the filters permanently next to
   the list and the PDF next to the details of a document. Upload with the file dialog or by dragging files into
   the window, download with “Save as”. There is no camera scan here.
-- **Administration stays in the browser** – users, mailboxes, AI and backups are set up in the web interface.
+- **Administration** – on macOS, administrators can open **Account → Settings** to configure mailboxes, users, AI and backups on the connected server. On other platforms, use the web interface.
 
 This repository has no ready-made downloads yet: build the app from source with Flutter as described in
 [apps/README.md](apps/README.md). The desktop version has been tested on macOS so far; the Linux version
@@ -159,9 +157,8 @@ cd backend && ./mvnw spring-boot:run
 cd frontend && npm install && npm run dev
 ```
 
-On the first visit to <http://127.0.0.1:5173> the application asks for the name and password of the
-administrator account, together with the **setup code** that the backend prints to its log on startup. The code
-makes sure that only someone with access to the server can claim a freshly started instance.
+On the first visit to <http://127.0.0.1:5173>, enter a username and password for the first administrator account
+and choose who uses AIDocuments.
 
 **LLM server of the debug build:** If `backend/config/debug.yml` exists, it is loaded automatically on a local
 start (template: `backend/config/debug.example.yml`). The file is not in Git and does not end up in the Docker
@@ -267,11 +264,12 @@ can no longer be decrypted.
 
 ### First start
 
-As long as no account exists, the application prints a one-time **setup code** to its log
-(`docker compose logs aidocuments`). The setup page asks for it along with the administrator account – without
-the code nobody can take over an instance that is already reachable from the internet before you set it up.
-It also asks who uses AIDocuments (private, club, authority or business) and, for businesses, takes an optional
-[unlock code](#free-use-and-unlock-codes).
+While no account exists, opening AIDocuments in a browser brings up the setup page. Enter a username and password
+for the first administrator account and choose who uses AIDocuments (private, club, authority or business).
+Businesses can enter an optional [unlock code](#free-use-and-unlock-codes).
+
+Anyone who can reach a fresh instance can create its first administrator account. Complete setup before making
+the instance accessible to others, for example by binding the port to `127.0.0.1` during setup.
 
 ### Behind a reverse proxy (HTTPS)
 
@@ -298,7 +296,6 @@ that is not listed. Entries that are not IP addresses stop the start with an err
 
 Built-in protection:
 
-- **Initial setup:** only with the one-time setup code from the server log.
 - **Two-factor authentication:** mandatory for administrators – after signing in, an administrator without it can
   only set it up; the server refuses everything else until then, and administrators cannot switch it off. Users can
   switch it on in the user menu. Any authenticator app works (e.g. Google Authenticator, Microsoft Authenticator,

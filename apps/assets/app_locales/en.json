@@ -15,6 +15,10 @@
     "change": "Choose another server",
     "current": "Server"
   },
+  "adminSettings": {
+    "openError": "Could not open settings.",
+    "sessionRequired": "Sign in again to open settings."
+  },
   "setup": {
     "text": "This server has not been set up yet. Please create the administrator account in the browser, then come back here.",
     "done": "Done – check again"

@@ -1,7 +1,7 @@
 # AIDocuments – app (Flutter: iOS, Android, Windows, Linux and macOS)
 
 The app for an AIDocuments installation: document list, search, document page, follow-ups, contracts, history.
-Administration (users, mailboxes, AI, backups) stays in the web interface.
+On macOS, open **Account → Settings** as an administrator to manage the connected server’s mailboxes. The window uses your current session and also offers the other server settings. On other platforms, use the web interface for administration.
 
 - **Phone and tablet** (iOS, Android): capture documents with the camera (edge detection, perspective correction,
   several pages as one document), pass files on through the share menu.

@@ -236,11 +236,7 @@ public class PdfExtractor {
 
             @Override
             public byte[] png(int page) throws IOException {
-                BufferedImage image = renderer.renderImage(page, safeScale(pdf.getPage(page), dpi / 72f),
-                        ImageType.GRAY);
-                ByteArrayOutputStream out = new ByteArrayOutputStream();
-                ImageIO.write(image, "png", out);
-                return out.toByteArray();
+                return pngBytes(renderOcrPage(pdf, renderer, page, dpi));
             }
 
             @Override
@@ -248,6 +244,28 @@ public class PdfExtractor {
                 pdf.close();
             }
         };
+    }
+
+    /** Rendert die obere Hälfte der ersten Seite für die Texterkennung im Rechnungskopf. */
+    public byte[] renderFirstPageHeader(Path file, float dpi) throws IOException {
+        try (PDDocument pdf = load(file)) {
+            if (pdf.getNumberOfPages() == 0) {
+                throw new IOException("Keine erste PDF-Seite für die Texterkennung");
+            }
+            BufferedImage image = renderOcrPage(pdf, new PDFRenderer(pdf), 0, dpi);
+            return pngBytes(image.getSubimage(0, 0, image.getWidth(), Math.max(1, image.getHeight() / 2)));
+        }
+    }
+
+    private static BufferedImage renderOcrPage(PDDocument pdf, PDFRenderer renderer, int page, float dpi)
+            throws IOException {
+        return renderer.renderImage(page, safeScale(pdf.getPage(page), dpi / 72f), ImageType.GRAY);
+    }
+
+    private static byte[] pngBytes(BufferedImage image) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ImageIO.write(image, "png", out);
+        return out.toByteArray();
     }
 
     private static String extractText(PDDocument pdf, java.time.Duration budget) throws TextTimeoutException {

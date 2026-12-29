@@ -12,6 +12,7 @@ import de.aidocuments.i18n.MsgCodec;
 import de.aidocuments.search.SearchIndex;
 import de.aidocuments.settings.AiSettingsService;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -128,7 +129,9 @@ public class DocumentProcessor {
                 }
             }
             if (!aiEnabled) {
-                finishTranscribed(documentId, pdf, ocr);
+                if (ocr != null) {
+                    finish(documentId, pdf, null, null, ocr);
+                }
                 return;
             }
             if (ocr != null && !ocr.text().isBlank()) {
@@ -178,32 +181,6 @@ public class DocumentProcessor {
         }
     }
 
-    /** Ergebnis der eingebauten Texterkennung: nur der Text, keine Erschließung. */
-    private void finishTranscribed(String documentId, PdfContent pdf, BuiltinOcrService.Result ocr) {
-        Document doc = documents.findById(documentId).orElse(null);
-        if (doc == null || ocr == null) {
-            return; // während der Verarbeitung gelöscht
-        }
-        doc.setPageCount(pdf.pageCount());
-        doc.setHasThumbnail(pdf.thumbnailCreated());
-        doc.setThumbnailAt(pdf.thumbnailCreated() ? storage.thumbnailWrittenAt(doc.getId()) : null);
-        if (doc.getTitle() == null) {
-            doc.setTitle(titleFromFilename(doc.getOriginalFilename()));
-        }
-        applyInvoice(doc, pdf.eInvoice());
-        boolean transcribed = !ocr.text().isBlank();
-        doc.setOcrUsed(transcribed);
-        doc.setStatus(DocumentStatus.TEXT_ONLY);
-        doc.setErrorMessage(ocr.notes().isEmpty() ? null : MsgCodec.encode(ocr.notes()));
-        doc.setProcessedAt(Instant.now());
-        String text = transcribed ? ocr.text().strip() : pdf.text();
-        texts.save(new DocumentText(documentId, text));
-        duplicates.check(doc, text);
-        // erst in den Suchindex, dann der Endstand in die Datenbank: Wer „fertig“ sieht, findet es auch schon
-        reindex(doc);
-        documents.save(doc);
-    }
-
     /**
      * Schreibt das Ergebnis zurück. Das Dokument wird frisch geladen, falls es zwischenzeitlich bearbeitet wurde.
      * Fehlermeldung und Hinweise werden sprachneutral gespeichert – wer sie später liest, steht hier nicht fest.
@@ -214,32 +191,68 @@ public class DocumentProcessor {
         if (doc == null) {
             return; // während der Verarbeitung gelöscht
         }
-        String fullText = null;
-        boolean ocrText = ocr != null && !ocr.text().isBlank();
+        DocumentAnalysis analysis = aiResult == null ? null : aiResult.analysis();
+        boolean transcribed = aiResult != null && aiResult.transcribed() && analysis.fullText() != null
+                && !analysis.fullText().isBlank();
+        String pdfText = pdf == null ? null : pdf.text();
+        String localOcrText = ocr == null || ocr.text().isBlank() ? null : ocr.text().strip();
+        String fullText = localOcrText == null ? pdfText : localOcrText;
+        if (transcribed) {
+            fullText = analysis.fullText().strip();
+        }
+
+        boolean invoice = INVOICE_CATEGORY.equals(analysis == null ? doc.getCategory() : analysis.category());
+        LocalDate latestInvoiceDate = LocalDate.now().plusYears(1);
+        LocalDate previousDate = doc.getDocumentDate();
+        LocalDate analyzedDate = analysis == null ? null : DocumentAnalysis.parseDate(analysis.documentDate());
+        boolean rejectedAnalysisDate = invoice && analyzedDate != null && analyzedDate.isAfter(latestInvoiceDate);
+        if (rejectedAnalysisDate) {
+            analyzedDate = null;
+        }
+        boolean suspectPreviousDate = invoice && previousDate != null && previousDate.isAfter(latestInvoiceDate);
+        LocalDate recoveredDate = null;
+        if (analyzedDate == null && (previousDate == null || suspectPreviousDate) && pdf != null
+                && (pdf.eInvoice() == null || pdf.eInvoice().issueDate() == null)) {
+            boolean verifyInvoiceDate = rejectedAnalysisDate || suspectPreviousDate;
+            var evidence = transcribed && !verifyInvoiceDate
+                    ? DocumentDateExtractor.find(latestInvoiceDate, invoice, fullText)
+                    : DocumentDateExtractor.find(latestInvoiceDate, invoice, pdfText, localOcrText);
+            if (evidence.rejectedInvoiceDate()) {
+                verifyInvoiceDate = true;
+                evidence = DocumentDateExtractor.find(latestInvoiceDate, true, pdfText, localOcrText);
+            }
+            recoveredDate = evidence.date();
+            if (recoveredDate == null && !evidence.conflicting() && (verifyInvoiceDate || (invoice && analysis != null))
+                    && builtinOcr.isAvailable()) {
+                recoveredDate = dateFromInvoiceHeader(doc, latestInvoiceDate);
+                doc = documents.findById(documentId).orElse(null);
+                if (doc == null) {
+                    return; // während der Texterkennung gelöscht
+                }
+            }
+        }
+
         if (pdf != null) {
             doc.setPageCount(pdf.pageCount());
             doc.setHasThumbnail(pdf.thumbnailCreated());
             doc.setThumbnailAt(pdf.thumbnailCreated() ? storage.thumbnailWrittenAt(doc.getId()) : null);
-            // Text der eingebauten Texterkennung bleibt, auch wenn die KI danach scheitert
-            fullText = ocrText ? ocr.text().strip() : pdf.text();
-            doc.setOcrUsed(ocrText);
         }
-        if (aiResult != null) {
-            DocumentAnalysis analysis = aiResult.analysis();
+        if (pdf != null || aiResult != null) {
+            doc.setOcrUsed(transcribed || localOcrText != null);
+        }
+        if (analysis != null) {
             doc.setTitle(clip(blankToNull(analysis.title()), 500));
             doc.setSummary(clip(blankToNull(analysis.summary()), 4000));
             doc.setCategory(clip(blankToNull(analysis.category()), 100));
             doc.setCorrespondent(clip(blankToNull(analysis.correspondent()), 255));
-            doc.setDocumentDate(DocumentAnalysis.parseDate(analysis.documentDate()));
             doc.setLanguage(clip(blankToNull(analysis.language()), 32));
             doc.replaceTags(normalizeTags(analysis.tags()));
             doc.replaceKeyFacts(normalizeFacts(analysis.keyFacts()));
-            boolean transcribed = aiResult.transcribed() && analysis.fullText() != null
-                    && !analysis.fullText().isBlank();
-            doc.setOcrUsed(transcribed || ocrText);
-            if (transcribed) {
-                fullText = analysis.fullText().strip();
-            }
+        }
+        if (analyzedDate != null) {
+            doc.setDocumentDate(analyzedDate);
+        } else if (recoveredDate != null && Objects.equals(previousDate, doc.getDocumentDate())) {
+            doc.setDocumentDate(recoveredDate);
         }
         if (doc.getTitle() == null) {
             doc.setTitle(titleFromFilename(doc.getOriginalFilename()));
@@ -252,7 +265,8 @@ public class DocumentProcessor {
             doc.setErrorMessage(MsgCodec.encode(error));
         } else {
             doc.setStatus(aiResult != null ? DocumentStatus.INDEXED : DocumentStatus.TEXT_ONLY);
-            doc.setErrorMessage(aiResult != null ? MsgCodec.encode(aiResult.notes()) : null);
+            List<Msg> notes = aiResult != null ? aiResult.notes() : ocr == null ? List.of() : ocr.notes();
+            doc.setErrorMessage(MsgCodec.encode(notes));
         }
         doc.setProcessedAt(Instant.now());
         if (fullText != null) {
@@ -262,6 +276,17 @@ public class DocumentProcessor {
         // erst in den Suchindex, dann der Endstand in die Datenbank: Wer „fertig“ sieht, findet es auch schon
         reindex(doc);
         documents.save(doc);
+    }
+
+    private LocalDate dateFromInvoiceHeader(Document doc, LocalDate latestInvoiceDate) {
+        try {
+            String header = builtinOcr.transcribeFirstPageHeader(storage.resolve(doc.getStoragePath()));
+            return DocumentDateExtractor.find(latestInvoiceDate, true, header).date();
+        } catch (AiException e) {
+            log.warn("Texterkennung im Rechnungskopf von Dokument {} fehlgeschlagen: {}", doc.getId(),
+                    messages.forLog(e.msg()));
+            return null;
+        }
     }
 
     /**

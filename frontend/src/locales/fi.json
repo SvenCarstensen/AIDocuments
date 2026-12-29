@@ -49,10 +49,8 @@
       "passkey": "Kirjaudu pääsyavaimella"
     },
     "setup": {
-      "title": "AIDocumentsin käyttöönotto",
+      "title": "AIDocumentsin ensimmäinen käynnistys",
       "subtitle": "Luo ensin ylläpitäjän tili. Voit lisätä muita käyttäjiä myöhemmin asetuksissa.",
-      "code": "Käyttöönottokoodi",
-      "codeHint": "Näkyy palvelimen lokissa käynnistyksen yhteydessä (Docker: docker compose logs).",
       "adminAccount": "Ylläpitäjän tili",
       "repeatPassword": "Toista salasana",
       "submit": "Luo tili ja aloita",

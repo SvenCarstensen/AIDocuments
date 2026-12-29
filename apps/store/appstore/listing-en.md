@@ -87,7 +87,7 @@ YOUR DATA STAYS WITH YOU
 • No ads, no analytics, no tracking
 • Sign-in with a two-factor code
 
-Administration (users, mailboxes, AI settings, backups) stays in the web interface. Paper is scanned with the iPhone or iPad app.
+Administrators can manage mailboxes, users, AI settings and backups in the Mac app. Scan paper documents with the iPhone or iPad app.
 
 ## Categories
 

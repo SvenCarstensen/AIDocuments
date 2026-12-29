@@ -4,8 +4,6 @@ import { join, resolve } from 'node:path'
 
 /** Eine laufende Wegwerf-Instanz des Backends. */
 export interface Instance {
-  /** Code für die Ersteinrichtung aus dem Server-Log */
-  setupCode: string
   base: string
   stop(): Promise<void>
 }
@@ -15,6 +13,7 @@ export interface Instance {
  * Verzeichnis (damit keine lokale config/debug.yml mitgelesen wird) und ohne AIDOCS_-Umgebung des Rechners.
  *
  * @param dir wird vorher geleert; Daten liegen in dir/data, das Protokoll in dir/backend.log
+ * @param port bei 0 vergibt das Betriebssystem einen freien Port
  */
 export async function startBackend(dir: string, port: number, extraEnv: Record<string, string> = {}): Promise<Instance> {
   const backendDir = resolve(import.meta.dirname, '../../../backend')
@@ -43,8 +42,8 @@ export async function startBackend(dir: string, port: number, extraEnv: Record<s
   backend.stderr.pipe(log)
 
   try {
-    const setupCode = await waitForSetupCode(backend)
-    return { setupCode, base: `http://127.0.0.1:${port}`, stop: () => stop(backend) }
+    const boundPort = await waitForStartup(backend, port)
+    return { base: `http://127.0.0.1:${boundPort}`, stop: () => stop(backend) }
   } catch (error) {
     await stop(backend)
     console.error(`Wegwerf-Instanz: siehe ${join(dir, 'backend.log')}`)
@@ -52,28 +51,47 @@ export async function startBackend(dir: string, port: number, extraEnv: Record<s
   }
 }
 
-function waitForSetupCode(backend: ChildProcess): Promise<string> {
+function waitForStartup(backend: ChildProcess, port: number): Promise<number> {
   return new Promise((resolvePromise, reject) => {
     let output = ''
-    const timer = setTimeout(() => reject(new Error('Das Backend ist nach 90 Sekunden nicht bereit')), 90_000)
-    backend.once('exit', (code) => reject(new Error(`Das Backend hat sich beendet (Code ${code})`)))
-    backend.stdout?.on('data', (chunk: Buffer) => {
+    function cleanup() {
+      clearTimeout(timer)
+      backend.off('error', onError)
+      backend.off('exit', onExit)
+      backend.stdout?.off('data', onOutput)
+    }
+    function onError(error: Error) {
+      cleanup()
+      reject(error)
+    }
+    function onExit(code: number | null) {
+      onError(new Error(`Das Backend hat sich beendet (Code ${code})`))
+    }
+    function onOutput(chunk: Buffer) {
       output += chunk.toString()
-      const match = /Administratorkonto: (\S+)/.exec(output)
-      if (match && /Started AiDocumentsApplication/.test(output)) {
-        clearTimeout(timer)
-        resolvePromise(match[1])
+      const boundPort = port || Number(/Tomcat started on port (\d+)/.exec(output)?.[1] ?? 0)
+      if (boundPort && /Started AiDocumentsApplication/.test(output)) {
+        cleanup()
+        resolvePromise(boundPort)
       }
-    })
+    }
+    const timer = setTimeout(() => onError(new Error('Das Backend ist nach 90 Sekunden nicht bereit')), 90_000)
+    backend.once('error', onError)
+    backend.once('exit', onExit)
+    backend.stdout?.on('data', onOutput)
   })
 }
 
 async function stop(backend: ChildProcess) {
-  if (backend.exitCode !== null) return
+  if (!backend.pid || backend.exitCode !== null || backend.signalCode !== null) return
   const exited = new Promise((done) => backend.once('exit', done))
   backend.kill('SIGTERM')
-  const timeout = new Promise((done) => setTimeout(done, 20_000, 'timeout'))
-  if ((await Promise.race([exited, timeout])) === 'timeout') backend.kill('SIGKILL')
+  const timer = setTimeout(() => backend.kill('SIGKILL'), 20_000)
+  try {
+    await exited
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 /** Ein kleiner HTTP-Client mit Sitzungscookie und XSRF-Token – wie der Browser. */

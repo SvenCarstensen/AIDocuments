@@ -49,10 +49,8 @@
       "passkey": "Hyr me çelës kalimi"
     },
     "setup": {
-      "title": "Konfiguro AIDocuments",
+      "title": "Hapja e parë e AIDocuments",
       "subtitle": "Fillo duke krijuar llogarinë e administratorit. Më pas mund të shtosh përdorues të tjerë te cilësimet.",
-      "code": "Kodi i konfigurimit",
-      "codeHint": "Shfaqet në regjistrin e serverit gjatë nisjes (Docker: docker compose logs).",
       "adminAccount": "Llogaria e administratorit",
       "repeatPassword": "Përsërit fjalëkalimin",
       "submit": "Krijo llogarinë dhe fillo",

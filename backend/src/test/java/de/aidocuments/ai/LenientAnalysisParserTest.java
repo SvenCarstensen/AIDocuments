@@ -73,6 +73,9 @@ class LenientAnalysisParserTest {
         assertThat(DocumentAnalysis.parseDate("2025-03-14")).hasToString("2025-03-14");
         assertThat(DocumentAnalysis.parseDate(" 14.03.2025 ")).hasToString("2025-03-14");
         assertThat(DocumentAnalysis.parseDate("3.1.2025")).hasToString("2025-01-03");
+        assertThat(DocumentAnalysis.parseDate("14.03.25")).hasToString("2025-03-14");
+        assertThat(DocumentAnalysis.parseDate("31.04.2025")).isNull();
+        assertThat(DocumentAnalysis.parseDate("29.02.25")).isNull();
         assertThat(DocumentAnalysis.parseDate("März 2025")).isNull();
         assertThat(DocumentAnalysis.parseDate("")).isNull();
     }

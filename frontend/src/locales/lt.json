@@ -51,10 +51,8 @@
       "passkey": "Prisijungti su slaptarakčiu"
     },
     "setup": {
-      "title": "AIDocuments sąranka",
+      "title": "Pirmasis AIDocuments paleidimas",
       "subtitle": "Pirmiausia sukurkite administratoriaus paskyrą. Daugiau naudotojų galėsite pridėti vėliau nustatymuose.",
-      "code": "Sąrankos kodas",
-      "codeHint": "Rodomas serverio žurnale paleidžiant (Docker: docker compose logs).",
       "adminAccount": "Administratoriaus paskyra",
       "repeatPassword": "Pakartokite slaptažodį",
       "submit": "Sukurti paskyrą ir pradėti",

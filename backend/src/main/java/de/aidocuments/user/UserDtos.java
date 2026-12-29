@@ -4,6 +4,7 @@ import static de.aidocuments.i18n.ValidationMessages.NOT_BLANK;
 import static de.aidocuments.i18n.ValidationMessages.NOT_NULL;
 import static de.aidocuments.i18n.ValidationMessages.SIZE;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -56,11 +57,11 @@ public final class UserDtos {
             @NotBlank(message = NOT_BLANK) @Size(max = 50, message = SIZE) String code) {
     }
 
-    /** Ersteinrichtung: Administratorkonto plus Einrichtungscode aus dem Protokoll des Servers. */
+    /** Ersteinrichtung der Instanz mit einem Administratorkonto und optionaler Nutzungsart. */
+    @JsonIgnoreProperties("setupCode")
     public record SetupRequest(
             @NotBlank(message = NOT_BLANK) @Pattern(regexp = USERNAME_PATTERN, message = USERNAME_MESSAGE) String username,
             @NotBlank(message = NOT_BLANK) @Size(min = 8, max = 200, message = PASSWORD_MESSAGE) String password,
-            @NotBlank(message = NOT_BLANK) @Size(max = 100, message = SIZE) String setupCode,
             /* Nutzungsart; fehlt sie, fragt die Oberfläche später danach */
             de.aidocuments.license.LicenseService.Usage usage,
             /* Freischaltcode für Unternehmen – auch später in den Einstellungen möglich */

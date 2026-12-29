@@ -49,10 +49,8 @@
       "passkey": "Mat engem Passkey umellen"
     },
     "setup": {
-      "title": "AIDocuments ariichten",
+      "title": "Éischte Start vun AIDocuments",
       "subtitle": "Leet fir d’éischt den Administrateurskont un. Weider Benotzer kënnt Dir duerno an den Astellungen derbäisetzen.",
-      "code": "Ariichtungscode",
-      "codeHint": "Steet beim Start am Protokoll vum Server (Docker: docker compose logs).",
       "adminAccount": "Administrateurskont",
       "repeatPassword": "Passwuert widderhuelen",
       "submit": "Kont uleeën a lassleeën",

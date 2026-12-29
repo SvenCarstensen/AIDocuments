@@ -1,6 +1,7 @@
 package de.aidocuments;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.startsWith;
@@ -24,6 +25,7 @@ import de.aidocuments.document.DocumentStatus;
 import de.aidocuments.i18n.Msg;
 import de.aidocuments.i18n.MsgCodec;
 import de.aidocuments.importer.FolderImportService;
+import de.aidocuments.license.LicenseService;
 import de.aidocuments.mail.MailAccountRepository;
 import de.aidocuments.mail.MailSyncService;
 import jakarta.activation.DataHandler;
@@ -177,7 +179,7 @@ class ApplicationFlowTest {
     @Autowired
     de.aidocuments.contract.ContractService contractService;
     @Autowired
-    de.aidocuments.user.UserService userService;
+    LicenseService license;
     @Autowired
     de.aidocuments.reminder.ReminderNotifier reminderNotifier;
     @Autowired
@@ -199,31 +201,34 @@ class ApplicationFlowTest {
                 .andExpect(jsonPath("$.user").doesNotExist());
         mvc.perform(get("/api/documents")).andExpect(status().isUnauthorized());
 
-        String code = userService.setupCode();
-        mvc.perform(post("/api/auth/setup").with(csrf()).session(adminSession)
+        String account = """
+                {"username":"Chef","password":"test-Passwort-1"}""";
+        mvc.perform(post("/api/auth/setup")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"username\":\"Chef\",\"password\":\"kurz\",\"setupCode\":\"" + code + "\"}"))
-                .andExpect(status().isBadRequest());
-        // ohne den Einrichtungscode aus dem Protokoll kann niemand die frische Instanz übernehmen
-        mvc.perform(post("/api/auth/setup").with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"username\":\"angreifer\",\"password\":\"test-Passwort-9\"}"))
-                .andExpect(status().isBadRequest());
-        mvc.perform(post("/api/auth/setup").with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"username\":\"angreifer\",\"password\":\"test-Passwort-9\",\"setupCode\":\"AAAA-BBBB-CCCC\"}"))
-                .andExpect(status().isUnauthorized());
+                        .content(account))
+                .andExpect(status().isForbidden());
+        for (String invalid : List.of(
+                "{\"password\":\"test-Passwort-1\"}",
+                "{\"username\":\"Chef\"}",
+                "{\"username\":\"Chef\",\"password\":\"kurz\"}")) {
+            mvc.perform(post("/api/auth/setup").with(csrf())
+                            .contentType(MediaType.APPLICATION_JSON).content(invalid))
+                    .andExpect(status().isBadRequest());
+        }
         // ein falscher Freischaltcode richtet nichts halb ein
-        mvc.perform(post("/api/auth/setup").with(csrf()).session(adminSession)
+        mvc.perform(post("/api/auth/setup").with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"username\":\"Chef\",\"password\":\"test-Passwort-1\",\"setupCode\":\"" + code
-                                + "\",\"usage\":\"BUSINESS\",\"licenseCode\":\"AIDOCS-12345-67890\"}"))
+                        .content("""
+                                {"username":"Chef","password":"test-Passwort-1",
+                                 "usage":"BUSINESS","licenseCode":"AIDOCS-12345-67890"}"""))
                 .andExpect(status().isBadRequest());
-        assertThat(userService.setupRequired()).isTrue();
+        mvc.perform(get("/api/auth/status"))
+                .andExpect(jsonPath("$.setupRequired").value(true))
+                .andExpect(jsonPath("$.user").doesNotExist());
+        assertThat(license.status().state()).isEqualTo(LicenseService.State.UNSET);
         mvc.perform(post("/api/auth/setup").with(csrf()).session(adminSession)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"username\":\"Chef\",\"password\":\"test-Passwort-1\",\"setupCode\":\""
-                                + code.toLowerCase().replace("-", " ") + "\"}"))
+                        .content(account))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.username").value("chef"))
                 .andExpect(jsonPath("$.role").value("ADMIN"));
@@ -231,8 +236,10 @@ class ApplicationFlowTest {
         // die Ersteinrichtung ist einmalig und meldet direkt an
         mvc.perform(post("/api/auth/setup").with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"username\":\"zweiter\",\"password\":\"test-Passwort-2\",\"setupCode\":\"" + code + "\"}"))
+                        .content("""
+                                {"username":"zweiter","password":"test-Passwort-2","usage":"PRIVATE"}"""))
                 .andExpect(status().isConflict());
+        assertThat(license.status().state()).isEqualTo(LicenseService.State.UNSET);
         mvc.perform(get("/api/auth/status").session(adminSession))
                 .andExpect(jsonPath("$.setupRequired").value(false))
                 .andExpect(jsonPath("$.user.username").value("chef"))
@@ -3334,6 +3341,54 @@ class ApplicationFlowTest {
             request.setRemoteAddr("198.51.100.78");
             return request;
         })).andExpect(status().isOk());
+    }
+
+    @Test
+    @Order(39)
+    void newestSortsByUploadAndDateSortKeepsUndatedDocumentsLastAcrossPages() throws Exception {
+        String newerDate = uploadAs(adminSession, "Rechnung.pdf", "Datumssortierung Rechnung");
+        String sameDateLaterUpload = uploadAs(adminSession, "Quittung.pdf", "Datumssortierung Quittung");
+        String olderDate = uploadAs(adminSession, "Altakte.pdf", "Datumssortierung Altakte");
+        String undated = uploadAs(adminSession, "Notiz.pdf", "Datumssortierung Notiz");
+
+        List<String> ids = List.of(newerDate, sameDateLaterUpload, olderDate, undated);
+        String[] dates = {"2025-03-04", "2025-03-04", "1965-09-10", null};
+        LocalDate firstUpload = LocalDate.of(2026, 12, 1);
+        for (int i = 0; i < ids.size(); i++) {
+            long uploadedAt = firstUpload.plusDays(i).atStartOfDay(java.time.ZoneId.systemDefault())
+                    .toInstant().toEpochMilli();
+            jdbc.sql("UPDATE documents SET created_at = ? WHERE id = ?").params(uploadedAt, ids.get(i)).update();
+            var details = JSON.createObjectNode().put("category", "Datumssortierung").put("documentDate", dates[i]);
+            mvc.perform(put("/api/documents/" + ids.get(i)).with(csrf()).session(adminSession)
+                            .contentType(MediaType.APPLICATION_JSON).content(details.toString()))
+                    .andExpect(status().isOk());
+        }
+
+        mvc.perform(get("/api/documents").param("category", "Datumssortierung").param("sort", "newest")
+                        .param("size", "2").param("page", "0").session(adminSession))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(4))
+                .andExpect(jsonPath("$.items[*].id", contains(undated, olderDate)));
+        mvc.perform(get("/api/documents").param("category", "Datumssortierung").param("sort", "newest")
+                        .param("size", "2").param("page", "1").session(adminSession))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[*].id", contains(sameDateLaterUpload, newerDate)));
+
+        mvc.perform(get("/api/documents").param("category", "Datumssortierung").param("sort", "date")
+                        .param("size", "2").param("page", "0").session(adminSession))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(4))
+                .andExpect(jsonPath("$.items[*].id", contains(sameDateLaterUpload, newerDate)));
+        mvc.perform(get("/api/documents").param("category", "Datumssortierung").param("sort", "date")
+                        .param("size", "2").param("page", "1").session(adminSession))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[*].id", contains(olderDate, undated)));
+
+        String lastUpload = firstUpload.plusDays(3).toString();
+        mvc.perform(get("/api/documents").param("category", "Datumssortierung").param("sort", "date")
+                        .param("from", lastUpload).param("to", lastUpload).session(adminSession))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[*].id", contains(undated)));
     }
 
     /** Ein Bereich nur für eine Person mit dem angegebenen Recht. */

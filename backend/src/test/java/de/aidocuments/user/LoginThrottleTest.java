@@ -36,7 +36,6 @@ class LoginThrottleTest {
             assertThat(fail(throttle, "konto" + i, "198.51.100.7")).isTrue();
         }
         assertThat(throttle.begin("ganz-neu", "198.51.100.7")).isNull();
-        assertThat(throttle.begin(null, "198.51.100.7")).isNull(); // auch kein Raten des Einrichtungscodes
         assertThat(throttle.begin("konto0", "198.51.100.8")).isNotNull();
     }
 

@@ -49,10 +49,8 @@
       "passkey": "Logga in med lösennyckel"
     },
     "setup": {
-      "title": "Konfigurera AIDocuments",
+      "title": "Första gången du öppnar AIDocuments",
       "subtitle": "Börja med att skapa administratörskontot. Sedan kan du lägga till fler användare i inställningarna.",
-      "code": "Installationskod",
-      "codeHint": "Visas i serverns logg vid start (Docker: docker compose logs).",
       "adminAccount": "Administratörskonto",
       "repeatPassword": "Upprepa lösenord",
       "submit": "Skapa konto och kom igång",

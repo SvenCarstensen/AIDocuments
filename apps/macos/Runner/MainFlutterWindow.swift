@@ -2,6 +2,9 @@ import Cocoa
 import FlutterMacOS
 
 class MainFlutterWindow: NSWindow {
+  private var adminSettingsChannel: FlutterMethodChannel?
+  private var adminSettingsSheet: AdminSettingsSheet?
+
   override func awakeFromNib() {
     let flutterViewController = FlutterViewController()
     self.contentViewController = flutterViewController
@@ -15,9 +18,38 @@ class MainFlutterWindow: NSWindow {
     self.setFrameAutosaveName("MainWindow")
 
     RegisterGeneratedPlugins(registry: flutterViewController)
+    registerAdminSettingsChannel(for: flutterViewController)
     ModifierRepair.install()
 
     super.awakeFromNib()
+  }
+
+  private func registerAdminSettingsChannel(for controller: FlutterViewController) {
+    let channel = FlutterMethodChannel(
+      name: "de.appcreation.aidocuments/admin_settings",
+      binaryMessenger: controller.engine.binaryMessenger
+    )
+    channel.setMethodCallHandler { [weak self] call, result in
+      guard call.method == "open" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      guard let self, self.adminSettingsSheet == nil, self.attachedSheet == nil else {
+        result(FlutterError(code: "settings_busy", message: nil, details: nil))
+        return
+      }
+      guard let request = AdminSettingsRequest(arguments: call.arguments) else {
+        result(FlutterError(code: "settings_invalid", message: nil, details: nil))
+        return
+      }
+      let controller = AdminSettingsSheet(parent: self, request: request)
+      self.adminSettingsSheet = controller
+      controller.present { [weak self] in
+        self?.adminSettingsSheet = nil
+        result(nil)
+      }
+    }
+    adminSettingsChannel = channel
   }
 }
 

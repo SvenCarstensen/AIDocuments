@@ -52,10 +52,8 @@
       "passkey": "Logáil isteach le heochair rochtana"
     },
     "setup": {
-      "title": "Socraigh AIDocuments",
+      "title": "AIDocuments a oscailt den chéad uair",
       "subtitle": "Ar dtús, cruthaigh cuntas an riarthóra. Is féidir leat tuilleadh úsáideoirí a chur leis sna socruithe ina dhiaidh sin.",
-      "code": "Cód socraithe",
-      "codeHint": "Taispeántar é i loga an fhreastalaí ag an tosú (Docker: docker compose logs).",
       "adminAccount": "Cuntas riarthóra",
       "repeatPassword": "An pasfhocal arís",
       "submit": "Cruthaigh an cuntas agus tosaigh",
