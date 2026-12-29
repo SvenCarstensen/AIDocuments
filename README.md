@@ -181,7 +181,7 @@ cd frontend && npm run test:e2e
 ```
 
 They start a throwaway instance of their own – a backend on port 8091 with an empty temporary data directory (built
-with `./mvnw package -DskipTests` if `backend/target/aidocuments-backend-0.1.0.jar` is missing) and the Vite dev
+with `./mvnw package -DskipTests` if `backend/target/aidocuments-backend-1.0.1.jar` is missing) and the Vite dev
 server on port 5198 – create test accounts (an administrator with two-factor sign-in, a user with view-only access
 to an area) and generated PDFs, and delete everything afterwards; a running installation is not touched. They cover
 sign-in, contracts and the reminder they create, editing pages, the read-only view, e-mail notification settings,

@@ -12,7 +12,7 @@
 
     <groupId>de.aidocuments</groupId>
     <artifactId>aidocuments-backend</artifactId>
-    <version>0.1.0</version>
+    <version>1.0.1</version>
     <name>AIDocuments Backend</name>
     <description>Dokumentenverwaltung mit IMAP-Abruf, KI-Indizierung und Volltextsuche</description>
 
