@@ -824,6 +824,21 @@
       "DELETE": "Düzenleme ve silme"
     }
   },
+  "calendar": {
+    "title": "Takvim",
+    "hint": "Yapay zeka, belge analizinde randevuları ve son tarihleri tanır. Lütfen bilgileri orijinalinde kontrol et.",
+    "previous": "Önceki ay",
+    "next": "Sonraki ay",
+    "today": "Bugün",
+    "month": "Tüm ayı göster",
+    "empty": "Bu dönemde randevu yok.",
+    "scan": "Belgeleri randevu için kontrol et",
+    "scanHint": "Yapılandırılan yapay zeka, daha önce analiz edilen tüm belgeleri randevu ve son tarihler için kontrol eder. Ücret uygulanabilir. Mevcut sonuçlar ve randevular korunur.",
+    "scanProgress": "{{processed}} / {{total}} belge kontrol edildi · Yeni randevu {{added}} · Atlanan {{skipped}} · Başarısız {{failed}}",
+    "scanStopping": "Kontrol bu belgenin ardından duracak.",
+    "scanStopped": "Kontrol iptal edildi",
+    "scanDone": "Kontrol tamamlandı"
+  },
   "reminders": {
     "title": "Hatırlatıcılar",
     "cardTitle": "Hatırlatıcı",

@@ -1,5 +1,5 @@
 import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import { ChevronDown, FileArchive, FileSearch, FileSignature, FolderOpen, History, LayoutGrid, List, Loader2, SlidersHorizontal, Sparkles, X } from 'lucide-react'
+import { CalendarDays, ChevronDown, FileArchive, FileSearch, FileSignature, FolderOpen, History, LayoutGrid, List, Loader2, SlidersHorizontal, Sparkles, X } from 'lucide-react'
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -660,7 +660,6 @@ function useSectionOpen(name: string | undefined): [boolean, (open: boolean) => 
   return [open, change]
 }
 
-/** Menüpunkte Verträge und Historie, unten in der linken Leiste. */
 /** Hinweis, solange die Nutzungsart fehlt oder ein Unternehmen keinen gültigen Freischaltcode hat – sonst nichts. */
 function LicenseNotice({ status, isAdmin }: { status: LicenseStatus; isAdmin: boolean }) {
   const { t } = useTranslation()
@@ -696,6 +695,10 @@ function SideLinks({ license }: { license?: LicenseStatus }) {
   const summary = license ? licenseSummary(license, t) : null
   return (
     <div className="flex shrink-0 flex-col border-t border-line py-1.5">
+      <Link to="/calendar" className={link}>
+        <CalendarDays className="size-4" aria-hidden />
+        {t('calendar.title')}
+      </Link>
       <Link to="/contracts" className={link}>
         <FileSignature className="size-4" aria-hidden />
         {t('contracts.nav')}

@@ -824,6 +824,21 @@
       "DELETE": "Bewerken en verwijderen"
     }
   },
+  "calendar": {
+    "title": "Kalender",
+    "hint": "AI herkent afspraken en deadlines tijdens documentanalyse. Controleer de gegevens in het origineel, alstublieft.",
+    "previous": "Vorige maand",
+    "next": "Volgende maand",
+    "today": "Vandaag",
+    "month": "Hele maand weergeven",
+    "empty": "Geen afspraken in deze periode.",
+    "scan": "Documenten controleren op afspraken",
+    "scanHint": "De geconfigureerde AI controleert alle eerder geanalyseerde documenten op afspraken en deadlines. Er kunnen kosten in rekening worden gebracht. Bestaande resultaten en afspraken blijven behouden.",
+    "scanProgress": "Gecontroleerd {{processed}} van {{total}} documenten · Nieuwe afspraken {{added}} · Overgeslagen {{skipped}} · Mislukt {{failed}}",
+    "scanStopping": "De controle stopt na dit document.",
+    "scanStopped": "Controle geannuleerd",
+    "scanDone": "Controle voltooid"
+  },
   "reminders": {
     "title": "Opvolgingen",
     "cardTitle": "Opvolging",

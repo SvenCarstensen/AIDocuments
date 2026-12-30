@@ -824,6 +824,21 @@
       "DELETE": "Redaktim dhe fshirje"
     }
   },
+  "calendar": {
+    "title": "Kalendari",
+    "hint": "AI identifikon takimet dhe afatet gjatë analizës së dokumenteve. Ju lutemi kontrolloni detajet në dokumentin origjinal.",
+    "previous": "Muaji i kaluar",
+    "next": "Muaji tjetër",
+    "today": "Sot",
+    "month": "Shfaq muajin e plotë",
+    "empty": "Nuk ka takime në këtë periudhë.",
+    "scan": "Kontrollo dokumentet për takime",
+    "scanHint": "AI-ja e konfiguruar kontrollon të gjitha dokumentet e analizuara më parë për takime dhe afate. Mund të ngarkohen tarifa. Rezultatet dhe takimet ekzistuese ruhen.",
+    "scanProgress": "U kontrolluan {{processed}} nga {{total}} dokumente · Takime të reja {{added}} · Anashkaluar {{skipped}} · Dështuar {{failed}}",
+    "scanStopping": "Kontrolli do të ndalet pas këtij dokumenti.",
+    "scanStopped": "Kontrolli u anulua",
+    "scanDone": "Kontrolli përfundoi"
+  },
   "reminders": {
     "title": "Kujtesat",
     "cardTitle": "Kujtesa",

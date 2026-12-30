@@ -878,6 +878,21 @@
       "DELETE": "Editjar u tħassir"
     }
   },
+  "calendar": {
+    "title": "Kalendriju",
+    "hint": "L-IA tidentifika l-appuntamenti u l-iskadenzi waqt l-analiżi tad-dokumenti. Iċċekkja d-dettalji fid-dokument oriġinali.",
+    "previous": "Ix-xahar ta' qabel",
+    "next": "Ix-xahar ta' wara",
+    "today": "Illum",
+    "month": "Uri x-xahar kollu",
+    "empty": "L-ebda appuntament f'dan il-perjodu.",
+    "scan": "Iċċekkja d-dokumenti għal appuntamenti",
+    "scanHint": "L-AI ikkonfigurat jiċċekkja kull dokument analizzat qabel għal appuntamenti u skadenzi. Jista’ jkunu hemm ħlasijiet. Ir-riżultati u l-appuntamenti eżistenti jinżammu.",
+    "scanProgress": "Iċċekkjati {{processed}} minn {{total}} dokument · Appuntamenti ġodda {{added}} · Ssaltati {{skipped}} · Falliti {{failed}}",
+    "scanStopping": "Il-verifika tieqaf wara dan id-dokument.",
+    "scanStopped": "Verifika kkanċellata",
+    "scanDone": "Verifika lesta"
+  },
   "reminders": {
     "title": "Tfakkiriet",
     "cardTitle": "Tfakkira",

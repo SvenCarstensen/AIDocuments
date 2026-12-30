@@ -824,6 +824,21 @@
       "DELETE": "Breyta og eyða"
     }
   },
+  "calendar": {
+    "title": "Dagatal",
+    "hint": "Gervigreind greinir fundi og fresti við greiningu á skjölum. Athugaðu upplýsingarnar í upprunalegu skjölunum, vinsamlegast.",
+    "previous": "Fyrri mánuður",
+    "next": "Næsti mánuður",
+    "today": "Í dag",
+    "month": "Sýna heilan mánuð",
+    "empty": "Engir fundir á þessu tímabili.",
+    "scan": "Athuga skjöl fyrir fundi",
+    "scanHint": "Valin gervigreind leitar að fundum og frestum í öllum skjölum sem þegar hafa verið greind. Kostnaður getur fallið til. Fyrri niðurstöður og fundir varðveitast.",
+    "scanProgress": "Athugað {{processed}} af {{total}} skjölum · Nýir fundir {{added}} · Sleppt {{skipped}} · Mistókst {{failed}}",
+    "scanStopping": "Athugunin stoppar eftir þetta skjal.",
+    "scanStopped": "Athugun hætt",
+    "scanDone": "Athugun lokið"
+  },
   "reminders": {
     "title": "Áminningar",
     "cardTitle": "Áminning",

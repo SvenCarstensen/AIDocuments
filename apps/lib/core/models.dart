@@ -523,6 +523,17 @@ class SystemInfo {
   final LicenseStatus license;
 }
 
+class CalendarEntry {
+  CalendarEntry.fromJson(Json j)
+      : documentId = j['documentId'],
+        documentTitle = j['documentTitle'] ?? '',
+        date = j['date'],
+        time = j['time'] ?? '',
+        title = j['title'],
+        location = j['location'] ?? '';
+  final String documentId, documentTitle, date, time, title, location;
+}
+
 class Reminder {
   Reminder.fromJson(Json j)
       : id = j['id'],

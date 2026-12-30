@@ -18,6 +18,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.icegreen.greenmail.junit5.GreenMailExtension;
 import com.icegreen.greenmail.user.GreenMailUser;
 import com.icegreen.greenmail.util.ServerSetupTest;
+import de.aidocuments.ai.DocumentAnalysis.Appointment;
 import de.aidocuments.document.Document;
 import de.aidocuments.document.DocumentRepository;
 import de.aidocuments.document.DocumentSource;
@@ -2659,7 +2660,7 @@ class ApplicationFlowTest {
     @Test
     @Order(29)
     void everyPageOfTheInterfaceCanBeReloaded() throws Exception {
-        for (String page : List.of("/documents", "/documents/abc", "/history", "/reminders", "/contracts",
+        for (String page : List.of("/documents", "/documents/abc", "/history", "/reminders", "/calendar", "/contracts",
                 "/duplicates/abc", "/settings", "/settings/backup", "/s/token")) {
             mvc.perform(get(page)).andExpect(status().isOk())
                     .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers
@@ -3389,6 +3390,145 @@ class ApplicationFlowTest {
                         .param("from", lastUpload).param("to", lastUpload).session(adminSession))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.items[*].id", contains(undated)));
+    }
+
+    @Test
+    @Order(40)
+    void calendarShowsSortedAppointmentsPerAreaAndHandlesTrash() throws Exception {
+        mvc.perform(get("/api/calendar").param("month", "2026-03")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/calendar").session(adminSession)).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/calendar").param("month", "2026-13").session(adminSession))
+                .andExpect(status().isBadRequest());
+
+        MockHttpSession reader = userWithSession("calendarreader");
+        String docId = uploadAs(adminSession, "calendar-a.pdf", "Termin A");
+        Document doc = documents.findById(docId).orElseThrow();
+        documents.saveAnalysis(doc, List.of(
+                new Appointment("Später", "2026-03-31", "14:30", "Raum B"),
+                new Appointment("Früher", "2026-03-31", "09:15", "Raum A"),
+                new Appointment("Nächster Monat", "2026-04-01", "10:00", "Raum C")));
+
+        mvc.perform(get("/api/calendar").param("month", "2026-03").session(reader))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[0].documentId").value(docId))
+                .andExpect(jsonPath("$[0].documentTitle").isString())
+                .andExpect(jsonPath("$[0].date").value("2026-03-31"))
+                .andExpect(jsonPath("$[0].time").value("09:15"))
+                .andExpect(jsonPath("$[0].title").value("Früher"))
+                .andExpect(jsonPath("$[0].location").value("Raum A"))
+                .andExpect(jsonPath("$[*].title", contains("Früher", "Später")));
+        mvc.perform(get("/api/calendar").param("month", "2026-04").session(reader))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].title", contains("Nächster Monat")));
+
+        // Ohne verwertbare Terminliste bleiben die bisherigen Einträge erhalten.
+        documents.saveAnalysis(doc, null);
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM document_appointments WHERE document_id = ?")
+                .param(docId).query(Integer.class).single()).isEqualTo(3);
+
+        documents.saveAnalysis(doc, List.of(new Appointment("Ersetzt", "2026-03-11", "08:00", "Raum D")));
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM document_appointments WHERE document_id = ?")
+                .param(docId).query(Integer.class).single()).isEqualTo(1);
+        mvc.perform(get("/api/calendar").param("month", "2026-03").session(reader))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].title", contains("Ersetzt")));
+
+        String hiddenArea = jsonValue(mvc.perform(post("/api/areas").with(csrf()).session(adminSession)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"Kalender Privat\",\"everyone\":false,\"memberIds\":[]}"))
+                .andExpect(status().isCreated()).andReturn(), "$.id");
+        String hiddenId = uploadInto(adminSession, hiddenArea, "calendar-hidden.pdf", "Termin Hidden");
+        documents.saveAnalysis(documents.findById(hiddenId).orElseThrow(),
+                List.of(new Appointment("Versteckt", "2026-03-12", "11:00", "Raum E")));
+        mvc.perform(get("/api/calendar").param("month", "2026-03").session(reader))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].title", contains("Ersetzt")));
+        mvc.perform(get("/api/calendar").param("month", "2026-03").session(adminSession))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].title", contains("Ersetzt", "Versteckt")));
+
+        documents.saveAnalysis(documents.findById(hiddenId).orElseThrow(), List.of());
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM document_appointments WHERE document_id = ?")
+                .param(hiddenId).query(Integer.class).single()).isZero();
+
+        mvc.perform(delete("/api/documents/" + docId).with(csrf()).session(adminSession))
+                .andExpect(status().isNoContent());
+        mvc.perform(get("/api/calendar").param("month", "2026-03").session(reader))
+                .andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(0)));
+        mvc.perform(post("/api/history/" + historyEntryId(docId, "DELETED") + "/undo").with(csrf()).session(adminSession))
+                .andExpect(status().isOk());
+        mvc.perform(get("/api/calendar").param("month", "2026-03").session(reader))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].title", contains("Ersetzt")));
+
+        mvc.perform(delete("/api/documents/" + docId).with(csrf()).session(adminSession))
+                .andExpect(status().isNoContent());
+        jdbc.sql("UPDATE deleted_documents SET deleted_at = ? WHERE id = ?")
+                .param(Instant.now().minus(Duration.ofDays(31)).toEpochMilli()).param(docId).update();
+        documentService.purgeTrash();
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM document_appointments WHERE document_id = ?")
+                .param(docId).query(Integer.class).single()).isZero();
+        mvc.perform(get("/api/calendar").param("month", "2026-03").session(reader))
+                .andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(0)));
+    }
+
+    @Test
+    @Order(41)
+    void appointmentScanOnlyAppendsToTheCalendarAndIsRestrictedToAdministrators() throws Exception {
+        String path = "/api/settings/ai/appointments";
+        MockHttpSession reader = userWithSession("scanreader");
+        mvc.perform(get(path).session(reader)).andExpect(status().isForbidden());
+        mvc.perform(post(path).with(csrf()).session(reader)).andExpect(status().isForbidden());
+        mvc.perform(delete(path).with(csrf()).session(reader)).andExpect(status().isForbidden());
+        mvc.perform(get(path).session(adminSession)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("IDLE"));
+
+        String id = uploadAs(adminSession, "scan.pdf", "Volltext der nachträglichen Prüfung");
+        Document doc = documents.findById(id).orElseThrow();
+        doc.setTitle("Manuell bearbeiteter Titel");
+        doc.setSummary("Vorhandene Analyse");
+        doc.replaceTags(List.of("manuell", "archiv"));
+        doc.replaceKeyFacts(List.of(new de.aidocuments.document.KeyFact("Frist", "01.03.2030")));
+        doc.setStatus(DocumentStatus.TEXT_ONLY);
+        documents.save(doc);
+        assertThat(documents.indexedIds()).doesNotContain(id);
+        doc.setStatus(DocumentStatus.INDEXED);
+        Appointment old = new Appointment("Besprechung", "2030-03-01", "09:00", "Büro");
+        Appointment next = new Appointment("Abgabe", "2030-03-01", "", "");
+        documents.saveAnalysis(doc, List.of(old));
+        assertThat(documents.indexedIds()).containsOnlyOnce(id);
+        var before = jdbc.sql("SELECT * FROM documents WHERE id = ?").param(id).query().singleRow();
+        var text = jdbc.sql("SELECT * FROM document_texts WHERE document_id = ?").param(id).query().singleRow();
+        var found = List.of(new Appointment("BESPRECHUNG", old.date(), old.time(), ""), next);
+        assertThat(documents.addAppointments(doc, found)).isOne();
+        assertThat(documents.addAppointments(doc, found)).isZero();
+        // Zwei Fristen ohne Uhrzeit am selben Tag. Die KI darf die Reihenfolge und die Titel variieren.
+        var payment = new Appointment("Zahlung", next.date(), "", "");
+        assertThat(documents.addAppointments(doc, List.of(payment, next))).isOne();
+        assertThat(documents.addAppointments(doc, List.of(
+                new Appointment("Abgabefrist", next.date(), "", ""),
+                new Appointment("Zahlungsziel", payment.date(), "", ""),
+                new Appointment("Gespräch", old.date(), old.time(), "Büro")))).isZero();
+        assertThat(documents.addAppointments(doc, List.of())).isZero();
+        assertThat(jdbc.sql("SELECT * FROM documents WHERE id = ?").param(id).query().singleRow()).isEqualTo(before);
+        assertThat(jdbc.sql("SELECT * FROM document_texts WHERE document_id = ?").param(id).query().singleRow())
+                .isEqualTo(text);
+        mvc.perform(get("/api/calendar").param("month", "2030-03").session(adminSession))
+                .andExpect(jsonPath("$[*].title", contains("Abgabe", "Zahlung", "Besprechung")))
+                .andExpect(jsonPath("$[2].location").value("Büro"));
+
+        Document changed = documents.findById(id).orElseThrow();
+        changed.setModifiedAt(Instant.now());
+        documents.save(changed);
+        var outdated = List.of(new Appointment("Veraltet", "2030-03-02", "", ""));
+        assertThat(documents.addAppointments(doc, outdated)).isEqualTo(-1);
+        mvc.perform(delete("/api/documents/" + id).with(csrf()).session(adminSession))
+                .andExpect(status().isNoContent());
+        assertThat(documents.indexedIds()).doesNotContain(id);
+        assertThat(documents.addAppointments(changed, outdated)).isEqualTo(-1);
+        assertThat(jdbc.sql("SELECT COUNT(*) FROM document_appointments WHERE document_id = ?")
+                .param(id).query(Integer.class).single()).isEqualTo(3);
     }
 
     /** Ein Bereich nur für eine Person mit dem angegebenen Recht. */

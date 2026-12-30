@@ -12,7 +12,7 @@ public class SpaController {
 
     /** Alle Seiten der Oberfläche (frontend/src/App.tsx) – sonst schlägt Neuladen oder ein Lesezeichen fehl. */
     @GetMapping({"/documents", "/documents/**", "/settings", "/settings/**", "/history", "/reminders", "/contracts",
-            "/duplicates/**"})
+            "/calendar", "/duplicates/**"})
     public String forward() {
         return "forward:/index.html";
     }

@@ -860,6 +860,21 @@
       "DELETE": "Redaguoti ir ištrinti"
     }
   },
+  "calendar": {
+    "title": "Kalendorius",
+    "hint": "Dirbtinis intelektas dokumentų analizės metu atpažįsta susitikimus ir terminus. Prašome patikrinti duomenis originale.",
+    "previous": "Ankstesnis mėnuo",
+    "next": "Kitas mėnuo",
+    "today": "Šiandien",
+    "month": "Rodyti visą mėnesį",
+    "empty": "Šiuo laikotarpiu susitikimų nėra.",
+    "scan": "Patikrinkite dokumentus dėl susitikimų",
+    "scanHint": "Nustatytas DI patikrina visus anksčiau išanalizuotus dokumentus dėl susitikimų ir terminų. Gali būti taikomi mokesčiai. Esami rezultatai ir susitikimai išsaugomi.",
+    "scanProgress": "Patikrinta {{processed}} iš {{total}} dokumentų · Naujų susitikimų {{added}} · Praleista {{skipped}} · Nepavyko {{failed}}",
+    "scanStopping": "Patikrinimas sustos po šio dokumento.",
+    "scanStopped": "Patikrinimas atšauktas",
+    "scanDone": "Patikrinimas baigtas"
+  },
   "reminders": {
     "title": "Priminimai",
     "cardTitle": "Priminimas",

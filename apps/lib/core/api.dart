@@ -316,7 +316,13 @@ class Api {
           body: {'recipient': recipient, 'canEdit': canEdit, 'expiresInDays': expiresInDays}));
   Future<void> revokeShare(String id, String shareId) => delete('/api/documents/$id/shares/$shareId');
 
-  // ---------- Wiedervorlage und Verträge ----------
+  // ---------- Kalender, Wiedervorlage und Verträge ----------
+
+  Future<List<CalendarEntry>> calendar(String month) async =>
+      ((await get('/api/calendar', query: {'month': month})) as List).map((e) => CalendarEntry.fromJson(e)).toList();
+
+  Future<Json> appointmentScan(String method) async =>
+      (await _request(method, '/api/settings/ai/appointments')).data as Json;
 
   Future<RemindersOverview> reminders({required bool mine}) async =>
       RemindersOverview.fromJson(await get('/api/reminders', query: {'mine': mine}));

@@ -824,6 +824,21 @@
       "DELETE": "Redigere og slette"
     }
   },
+  "calendar": {
+    "title": "Kalender",
+    "hint": "AI gjenkjenner avtaler og frister under dokumentanalyse. Vennligst sjekk opplysningene i originalen.",
+    "previous": "Forrige måned",
+    "next": "Neste måned",
+    "today": "I dag",
+    "month": "Vis hele måneden",
+    "empty": "Ingen avtaler i denne perioden.",
+    "scan": "Sjekk dokumenter for avtaler",
+    "scanHint": "Den konfigurerte AI-en sjekker alle tidligere analyserte dokumenter for avtaler og frister. Det kan påløpe kostnader. Eksisterende resultater og avtaler bevares.",
+    "scanProgress": "Sjekket {{processed}} av {{total}} dokumenter · Nye avtaler {{added}} · Hoppet over {{skipped}} · Mislykket {{failed}}",
+    "scanStopping": "Sjekken stopper etter dette dokumentet.",
+    "scanStopped": "Sjekk avbrutt",
+    "scanDone": "Sjekk fullført"
+  },
   "reminders": {
     "title": "Oppfølginger",
     "cardTitle": "Oppfølging",

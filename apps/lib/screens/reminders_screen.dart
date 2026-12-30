@@ -10,6 +10,7 @@ import '../core/session.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../widgets/reminders.dart';
+import 'calendar_screen.dart';
 
 class RemindersScreen extends StatefulWidget {
   const RemindersScreen({super.key});
@@ -35,7 +36,16 @@ class _RemindersScreenState extends State<RemindersScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(t('reminders.title'))),
+    appBar: AppBar(
+      title: Text(t('reminders.title')),
+      actions: [
+        IconButton(
+          tooltip: t('calendar.title'),
+          icon: const Icon(Icons.calendar_month_outlined),
+          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CalendarScreen())),
+        ),
+      ],
+    ),
     body: Column(
       children: [
         Padding(

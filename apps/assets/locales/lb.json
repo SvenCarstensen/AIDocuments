@@ -824,6 +824,21 @@
       "DELETE": "Beaarbechten a läschen"
     }
   },
+  "calendar": {
+    "title": "Kalender",
+    "hint": "D’KI erkennt Rendez-vousen an Delaië bei der Analys vun Dokumenter. Kontrolléier d’Donnéeën am Original.",
+    "previous": "Viregten Mount",
+    "next": "Nächste Mount",
+    "today": "Haut",
+    "month": "Ganzen Mount weisen",
+    "empty": "Keng Rendez-vousen an dësem Zäitraum.",
+    "scan": "Dokumenter op Rendez-vous kontrolléieren",
+    "scanHint": "D'konfiguréiert KI kontrolléiert all virdrun analyséiert Dokumenter op Rendez-vous a Fristen. Et kënne Käschten entstoen. Déi aktuell Resultater a Rendez-vous bleiwen erhalen.",
+    "scanProgress": "{{processed}} vu {{total}} Dokumenter kontrolléiert · Nei Rendez-vous {{added}} · Iwwersprongen {{skipped}} · Feeler {{failed}}",
+    "scanStopping": "D'Kontroll hält no dësem Dokument op.",
+    "scanStopped": "Kontroll ofgebrach",
+    "scanDone": "Kontroll fäerdeg"
+  },
   "reminders": {
     "title": "Erënnerungen",
     "cardTitle": "Erënnerung",

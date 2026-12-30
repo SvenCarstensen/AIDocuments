@@ -6,6 +6,7 @@ import { Button, Logo, Spinner } from './components/ui'
 import { api, errorMessage } from './lib/api'
 import { AuthProvider, useAuthStatus } from './lib/auth'
 import { LoginPage, SetupPage, TwoFactorRequiredPage } from './pages/AuthPages'
+import { CalendarPage } from './pages/CalendarPage'
 import { DocumentPage } from './pages/DocumentPage'
 import { DocumentsPage } from './pages/DocumentsPage'
 import { DuplicatePage } from './pages/DuplicatePage'
@@ -66,6 +67,7 @@ export default function App() {
           <Route path="/documents" element={<DocumentsPage />} />
           <Route path="/documents/:id" element={<DocumentPage />} />
           <Route path="/history" element={<HistoryPage />} />
+          <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/reminders" element={<RemindersPage />} />
           <Route path="/contracts" element={<ContractsPage />} />
           <Route path="/duplicates/:id" element={<DuplicatePage />} />

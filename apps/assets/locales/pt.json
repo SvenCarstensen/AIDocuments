@@ -842,6 +842,21 @@
       "DELETE": "Editar e eliminar"
     }
   },
+  "calendar": {
+    "title": "Calendário",
+    "hint": "A IA identifica compromissos e prazos durante a análise de documentos. Verifica os dados no original, por favor.",
+    "previous": "Mês anterior",
+    "next": "Mês seguinte",
+    "today": "Hoje",
+    "month": "Mostrar mês inteiro",
+    "empty": "Sem compromissos neste período.",
+    "scan": "Verificar documentos em busca de compromissos",
+    "scanHint": "A IA configurada verifica todos os documentos previamente analisados em busca de compromissos e prazos. Podem ser aplicadas taxas. Os resultados e compromissos existentes são preservados.",
+    "scanProgress": "Verificados {{processed}} de {{total}} documentos · Novos compromissos {{added}} · Ignorados {{skipped}} · Falhados {{failed}}",
+    "scanStopping": "A verificação terminará após este documento.",
+    "scanStopped": "Verificação cancelada",
+    "scanDone": "Verificação concluída"
+  },
   "reminders": {
     "title": "Lembretes",
     "cardTitle": "Lembrete",

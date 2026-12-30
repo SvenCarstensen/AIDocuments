@@ -824,6 +824,21 @@
       "DELETE": "Szerkesztés és törlés"
     }
   },
+  "calendar": {
+    "title": "Naptár",
+    "hint": "A mesterséges intelligencia azonosítja a találkozókat és határidőket a dokumentumelemzés során. Kérlek, ellenőrizd az adatokat az eredetiben.",
+    "previous": "Előző hónap",
+    "next": "Következő hónap",
+    "today": "Ma",
+    "month": "Teljes hónap megjelenítése",
+    "empty": "Nincs találkozó ebben az időszakban.",
+    "scan": "Időpontok keresése a dokumentumokban",
+    "scanHint": "A beállított mesterséges intelligencia átvizsgálja az összes korábban elemezett dokumentumot időpontok és határidők után. A szolgáltatás díjköteles lehet. A meglévő eredmények és időpontok megmaradnak.",
+    "scanProgress": "Ellenőrizve: {{processed}} / {{total}} dokumentum · Új időpontok: {{added}} · Kihagyva: {{skipped}} · Sikertelen: {{failed}}",
+    "scanStopping": "Az ellenőrzés leáll ezen dokumentum után.",
+    "scanStopped": "Ellenőrzés megszakítva",
+    "scanDone": "Ellenőrzés befejezve"
+  },
   "reminders": {
     "title": "Emlékeztetők",
     "cardTitle": "Emlékeztető",

@@ -842,6 +842,21 @@
       "DELETE": "Rediģēt un dzēst"
     }
   },
+  "calendar": {
+    "title": "Kalendārs",
+    "hint": "Mākslīgais intelekts dokumentu analīzē atpazīst tikšanās un termiņus. Lūdzu, pārbaudi datus oriģinālā.",
+    "previous": "Iepriekšējais mēnesis",
+    "next": "Nākamais mēnesis",
+    "today": "Šodien",
+    "month": "Rādīt visu mēnesi",
+    "empty": "Šajā periodā nav tikšanos.",
+    "scan": "Meklēt dokumentos tikšanās laikus",
+    "scanHint": "Konfigurētais MI meklē tikšanās laikus un termiņus visos iepriekš analizētajos dokumentos. Var tikt piemērota maksa. Esošie rezultāti un tikšanās tiek saglabāti.",
+    "scanProgress": "Pārbaudīti {{processed}} no {{total}} dokumentiem · Jaunas tikšanās {{added}} · Izlaisti {{skipped}} · Neizdevies {{failed}}",
+    "scanStopping": "Pārbaude tiks apturēta pēc šī dokumenta.",
+    "scanStopped": "Pārbaude atcelta",
+    "scanDone": "Pārbaude pabeigta"
+  },
   "reminders": {
     "title": "Atgādinājumi",
     "cardTitle": "Atgādinājums",

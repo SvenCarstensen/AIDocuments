@@ -824,6 +824,21 @@
       "DELETE": "Redigera och radera"
     }
   },
+  "calendar": {
+    "title": "Kalender",
+    "hint": "AI identifierar möten och deadlines vid dokumentanalys. Kontrollera gärna uppgifterna i originalet.",
+    "previous": "Föregående månad",
+    "next": "Nästa månad",
+    "today": "Idag",
+    "month": "Visa hela månaden",
+    "empty": "Inga möten under denna period.",
+    "scan": "Kontrollera dokument för möten",
+    "scanHint": "Den konfigurerade AI:n kontrollerar alla tidigare analyserade dokument för möten och deadlines. Kostnader kan tillkomma. Befintliga resultat och möten bevaras.",
+    "scanProgress": "Kontrollerade {{processed}} av {{total}} dokument · Nya möten {{added}} · Överhoppade {{skipped}} · Misslyckade {{failed}}",
+    "scanStopping": "Kontrollen stoppas efter detta dokument.",
+    "scanStopped": "Kontroll avbruten",
+    "scanDone": "Kontroll slutförd"
+  },
   "reminders": {
     "title": "Uppföljningar",
     "cardTitle": "Uppföljning",

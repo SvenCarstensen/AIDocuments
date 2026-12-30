@@ -824,6 +824,21 @@
       "DELETE": "Muutmine ja kustutamine"
     }
   },
+  "calendar": {
+    "title": "Kalender",
+    "hint": "Tehisintellekt tuvastab dokumentide analüüsi käigus kohtumised ja tähtajad. Palun kontrolli andmeid originaalist.",
+    "previous": "Eelmine kuu",
+    "next": "Järgmine kuu",
+    "today": "Täna",
+    "month": "Näita kogu kuud",
+    "empty": "Sel perioodil pole kohtumisi.",
+    "scan": "Kontrolli dokumente kohtumiste osas",
+    "scanHint": "Seadistatud tehisintellekt kontrollib kõiki varem analüüsitud dokumente kohtumiste ja tähtaegade osas. Võib tekkida tasusid. Olemasolevad tulemused ja kohtumised säilivad.",
+    "scanProgress": "Kontrollitud {{processed}} / {{total}} dokumenti · Uusi kohtumisi {{added}} · Vahele jäetud {{skipped}} · Ebaõnnestunud {{failed}}",
+    "scanStopping": "Kontroll peatub pärast seda dokumenti.",
+    "scanStopped": "Kontroll tühistatud",
+    "scanDone": "Kontroll valmis"
+  },
   "reminders": {
     "title": "Meeldetuletused",
     "cardTitle": "Meeldetuletus",

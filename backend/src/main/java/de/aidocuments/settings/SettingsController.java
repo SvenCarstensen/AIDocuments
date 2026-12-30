@@ -2,6 +2,7 @@ package de.aidocuments.settings;
 
 import de.aidocuments.ai.AiAnalysisService;
 import de.aidocuments.ai.AiException;
+import de.aidocuments.document.AppointmentScan;
 import de.aidocuments.i18n.Messages;
 import de.aidocuments.importer.FolderImportService;
 import de.aidocuments.importer.ImportScheduler;
@@ -14,6 +15,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -37,19 +39,21 @@ public class SettingsController {
 
     private final AiSettingsService aiSettings;
     private final AiAnalysisService aiService;
+    private final AppointmentScan appointmentScan;
     private final ImportSettingsService importSettings;
     private final FolderImportService folderImport;
     private final ImportScheduler scheduler;
     private final ThreadPoolTaskExecutor executor;
     private final Messages messages;
 
-    public SettingsController(AiSettingsService aiSettings, AiAnalysisService aiService,
+    public SettingsController(AiSettingsService aiSettings, AiAnalysisService aiService, AppointmentScan appointmentScan,
                               ImportSettingsService importSettings, FolderImportService folderImport,
                               ImportScheduler scheduler,
                               @Qualifier("importExecutor") ThreadPoolTaskExecutor executor, Messages messages) {
         this.messages = messages;
         this.aiSettings = aiSettings;
         this.aiService = aiService;
+        this.appointmentScan = appointmentScan;
         this.importSettings = importSettings;
         this.folderImport = folderImport;
         this.scheduler = scheduler;
@@ -74,6 +78,21 @@ public class SettingsController {
         } catch (AiException e) {
             return new TestResultDto(false, messages.render(e.msg()));
         }
+    }
+
+    @GetMapping("/ai/appointments")
+    public AppointmentScan.Progress appointmentScan() {
+        return appointmentScan.status();
+    }
+
+    @PostMapping("/ai/appointments")
+    public AppointmentScan.Progress startAppointmentScan() {
+        return appointmentScan.start();
+    }
+
+    @DeleteMapping("/ai/appointments")
+    public AppointmentScan.Progress cancelAppointmentScan() {
+        return appointmentScan.cancel();
     }
 
     /** Modell-IDs, die der gespeicherte Server anbietet – als Auswahlhilfe im Formular. */

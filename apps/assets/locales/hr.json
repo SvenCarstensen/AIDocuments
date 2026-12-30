@@ -842,6 +842,21 @@
       "DELETE": "Uređivanje i brisanje"
     }
   },
+  "calendar": {
+    "title": "Kalendar",
+    "hint": "Umjetna inteligencija prepoznaje sastanke i rokove prilikom analize dokumenata. Molimo provjerite podatke u izvorniku.",
+    "previous": "Prethodni mjesec",
+    "next": "Sljedeći mjesec",
+    "today": "Danas",
+    "month": "Prikaži cijeli mjesec",
+    "empty": "Nema sastanaka u ovom razdoblju.",
+    "scan": "Provjeri dokumente za termine",
+    "scanHint": "Konfigurirana umjetna inteligencija provjerava sve prethodno analizirane dokumente za termine i rokove. Mogu nastati troškovi. Postojeći rezultati i termini ostaju sačuvani.",
+    "scanProgress": "Provjereno {{processed}} od {{total}} dokumenata · Novi termini {{added}} · Preskočeno {{skipped}} · Neuspjelo {{failed}}",
+    "scanStopping": "Provjera će se zaustaviti nakon ovog dokumenta.",
+    "scanStopped": "Provjera otkazana",
+    "scanDone": "Provjera dovršena"
+  },
   "reminders": {
     "title": "Podsjetnici",
     "cardTitle": "Podsjetnik",

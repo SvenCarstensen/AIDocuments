@@ -48,6 +48,7 @@ class DocumentProcessorDateTest {
             savedDate = doc.getDocumentDate();
             return doc;
         });
+        doAnswer(call -> documents.save(doc)).when(documents).saveAnalysis(any(), any());
         FileStorage storage = mock(FileStorage.class);
         when(storage.resolve(doc.getStoragePath())).thenReturn(PDF);
         when(pdfExtractor.extract(any(), any())).thenReturn(new PdfExtractor.PdfContent(1, """
@@ -221,13 +222,28 @@ class DocumentProcessorDateTest {
         assertThat(doc.getTitle()).isEqualTo("Rechnung");
     }
 
+    @Test
+    void savesAppointmentsOnlyWhenAnalysisSucceeds() throws Exception {
+        var event = new DocumentAnalysis.Appointment("Wartung", "2030-01-02", "09:30", "Werk");
+        var analysis = new DocumentAnalysis("Wartung", "Besuch", "Brief", "", "2025-03-17", "de",
+                List.of("wartung"), List.of(), List.of(event, event), "");
+        when(ai.analyze(any())).thenReturn(new AiAnalysisService.Result(analysis, false, List.of()))
+                .thenThrow(new AiException(Msg.of("ai.error.timeout")));
+
+        processor.process(doc.getId());
+        verify(documents).saveAnalysis(doc, List.of(event));
+        processor.process(doc.getId());
+        assertThat(doc.getStatus()).isEqualTo(DocumentStatus.FAILED);
+        verify(documents).saveAnalysis(any(), any());
+    }
+
     private static AiAnalysisService.Result analysisWithDate(String date) {
         return analysisWithDate(date, "");
     }
 
     private static AiAnalysisService.Result analysisWithDate(String date, String fullText) {
         var analysis = new DocumentAnalysis("Rechnung", "Wartung", "Rechnung", "Beispielwerk", date, "de",
-                List.of(), List.of(), fullText);
+                List.of(), List.of(), List.of(), fullText);
         return new AiAnalysisService.Result(analysis, !fullText.isBlank(), List.of());
     }
 }

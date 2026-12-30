@@ -77,7 +77,10 @@ class OpenAiChatClientTest {
         assertThat(userContent.path(1).path("text").asText()).isEqualTo("Aufgabe");
         JsonNode function = request.path("tools").path(0).path("function");
         assertThat(function.path("name").asText()).isEqualTo("dokument_erschliessen");
-        assertThat(function.path("parameters").path("required")).hasSize(9);
+        assertThat(function.path("parameters").path("required")).hasSize(10)
+                .extracting(JsonNode::asText).contains("appointments");
+        assertThat(function.at("/parameters/properties/appointments/items/required"))
+                .extracting(JsonNode::asText).containsExactlyInAnyOrder("title", "date", "time", "location");
         assertThat(function.path("parameters").path("properties").path("keyFacts").path("items").path("required"))
                 .hasSize(2);
         assertThat(request.path("tool_choice").asText()).isEqualTo("auto");

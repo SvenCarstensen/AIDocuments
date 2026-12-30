@@ -599,6 +599,7 @@ public class DocumentService {
                 shares.forget(doc.getId());
                 reminders.forgetDocument(doc.getId());
                 contracts.delete(doc.getId());
+                documents.deleteAppointments(doc.getId());
                 documents.removeFromTrash(doc.getId());
                 log.info("Dokument {} endgültig gelöscht (Papierkorb)", doc.getId());
             } catch (RuntimeException e) {

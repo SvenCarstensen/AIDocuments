@@ -842,6 +842,21 @@
       "DELETE": "Editar y eliminar"
     }
   },
+  "calendar": {
+    "title": "Calendario",
+    "hint": "La IA detecta citas y plazos durante el análisis de documentos. Revisa los datos en el original, por favor.",
+    "previous": "Mes anterior",
+    "next": "Mes siguiente",
+    "today": "Hoy",
+    "month": "Mostrar mes completo",
+    "empty": "No hay citas en este período.",
+    "scan": "Revisar documentos en busca de citas",
+    "scanHint": "La IA configurada revisa todos los documentos analizados previamente en busca de citas y plazos. Pueden aplicarse cargos. Se conservan los resultados y las citas existentes.",
+    "scanProgress": "Revisados {{processed}} de {{total}} documentos · Citas nuevas {{added}} · Omitidos {{skipped}} · Fallidos {{failed}}",
+    "scanStopping": "La revisión se detendrá después de este documento.",
+    "scanStopped": "Revisión cancelada",
+    "scanDone": "Revisión completada"
+  },
   "reminders": {
     "title": "Recordatorios",
     "cardTitle": "Recordatorio",

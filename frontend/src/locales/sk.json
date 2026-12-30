@@ -860,6 +860,21 @@
       "DELETE": "Úpravy a odstraňovanie"
     }
   },
+  "calendar": {
+    "title": "Kalendár",
+    "hint": "Umelá inteligencia pri analýze dokumentov rozpoznáva termíny a lehoty. Skontrolujte prosím údaje v origináli.",
+    "previous": "Predchádzajúci mesiac",
+    "next": "Ďalší mesiac",
+    "today": "Dnes",
+    "month": "Zobraziť celý mesiac",
+    "empty": "V tomto období nie sú žiadne termíny.",
+    "scan": "Vyhľadať termíny v dokumentoch",
+    "scanHint": "Nakonfigurovaná AI prehľadá všetky predtým analyzované dokumenty a vyhľadá v nich termíny a lehoty. Môžu vzniknúť poplatky. Existujúce výsledky a termíny zostanú zachované.",
+    "scanProgress": "Prehľadané {{processed}} z {{total}} dokumentov · Nové termíny {{added}} · Preskočené {{skipped}} · Chyby {{failed}}",
+    "scanStopping": "Vyhľadávanie sa zastaví po tomto dokumente.",
+    "scanStopped": "Vyhľadávanie zrušené",
+    "scanDone": "Vyhľadávanie dokončené"
+  },
   "reminders": {
     "title": "Pripomenutia",
     "cardTitle": "Pripomenutie",

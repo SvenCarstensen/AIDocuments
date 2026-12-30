@@ -275,7 +275,11 @@ public class DocumentProcessor {
         }
         // erst in den Suchindex, dann der Endstand in die Datenbank: Wer „fertig“ sieht, findet es auch schon
         reindex(doc);
-        documents.save(doc);
+        if (analysis != null) {
+            documents.saveAnalysis(doc, analysis.appointments());
+        } else {
+            documents.save(doc);
+        }
     }
 
     private LocalDate dateFromInvoiceHeader(Document doc, LocalDate latestInvoiceDate) {

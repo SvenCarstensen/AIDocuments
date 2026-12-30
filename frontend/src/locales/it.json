@@ -842,6 +842,21 @@
       "DELETE": "Modifica ed eliminazione"
     }
   },
+  "calendar": {
+    "title": "Calendario",
+    "hint": "L'IA individua appuntamenti e scadenze durante l'analisi dei documenti. Controlla i dati nell'originale, per favore.",
+    "previous": "Mese precedente",
+    "next": "Mese successivo",
+    "today": "Oggi",
+    "month": "Mostra mese intero",
+    "empty": "Nessun appuntamento in questo periodo.",
+    "scan": "Controlla i documenti per gli appuntamenti",
+    "scanHint": "L'IA configurata controlla tutti i documenti già analizzati per appuntamenti e scadenze. Potrebbero essere applicati costi. Risultati e appuntamenti esistenti vengono conservati.",
+    "scanProgress": "Controllati {{processed}} di {{total}} documenti · Nuovi appuntamenti {{added}} · Saltati {{skipped}} · Non riusciti {{failed}}",
+    "scanStopping": "Il controllo si interromperà dopo questo documento.",
+    "scanStopped": "Controllo annullato",
+    "scanDone": "Controllo completato"
+  },
   "reminders": {
     "title": "Promemoria",
     "cardTitle": "Promemoria",

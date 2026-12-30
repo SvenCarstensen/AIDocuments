@@ -1,6 +1,10 @@
 # AIDocuments – app (Flutter: iOS, Android, Windows, Linux and macOS)
 
-The app for an AIDocuments installation: document list, search, document page, follow-ups, contracts, history.
+The app for an AIDocuments installation includes document search, follow-ups, a calendar, contracts and history.
+Tap the calendar icon under *Reminders* to see the appointments and deadlines found during AI analysis.
+Administrators can use *Check documents for appointments* in the calendar toolbar to scan all previously
+analyzed documents. The check adds calendar entries and preserves existing results. Reopen the dialog
+to check progress or cancel.
 On macOS, open **Account → Settings** as an administrator to manage the connected server’s mailboxes. The window uses your current session and also offers the other server settings. On other platforms, use the web interface for administration.
 
 - **Phone and tablet** (iOS, Android): capture documents with the camera (edge detection, perspective correction,

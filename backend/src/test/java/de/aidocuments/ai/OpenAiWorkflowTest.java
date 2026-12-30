@@ -51,7 +51,8 @@ class OpenAiWorkflowTest {
     private static final String ANALYSIS = """
             {"title":"Rechnung T-42","summary":"Testwerk stellt 23,50 EUR in Rechnung.","category":"Rechnung",
              "correspondent":"Testwerk GmbH","documentDate":"2025-03-14","language":"de",
-             "tags":["rechnung","testwerk"],"keyFacts":[{"label":"Betrag","value":"23,50 EUR"}],"fullText":""}
+             "tags":["rechnung","testwerk"],"keyFacts":[{"label":"Betrag","value":"23,50 EUR"}],
+             "appointments":[{"title":"Zahlungsfrist","date":"2025-04-04","time":"","location":""}],"fullText":""}
             """;
 
     private record Request(String route, String authorization, JsonNode body) {
@@ -112,6 +113,8 @@ class OpenAiWorkflowTest {
         assertThat(result.analysis().documentDate()).isEqualTo("2025-03-14");
         assertThat(result.analysis().tags()).containsExactly("rechnung", "testwerk");
         assertThat(result.analysis().keyFacts()).containsExactly(new DocumentAnalysis.Fact("Betrag", "23,50 EUR"));
+        assertThat(result.analysis().appointments()).containsExactly(
+                new DocumentAnalysis.Appointment("Zahlungsfrist", "2025-04-04", "", ""));
         assertThat(result.notes()).isEmpty();
         assertThat(requests).extracting(Request::route).containsExactly(COMPLETIONS);
         Request sent = requests.getFirst();
@@ -123,10 +126,62 @@ class OpenAiWorkflowTest {
         assertThat(sent.body().at("/messages/1/content").toString()).contains(INVOICE).doesNotContain("Werkzeugs");
         JsonNode schema = strictSchema(sent.body(), ANALYSIS_SCHEMA);
         assertThat(schema.path("required")).extracting(JsonNode::asText).containsExactlyInAnyOrder(
-                "title", "summary", "category", "correspondent", "documentDate", "language", "tags", "keyFacts", "fullText");
+                "title", "summary", "category", "correspondent", "documentDate", "language", "tags", "keyFacts",
+                "appointments", "fullText");
+        JsonNode event = schema.at("/properties/appointments/items");
+        assertThat(event.path("required")).extracting(JsonNode::asText)
+                .containsExactlyInAnyOrder("title", "date", "time", "location");
+        assertThat(event.path("additionalProperties")).isEqualTo(JSON.getNodeFactory().booleanNode(false));
         JsonNode fact = schema.at("/properties/keyFacts/items");
         assertThat(fact.path("required")).extracting(JsonNode::asText).containsExactlyInAnyOrder("label", "value");
         assertThat(fact.path("additionalProperties")).isEqualTo(JSON.getNodeFactory().booleanNode(false));
+    }
+
+    @Test
+    void appointmentScanOnlyRequestsAppointmentsAndIncludesTheEndOfLongTexts() throws Exception {
+        respond(200, textReply("stop", "{\"appointments\":[]}"));
+        respond(200, textReply("stop", """
+                {"appointments":[{"title":"Abgabe","date":"2028-02-29","time":"09:00","location":""}]}
+                """));
+        Effective config = effective(LlmProvider.OPENAI, SOL);
+        var result = service(LlmProvider.OPENAI, SOL).findAppointments(config,
+                "x".repeat(150_000) + "Abgabe am 29.02.2028 um 09:00", Path.of("archiv.pdf"), 1, false);
+        assertThat(result).containsExactly(new DocumentAnalysis.Appointment("Abgabe", "2028-02-29", "09:00", ""));
+        assertThat(requests).hasSize(2);
+        for (Request sent : requests) {
+            JsonNode schema = strictSchema(sent.body(), "termine_erfassen");
+            assertThat(schema.path("properties").size()).isOne();
+            assertThat(schema.path("required")).extracting(JsonNode::asText).containsExactly("appointments");
+        }
+        assertThat(requests.getLast().body().at("/messages/1/content").toString()).contains("Abgabe am 29.02.2028");
+    }
+
+    @Test
+    void appointmentScanReadsAllImageBlocksAndRejectsAnIncompleteFinalBlock() throws Exception {
+        Path file = Path.of("archiv.pdf");
+        PdfExtractor pdf = mock(PdfExtractor.class);
+        byte[] image = {1, 2, 3};
+        when(pdf.renderPagesAsJpeg(eq(file), eq(0), anyInt(), anyFloat()))
+                .thenReturn(Collections.nCopies(8, image));
+        when(pdf.renderPagesAsJpeg(eq(file), eq(8), anyInt(), anyFloat())).thenReturn(List.of(image));
+        respond(200, textReply("stop", ANALYSIS));
+        respond(200, textReply("length", "{\"appointments\":["));
+        Effective config = effective(LlmProvider.OPENAI, SOL);
+        var ai = service(LlmProvider.OPENAI, SOL, pdf);
+        assertThatThrownBy(() -> ai.findAppointments(config, "", file, 9, false)).isInstanceOf(AiException.class);
+        assertThat(requests).hasSize(2);
+        assertThat(requests.getLast().body().at("/messages/1/content/0/image_url/url").asText())
+                .isEqualTo("data:image/jpeg;base64,AQID");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"{}", "kein JSON", "{\"appointments\":[{\"date\":\"2028-02-31\",\"title\":\"X\"}]}"})
+    void appointmentScanDoesNotTreatMalformedAnswersAsSuccess(String answer) {
+        respond(200, textReply("stop", answer));
+        var ai = service(LlmProvider.OPENAI, SOL);
+        assertThatThrownBy(() -> ai.findAppointments(effective(LlmProvider.OPENAI, SOL),
+                "Kurzer OCR-Text", Path.of("archiv.pdf"), 1, true)).isInstanceOf(AiException.class);
+        assertThat(requests).hasSize(1);
     }
 
     @Test
@@ -145,6 +200,7 @@ class OpenAiWorkflowTest {
                 new AiAnalysisService.Request(file, "testscan.pdf", 1024, 9, "", true, null, null, List.of(), List.of()));
 
         assertThat(result.transcribed()).isTrue();
+        assertThat(result.analysis().appointments()).hasSize(1);
         assertThat(result.analysis().fullText()).isEqualTo("Erster Seitenblock\n\nLetzte Seite");
         assertThat(requests).extracting(Request::route).containsExactly(COMPLETIONS, COMPLETIONS, COMPLETIONS);
         for (Request sent : requests.subList(0, 2)) {
@@ -284,14 +340,18 @@ class OpenAiWorkflowTest {
 
     private AiAnalysisService service(LlmProvider provider, String model, PdfExtractor pdf) {
         AiSettingsService settings = mock(AiSettingsService.class);
+        when(settings.current()).thenReturn(effective(provider, model));
+        return new AiAnalysisService(settings, pdf);
+    }
+
+    private Effective effective(LlmProvider provider, String model) {
         String baseUrl = "http://127.0.0.1:" + server.getAddress().getPort();
         if (provider.protocol() == LlmProvider.Protocol.OPENAI) {
             baseUrl += "/v1";
         }
         String key = provider.requiresApiKey() ? KEY : "";
-        when(settings.current()).thenReturn(new Effective(provider, baseUrl, key,
-                key.isEmpty() ? KeySource.NONE : KeySource.SETTINGS, model, "medium", "Deutsch", true, false, false));
-        return new AiAnalysisService(settings, pdf);
+        return new Effective(provider, baseUrl, key,
+                key.isEmpty() ? KeySource.NONE : KeySource.SETTINGS, model, "medium", "Deutsch", true, false, false);
     }
 
     private void respond(int status, String body) {

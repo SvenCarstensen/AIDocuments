@@ -824,6 +824,21 @@
       "DELETE": "Bearbeiten und löschen"
     }
   },
+  "calendar": {
+    "title": "Kalender",
+    "hint": "Die KI erkennt Termine und Fristen bei der Dokumentanalyse. Bitte prüfe die Angaben im Original.",
+    "previous": "Vorheriger Monat",
+    "next": "Nächster Monat",
+    "today": "Heute",
+    "month": "Ganzen Monat anzeigen",
+    "empty": "Keine Termine in diesem Zeitraum.",
+    "scan": "Dokumente auf Termine prüfen",
+    "scanHint": "Die eingerichtete KI prüft alle bereits analysierten Dokumente auf Termine und Fristen. Dabei können Kosten entstehen. Bisherige Ergebnisse und Termine bleiben erhalten.",
+    "scanProgress": "Dokumente geprüft {{processed}} / {{total}} · Neue Termine {{added}} · Übersprungen {{skipped}} · Fehlgeschlagen {{failed}}",
+    "scanStopping": "Die Prüfung endet nach diesem Dokument.",
+    "scanStopped": "Prüfung abgebrochen",
+    "scanDone": "Prüfung abgeschlossen"
+  },
   "reminders": {
     "title": "Wiedervorlage",
     "cardTitle": "Wiedervorlage",

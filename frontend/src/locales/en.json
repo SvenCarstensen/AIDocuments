@@ -824,6 +824,21 @@
       "DELETE": "Edit and delete"
     }
   },
+  "calendar": {
+    "title": "Calendar",
+    "hint": "AI identifies appointments and deadlines during document analysis. Please check the details in the original document.",
+    "previous": "Previous month",
+    "next": "Next month",
+    "today": "Today",
+    "month": "Show full month",
+    "empty": "No appointments in this period.",
+    "scan": "Check documents for appointments",
+    "scanHint": "The configured AI checks all previously analyzed documents for appointments and deadlines. Charges may apply. Existing results and appointments are preserved.",
+    "scanProgress": "Checked {{processed}} of {{total}} documents · New appointments {{added}} · Skipped {{skipped}} · Failed {{failed}}",
+    "scanStopping": "The check will stop after this document.",
+    "scanStopped": "Check cancelled",
+    "scanDone": "Check complete"
+  },
   "reminders": {
     "title": "Follow-ups",
     "cardTitle": "Follow-up",

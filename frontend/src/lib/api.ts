@@ -500,6 +500,25 @@ export interface LicenseStatus {
   /** ein Code ist gespeichert (auch wenn er nicht mehr gilt) */
   codeStored: boolean
 }
+export interface ScanProgress {
+  enabled: boolean
+  state: 'IDLE' | 'RUNNING' | 'STOPPING' | 'CANCELLED' | 'COMPLETED'
+  total: number
+  processed: number
+  added: number
+  failed: number
+  skipped: number
+}
+
+export interface CalendarEntry {
+  documentId: string
+  documentTitle: string
+  date: string
+  time: string
+  title: string
+  location: string
+}
+
 export type ReminderStatus = 'OPEN' | 'DONE'
 /** Ein Termin (Wiedervorlage) an einem Dokument. */
 export interface Reminder {
@@ -848,6 +867,9 @@ export const api = {
       body: new Blob([pdf as BlobPart], { type: 'application/pdf' }),
     }),
 
+  calendar: (month: string) => request<CalendarEntry[]>(`/api/calendar?month=${encodeURIComponent(month)}`),
+  appointmentScan: (method: 'GET' | 'POST' | 'DELETE' = 'GET') =>
+    request<ScanProgress>('/api/settings/ai/appointments', { method }),
   reminders: (mine: boolean) =>
     request<{ due: Reminder[]; upcoming: Reminder[]; suggestions: ReminderSuggestion[] }>(`/api/reminders?mine=${mine}`),
   reminderCount: () => request<{ due: number }>('/api/reminders/count'),

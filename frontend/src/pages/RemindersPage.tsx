@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import { BellRing, CalendarCheck } from 'lucide-react'
+import { BellRing, CalendarCheck, CalendarDays } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { ReminderRow, SuggestionRow } from '../components/Reminders'
 import { Alert, Card, EmptyState, Segmented, Spinner } from '../components/ui'
 import { api, errorMessage } from '../lib/api'
@@ -25,6 +26,10 @@ export function RemindersPage() {
     <div className="mx-auto max-w-3xl">
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <h1 className="mr-auto text-2xl font-semibold tracking-tight">{t('reminders.title')}</h1>
+        <Link to="/calendar" className="inline-flex items-center gap-2 rounded-lg text-sm font-medium text-brand-ink hover:underline">
+          <CalendarDays className="size-4" aria-hidden />
+          {t('calendar.title')}
+        </Link>
         <Segmented
           label={t('reminders.scope.label')}
           value={scope}

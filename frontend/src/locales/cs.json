@@ -860,6 +860,21 @@
       "DELETE": "Úpravy a mazání"
     }
   },
+  "calendar": {
+    "title": "Kalendář",
+    "hint": "Umělá inteligence při analýze dokumentů rozpoznává termíny a lhůty. Zkontrolujte prosím údaje v originále.",
+    "previous": "Předchozí měsíc",
+    "next": "Další měsíc",
+    "today": "Dnes",
+    "month": "Zobrazit celý měsíc",
+    "empty": "V tomto období nejsou žádné termíny.",
+    "scan": "Vyhledat termíny v dokumentech",
+    "scanHint": "Nakonfigurovaná AI prohledá všechny dříve analyzované dokumenty a vyhledá v nich termíny a lhůty. Mohou vzniknout poplatky. Stávající výsledky a termíny zůstanou zachovány.",
+    "scanProgress": "Prohledáno {{processed}} z {{total}} dokumentů · Nové termíny {{added}} · Přeskočeno {{skipped}} · Chyby {{failed}}",
+    "scanStopping": "Vyhledávání se zastaví po tomto dokumentu.",
+    "scanStopped": "Vyhledávání zrušeno",
+    "scanDone": "Vyhledávání dokončeno"
+  },
   "reminders": {
     "title": "Připomenutí",
     "cardTitle": "Připomenutí",

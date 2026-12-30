@@ -842,6 +842,21 @@
       "DELETE": "Editare și ștergere"
     }
   },
+  "calendar": {
+    "title": "Calendar",
+    "hint": "Inteligența artificială identifică întâlniri și termene limită în timpul analizei documentelor. Te rog verifică datele în original.",
+    "previous": "Luna precedentă",
+    "next": "Luna următoare",
+    "today": "Astăzi",
+    "month": "Afișează întreaga lună",
+    "empty": "Nicio întâlnire în această perioadă.",
+    "scan": "Verifică documentele pentru programări",
+    "scanHint": "AI-ul configurat verifică toate documentele analizate anterior pentru programări și termene limită. Pot fi aplicate taxe. Rezultatele și programările existente sunt păstrate.",
+    "scanProgress": "Verificate {{processed}} din {{total}} documente · Programări noi {{added}} · Sărite {{skipped}} · Eșuate {{failed}}",
+    "scanStopping": "Verificarea se va opri după acest document.",
+    "scanStopped": "Verificare anulată",
+    "scanDone": "Verificare finalizată"
+  },
   "reminders": {
     "title": "Mementouri",
     "cardTitle": "Memento",

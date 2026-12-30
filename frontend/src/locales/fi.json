@@ -824,6 +824,21 @@
       "DELETE": "Muokkaus ja poisto"
     }
   },
+  "calendar": {
+    "title": "Kalenteri",
+    "hint": "Tekoäly tunnistaa ajanvaraukset ja määräajat asiakirjojen analyysissä. Tarkista tiedot alkuperäisestä.",
+    "previous": "Edellinen kuukausi",
+    "next": "Seuraava kuukausi",
+    "today": "Tänään",
+    "month": "Näytä koko kuukausi",
+    "empty": "Ei tapaamisia tällä ajanjaksolla.",
+    "scan": "Tarkista asiakirjoja tapaamisten varalta",
+    "scanHint": "Määritetty tekoäly tarkistaa kaikki aiemmin analysoidut asiakirjat tapaamisten ja määräaikojen varalta. Tarkistuksesta voi aiheutua kuluja. Olemassa olevat tulokset ja tapaamiset säilyvät.",
+    "scanProgress": "Tarkistettu {{processed}} / {{total}} asiakirjaa · Uusia tapaamisia {{added}} · Ohitettuja {{skipped}} · Epäonnistuneita {{failed}}",
+    "scanStopping": "Tarkistus pysähtyy tämän asiakirjan jälkeen.",
+    "scanStopped": "Tarkistus peruutettu",
+    "scanDone": "Tarkistus valmis"
+  },
   "reminders": {
     "title": "Muistutukset",
     "cardTitle": "Muistutus",

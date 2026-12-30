@@ -48,6 +48,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -89,7 +90,7 @@ public class AiAnalysisService {
             "Speichert die Erschließung des vorgelegten Dokuments in der Dokumentenverwaltung.";
     private static final String GPT_62_SOL = "gpt-6.2-sol";
     private static final List<String> RESULT_FIELDS = List.of("title", "summary", "category", "correspondent",
-            "documentDate", "language", "tags", "keyFacts", "fullText");
+            "documentDate", "language", "tags", "keyFacts", "appointments", "fullText");
     private static final String EXTRACTED_TEXT_HINT =
             "Zwischen <dokument> und </dokument> steht der aus dem PDF ausgelesene Text.";
     private static final Duration TEST_TIMEOUT = Duration.ofSeconds(20);
@@ -137,7 +138,7 @@ public class AiAnalysisService {
             entspricht, kann sie nicht verarbeiten.
 
             - %s Kein Text davor oder danach, keine Erklärung, kein Markdown, keine Rückfrage.
-            - Alle neun Felder sind vorhanden. Was das Dokument nicht hergibt, ist ein leerer Text "" bzw. \
+            - Alle Felder sind vorhanden. Was das Dokument nicht hergibt, ist ein leerer Text "" bzw. \
             eine leere Liste [] – niemals null, "unbekannt", "n/a" oder ein Platzhalter.
             - title, summary, category, correspondent, documentDate, language und fullText sind einfache \
             Zeichenketten.
@@ -147,7 +148,9 @@ public class AiAnalysisService {
             zusammenhängender Text mit Kommas.
             - keyFacts ist eine Liste von Objekten mit genau den beiden Feldern label und value, beide als \
             Zeichenkette, z. B. [{"label": "Betrag", "value": "482,17 EUR"}]. Auch Zahlen und Daten stehen \
-            dort als Zeichenkette in Anführungszeichen. Keine verschachtelten Objekte, kein Fließtext.""";
+            dort als Zeichenkette in Anführungszeichen. Keine verschachtelten Objekte, kein Fließtext.
+            - appointments ist eine Liste von Objekten mit genau vier Zeichenketten: title, date (JJJJ-MM-TT), \
+            time (HH:mm oder "") und location (Ort oder "").""";
 
     public record Request(Path file, String filename, long sizeBytes, int pageCount, String extractedText,
                           boolean textIsSparse, String mailSubject, String mailFrom,
@@ -321,6 +324,9 @@ public class AiAnalysisService {
                 case "tags" -> value.isArray() && value.valueStream().allMatch(JsonNode::isTextual);
                 case "keyFacts" -> value.isArray() && value.valueStream().allMatch(fact -> fact.isObject()
                         && fact.size() == 2 && fact.path("label").isTextual() && fact.path("value").isTextual());
+                case "appointments" -> value.isArray() && value.valueStream().allMatch(event -> event.isObject()
+                        && event.size() == 4 && event.path("title").isTextual() && event.path("date").isTextual()
+                        && event.path("time").isTextual() && event.path("location").isTextual());
                 default -> value.isTextual();
             };
             if (!valid) {
@@ -461,6 +467,10 @@ public class AiAnalysisService {
     }
 
     private static final ToolSpec RESULT_SPEC = new ToolSpec(RESULT_TOOL, RESULT_TOOL_DESCRIPTION, resultSchema());
+    private static final ToolSpec APPOINTMENTS_SPEC = new ToolSpec("termine_erfassen",
+            "Erfasst ausschließlich die Termine und Fristen des Dokumentes.",
+            Map.of("type", "object", "properties", Map.of("appointments", appointmentsSchema()),
+                    "required", List.of("appointments"), "additionalProperties", false));
 
     /** Abschrift eines Teils der Seiten eines langen Scans – nur der Text, keine Erschließung. */
     private static final ToolSpec TRANSCRIPTION_SPEC = new ToolSpec("seiten_abschreiben",
@@ -559,6 +569,72 @@ public class AiAnalysisService {
     }
 
     /**
+     * Nachträgliche Terminsuche mit der beim Start gewählten KI. Verwendet den gespeicherten Volltext
+     * oder liest die Seiten eines Scans direkt. Erst nach allen Blöcken wird das Ergebnis übergeben.
+     */
+    public List<DocumentAnalysis.Appointment> findAppointments(Effective config, String text, Path file,
+                                                               int pageCount, boolean ocrUsed) throws AiException {
+        if (!config.enabled()) {
+            throw new AiException(Msg.of("ai.error.notConfigured"));
+        }
+        Transport transport = config.provider().protocol() == LlmProvider.Protocol.OPENAI
+                ? this::requestOpenAi : this::requestAnthropicTool;
+        var found = new LinkedHashSet<DocumentAnalysis.Appointment>();
+        if (text.isBlank() || (!ocrUsed && text.strip().length() < 60L * pageCount)) {
+            for (int from = 0; ; from += COMPAT_MAX_PAGE_IMAGES) {
+                List<byte[]> pages;
+                try {
+                    pages = pdfExtractor.renderPagesAsJpeg(file, from, COMPAT_MAX_PAGE_IMAGES, COMPAT_PAGE_WIDTH_PX);
+                } catch (IOException e) {
+                    throw new AiException(Msg.of("ai.error.renderFailed"), e);
+                }
+                if (pages.isEmpty()) {
+                    if (from == 0) {
+                        throw new AiException(Msg.of("ai.error.emptyPdf"));
+                    }
+                    break;
+                }
+                found.addAll(appointmentsIn(config, pages.stream().map(OpenAiChatClient.Part::image).toList(), transport));
+                if (found.size() >= DocumentAnalysis.MAX_APPOINTMENTS || pages.size() < COMPAT_MAX_PAGE_IMAGES
+                        || (pageCount > 0 && from + pages.size() >= pageCount)) {
+                    break;
+                }
+            }
+        } else {
+            // Überlappung, damit Datum und Anlass an einer Abschnittsgrenze zusammen lesbar bleiben.
+            for (int start = 0; start < text.length(); start += COMPAT_MAX_CHARS - 512) {
+                int end = Math.min(text.length(), start + COMPAT_MAX_CHARS);
+                found.addAll(appointmentsIn(config, List.of(extractedDocument(text.substring(start, end))), transport));
+                if (end == text.length() || found.size() >= DocumentAnalysis.MAX_APPOINTMENTS) {
+                    break;
+                }
+            }
+        }
+        return found.stream().limit(DocumentAnalysis.MAX_APPOINTMENTS).toList();
+    }
+
+    private List<DocumentAnalysis.Appointment> appointmentsIn(Effective config, List<OpenAiChatClient.Part> document,
+                                                             Transport transport) throws AiException {
+        String task = "Suche ausschließlich nach Terminen und Fristen für den Kalender (appointments). "
+                + DocumentAnalysis.APPOINTMENTS_DESCRIPTION + "\nSprache für die Titel: " + config.outputLanguage()
+                + "\n" + (usesStructuredChat(config) ? JSON_OUTPUT
+                : "Antworte ausschließlich mit genau einem Aufruf des Werkzeugs " + APPOINTMENTS_SPEC.name() + ".");
+        ModelReply reply = transport.request(config, document, task, maxTokens(false), APPOINTMENTS_SPEC);
+        if (reply.truncated()) {
+            throw new AiException(Msg.of("ai.error.truncated"));
+        }
+        try {
+            var events = LenientAnalysisParser.parseText(reply.answer()).appointments();
+            if (events == null) {
+                throw new AiException(Msg.of("ai.error.noAnswer"));
+            }
+            return events;
+        } catch (JsonProcessingException e) {
+            throw new AiException(Msg.of("ai.error.noAnswer"), e);
+        }
+    }
+
+    /**
      * Ein Scan mit mehr Seiten, als auf einmal in eine Anfrage passen: Erst werden alle Seiten in Blöcken abgeschrieben,
      * dann wird das Dokument anhand dieses Texts (und des Bildes der ersten Seite) erschlossen. So sieht die KI jede
      * Seite – nicht nur den Anfang. Die Abschrift wird zum Volltext, wenn das Transkribieren eingeschaltet ist.
@@ -620,7 +696,7 @@ public class AiAnalysisService {
         if (transcribed) {
             analysis = new DocumentAnalysis(analysis.title(), analysis.summary(), analysis.category(),
                     analysis.correspondent(), analysis.documentDate(), analysis.language(), analysis.tags(),
-                    analysis.keyFacts(), text.toString());
+                    analysis.keyFacts(), analysis.appointments(), text.toString());
         }
         return new Result(analysis, transcribed, List.copyOf(notes));
     }
@@ -869,7 +945,7 @@ public class AiAnalysisService {
         boolean dateUsable = DocumentAnalysis.parseDate(parsed.documentDate()) != null;
         DocumentAnalysis core = new DocumentAnalysis(parsed.title(), parsed.summary(), parsed.category(),
                 parsed.correspondent(), dateUsable ? parsed.documentDate() : "", parsed.language(), parsed.tags(),
-                parsed.keyFacts(), "");
+                parsed.keyFacts(), parsed.appointments(), "");
         return problems(core, false).isEmpty() ? core : null;
     }
 
@@ -1147,7 +1223,7 @@ public class AiAnalysisService {
         String canonical = CATEGORIES.stream().filter(given::equalsIgnoreCase).findFirst().orElse(given);
         return new DocumentAnalysis(analysis.title(), analysis.summary(), canonical, analysis.correspondent(),
                 analysis.documentDate(), analysis.language(), analysis.tags(), analysis.keyFacts(),
-                analysis.fullText());
+                analysis.appointments(), analysis.fullText());
     }
 
     /** Das Ergebnis als Werkzeug der Anthropic-Schnittstelle. */
@@ -1189,6 +1265,7 @@ public class AiAnalysisService {
                         "properties", Map.of("label", string, "value", string),
                         "required", List.of("label", "value"),
                         "additionalProperties", false)));
+        properties.put("appointments", appointmentsSchema());
         properties.put("fullText", described(string, "Nur wenn eine Transkription verlangt ist: der vollständige Text "
                 + "in Lesereihenfolge; sonst leer"));
         Map<String, Object> schema = new java.util.LinkedHashMap<>();
@@ -1197,6 +1274,15 @@ public class AiAnalysisService {
         schema.put("required", RESULT_FIELDS);
         schema.put("additionalProperties", false);
         return schema;
+    }
+
+    private static Map<String, Object> appointmentsSchema() {
+        Map<String, Object> string = Map.of("type", "string");
+        return Map.of("type", "array", "description", DocumentAnalysis.APPOINTMENTS_DESCRIPTION,
+                "items", Map.of("type", "object",
+                        "properties", Map.of("title", string, "date", string, "time", string, "location", string),
+                        "required", List.of("title", "date", "time", "location"),
+                        "additionalProperties", false));
     }
 
     @SuppressWarnings("unchecked")
@@ -1376,6 +1462,8 @@ public class AiAnalysisService {
             task.append("Bereits vorhandene Schlagworte: ")
                     .append(String.join(", ", request.knownTags())).append('\n');
         }
+        task.append("\nSuche auch nach Terminen und Fristen für den Kalender (appointments). ")
+                .append(DocumentAnalysis.APPOINTMENTS_DESCRIPTION).append('\n');
         task.append("\nSprache für Titel, Zusammenfassung, Schlagworte und Bezeichnungen: ")
                 .append(config.outputLanguage()).append('\n');
         if (transcribe) {

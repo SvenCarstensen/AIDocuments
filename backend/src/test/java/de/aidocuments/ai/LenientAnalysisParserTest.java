@@ -34,6 +34,42 @@ class LenientAnalysisParserTest {
     }
 
     @Test
+    void keepsDistinctAppointmentsWithValidDatesAndTimes() {
+        var result = LenientAnalysisParser.parse(Map.of("appointments", """
+                [{"title":" Besuch ","date":"2032-02-29","time":"09:30","location":" Halle A "},
+                 {"title":"Besuch","date":"2032-02-29","time":"09:30","location":"Halle A"},
+                 {"title":"Besuch","date":"2032-02-29","time":"15:00","location":"Halle A"},
+                 {"title":"Abgabe","date":"2032-02-29"},
+                 {"title":"X","date":"2031-02-29"}, {"title":"X","date":"2032-01-02","time":"24:00"},
+                 {"title":"X","date":"2032-01-02","time":"9:00"}, {"title":"X","date":"0000-01-01"},
+                 {"title":" ","date":"2032-02-29"}, {"title":{},"date":"2032-02-29"}, null]
+                """));
+        assertThat(result.appointments()).containsExactly(
+                new DocumentAnalysis.Appointment("Besuch", "2032-02-29", "09:30", "Halle A"),
+                new DocumentAnalysis.Appointment("Besuch", "2032-02-29", "15:00", "Halle A"),
+                new DocumentAnalysis.Appointment("Abgabe", "2032-02-29", "", ""));
+    }
+
+    @Test
+    void onlyAnExplicitEmptyArrayClearsTheCalendar() throws Exception {
+        assertThat(LenientAnalysisParser.parse(Map.of()).appointments()).isNull();
+        assertThat(LenientAnalysisParser.parse(Map.of("appointments", List.of(42))).appointments()).isNull();
+        assertThat(LenientAnalysisParser.parse(Map.of("appointments", List.of())).appointments()).isEmpty();
+        String prefix = "{\"appointments\":[{\"title\":\"Besuch\",\"date\":\"2028-01-03\"";
+        assertThat(LenientAnalysisParser.parseTruncated(prefix + "},{\"title\":\"Abg").appointments()).isNull();
+        assertThat(LenientAnalysisParser.parseTruncated(prefix + "}],\"fullText\":\"Tex").appointments())
+                .containsExactly(new DocumentAnalysis.Appointment("Besuch", "2028-01-03", "", ""));
+    }
+
+    @Test
+    void limitsAppointmentCountAndTextWithoutSplittingCharacters() {
+        var events = java.util.stream.IntStream.range(0, 60).mapToObj(i ->
+                Map.of("title", "Termin " + i, "date", "2030-01-01", "location", "a".repeat(199) + "📍b")).toList();
+        assertThat(LenientAnalysisParser.parse(Map.of("appointments", events)).appointments()).hasSize(50)
+                .allSatisfy(event -> assertThat(event.location()).isEqualTo("a".repeat(199) + "📍"));
+    }
+
+    @Test
     void acceptsKeyFactsInOtherShapes() {
         assertThat(LenientAnalysisParser.parse(Map.of("keyFacts", "Betrag: 12,00 EUR\nFällig: 14.03.2025")).keyFacts())
                 .containsExactly(new DocumentAnalysis.Fact("Betrag", "12,00 EUR"),
@@ -57,12 +93,12 @@ class LenientAnalysisParserTest {
     @Test
     void namesWhatMakesAResultUnusable() {
         DocumentAnalysis complete = new DocumentAnalysis("Stromrechnung 2024", "Nachzahlung von 482,17 EUR.",
-                "Rechnung", "Stadtwerke", "2025-02-28", "de", List.of("strom"), List.of(), "");
+                "Rechnung", "Stadtwerke", "2025-02-28", "de", List.of("strom"), List.of(), List.of(), "");
         assertThat(AiAnalysisService.problemsOf(complete, false)).isEmpty();
         assertThat(AiAnalysisService.problemsOf(complete, true)).singleElement().asString().contains("fullText");
 
         DocumentAnalysis sloppy = new DocumentAnalysis("", "", "Stromrechnung", "", "Ende Februar", "de",
-                List.of(), List.of(), "");
+                List.of(), List.of(), List.of(), "");
         assertThat(AiAnalysisService.problemsOf(sloppy, false)).hasSize(5)
                 .anySatisfy(problem -> assertThat(problem).contains("category").contains("Stromrechnung"))
                 .anySatisfy(problem -> assertThat(problem).contains("documentDate").contains("JJJJ-MM-TT"));
@@ -90,7 +126,7 @@ class LenientAnalysisParserTest {
                 .outputConfig(DocumentAnalysis.class)
                 .build();
 
-        assertThat(params.rawParams()._body().toString()).contains("keyFacts").contains("documentDate");
+        assertThat(params.rawParams()._body().toString()).contains("keyFacts", "documentDate", "appointments");
     }
 
     @Test

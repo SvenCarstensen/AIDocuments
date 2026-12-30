@@ -9,20 +9,25 @@ import static de.aidocuments.persistence.Db.nullableInt;
 import static de.aidocuments.persistence.Db.toJson;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import de.aidocuments.ai.DocumentAnalysis;
+import de.aidocuments.ai.DocumentAnalysis.Appointment;
 import de.aidocuments.persistence.Db;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Dokumente in der Tabelle {@code documents}; gelöschte liegen bis zum endgültigen Entfernen mit denselben Spalten
@@ -74,6 +79,11 @@ public class DocumentRepository {
     public List<Document> findByStatusIn(Collection<DocumentStatus> statuses) {
         return jdbc.sql("SELECT * FROM documents WHERE status IN (:statuses) ORDER BY created_at")
                 .param("statuses", names(statuses)).query(DocumentRepository::map).list();
+    }
+
+    public List<String> indexedIds() {
+        return jdbc.sql("SELECT id FROM documents WHERE status = 'INDEXED' ORDER BY created_at, id")
+                .query(String.class).list();
     }
 
     public long countByStatusIn(Collection<DocumentStatus> statuses) {
@@ -135,6 +145,101 @@ public class DocumentRepository {
         applyRetention(TABLE, doc);
         db.upsert(TABLE, columns(doc));
         return doc;
+    }
+
+    /** Nur eine gelieferte Terminliste ersetzt die bisherigen Termine. Eine leere Liste entfernt sie alle. */
+    @Transactional
+    public void saveAnalysis(Document doc, List<Appointment> appointments) {
+        save(doc);
+        if (appointments == null) {
+            return;
+        }
+        deleteAppointments(doc.getId());
+        int position = 0;
+        for (Appointment event : appointments) {
+            insertAppointment(doc.getId(), position++, event);
+        }
+    }
+
+    /** Ergänzt ausschließlich Kalenderzeilen. Bei zwischenzeitlich geändertem PDF oder neuer Analyse entfällt der
+     * Schreibvorgang (-1). Titel, Metadaten und Aufbewahrungsfristen des Dokuments werden nie gespeichert. */
+    @Transactional
+    public int addAppointments(Document snapshot, List<Appointment> events) {
+        String id = snapshot.getId();
+        Document current = findById(id).orElse(null);
+        if (current == null || current.getStatus() != DocumentStatus.INDEXED
+                || !Objects.equals(current.getSha256(), snapshot.getSha256())
+                || !Objects.equals(millis(current.getProcessedAt()), millis(snapshot.getProcessedAt()))
+                || !Objects.equals(millis(current.getModifiedAt()), millis(snapshot.getModifiedAt()))) {
+            return -1;
+        }
+        List<Appointment> saved = jdbc.sql("""
+                SELECT title, event_date, event_time, location FROM document_appointments WHERE document_id = ?
+                """).param(id).query((rs, row) -> new Appointment(rs.getString("title"), rs.getString("event_date"),
+                rs.getString("event_time"), rs.getString("location"))).list();
+
+        // Erst gleiche Titel zuordnen. Formuliert die KI anders, deckt jeder übrige Eintrag genau einen
+        // Treffer zur selben Zeit ab. So bleiben auch mehrere Fristen ohne Uhrzeit am selben Tag möglich.
+        var additions = new ArrayList<>(events);
+        var unmatched = new ArrayList<Appointment>();
+        for (Appointment old : saved) {
+            if (!removeMatch(additions, old, true)) {
+                unmatched.add(old);
+            }
+        }
+        for (Appointment old : unmatched) {
+            removeMatch(additions, old, false);
+        }
+
+        int position = saved.size();
+        for (Appointment event : additions) {
+            if (position >= DocumentAnalysis.MAX_APPOINTMENTS) {
+                break;
+            }
+            insertAppointment(id, position++, event);
+        }
+        return position - saved.size();
+    }
+
+    private static boolean removeMatch(List<Appointment> candidates, Appointment old, boolean matchTitle) {
+        return candidates.stream()
+                .filter(event -> event.date().equals(old.date()) && event.time().equals(old.time()))
+                .filter(event -> !matchTitle || event.title().equalsIgnoreCase(old.title()))
+                .findFirst().map(candidates::remove).orElse(false);
+    }
+
+    private void insertAppointment(String id, int position, Appointment event) {
+        jdbc.sql("""
+                INSERT INTO document_appointments
+                    (document_id, position_in_doc, event_date, event_time, title, location)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """).params(id, position, event.date(), event.time(), event.title(), event.location()).update();
+    }
+
+    void deleteAppointments(String documentId) {
+        jdbc.sql("DELETE FROM document_appointments WHERE document_id = ?").param(documentId).update();
+    }
+
+    /** Der Bereich und der Titel stammen immer vom aktuellen Dokument. Der Papierkorb bleibt außen vor. */
+    public List<CalendarEntry> findCalendarEntries(YearMonth month, java.util.Set<String> areas) {
+        if (areas != null && areas.isEmpty()) {
+            return List.of();
+        }
+        String sql = """
+                SELECT a.document_id, COALESCE(NULLIF(d.title, ''), d.original_filename) AS document_title,
+                       a.event_date, a.event_time, a.title, a.location
+                FROM document_appointments a JOIN documents d ON d.id = a.document_id
+                WHERE a.event_date BETWEEN :first AND :last
+                """
+                + (areas != null ? " AND d.area_id IN (:areas)" : "")
+                + " ORDER BY a.event_date, a.event_time, a.title, a.document_id, a.position_in_doc";
+        var spec = jdbc.sql(sql).param("first", month.atDay(1).toString()).param("last", month.atEndOfMonth().toString());
+        if (areas != null) {
+            spec = spec.param("areas", areas);
+        }
+        return spec.query((rs, row) -> new CalendarEntry(rs.getString("document_id"), rs.getString("document_title"),
+                rs.getString("event_date"), rs.getString("event_time"), rs.getString("title"), rs.getString("location")))
+                .list();
     }
 
     /**

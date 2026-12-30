@@ -860,6 +860,21 @@
       "DELETE": "Edycja i usuwanie"
     }
   },
+  "calendar": {
+    "title": "Kalendarz",
+    "hint": "Sztuczna inteligencja rozpoznaje spotkania i terminy podczas analizy dokumentów. Sprawdź proszę dane w oryginale.",
+    "previous": "Poprzedni miesiąc",
+    "next": "Następny miesiąc",
+    "today": "Dziś",
+    "month": "Pokaż cały miesiąc",
+    "empty": "Brak spotkań w tym okresie.",
+    "scan": "Sprawdź dokumenty pod kątem terminów",
+    "scanHint": "Skonfigurowane AI sprawdza wszystkie wcześniej przeanalizowane dokumenty pod kątem terminów i dat granicznych. Mogą wystąpić opłaty. Istniejące wyniki i terminy zostaną zachowane.",
+    "scanProgress": "Sprawdzono {{processed}} z {{total}} dokumentów · Nowe terminy {{added}} · Pominięto {{skipped}} · Błędy {{failed}}",
+    "scanStopping": "Sprawdzanie zatrzyma się po tym dokumencie.",
+    "scanStopped": "Sprawdzanie anulowane",
+    "scanDone": "Sprawdzanie zakończone"
+  },
   "reminders": {
     "title": "Przypomnienia",
     "cardTitle": "Przypomnienie",

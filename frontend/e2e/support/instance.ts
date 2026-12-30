@@ -17,7 +17,7 @@ export interface Instance {
  */
 export async function startBackend(dir: string, port: number, extraEnv: Record<string, string> = {}): Promise<Instance> {
   const backendDir = resolve(import.meta.dirname, '../../../backend')
-  const jar = process.env.AIDOCS_E2E_JAR ?? join(backendDir, 'target/aidocuments-backend-1.0.1.jar')
+  const jar = process.env.AIDOCS_E2E_JAR ?? join(backendDir, 'target/aidocuments-backend-1.1.0.jar')
   if (!existsSync(jar)) {
     console.log('Backend wird gebaut (./mvnw package -DskipTests) …')
     execFileSync('./mvnw', ['-q', 'package', '-DskipTests'], { cwd: backendDir, stdio: 'inherit' })

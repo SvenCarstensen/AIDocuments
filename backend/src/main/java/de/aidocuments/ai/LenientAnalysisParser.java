@@ -3,6 +3,7 @@ package de.aidocuments.ai;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -37,12 +38,18 @@ final class LenientAnalysisParser {
      * Wert, der angefangene Rest entfällt. Eine vollständige Antwort wird gelesen wie von {@link #parseText}.
      */
     static DocumentAnalysis parseTruncated(String text) throws JsonProcessingException {
-        String json = closeTruncated(text);
-        if (json == null) {
+        Repaired repaired = repair(text);
+        if (repaired == null) {
             throw new JsonProcessingException("kein JSON-Objekt in der Antwort") {
             };
         }
-        return parse(JSON.readTree(json));
+        ObjectNode node = (ObjectNode) JSON.readTree(repaired.json());
+        // Ein künstlich geschlossenes Array könnte beim erneuten Analysieren gespeicherte Termine löschen.
+        if (repaired.openField() && node.has("appointments")
+                && node.propertyStream().reduce((a, b) -> b).orElseThrow().getKey().equals("appointments")) {
+            node.remove("appointments");
+        }
+        return parse(node);
     }
 
     /**
@@ -50,6 +57,14 @@ final class LenientAnalysisParser {
      * und die noch offenen Listen und Objekte werden geschlossen. {@code null}, wenn kein Objekt beginnt.
      */
     static String closeTruncated(String text) {
+        Repaired repaired = repair(text);
+        return repaired == null ? null : repaired.json();
+    }
+
+    private record Repaired(String json, boolean openField) {
+    }
+
+    private static Repaired repair(String text) {
         int start = text.indexOf('{');
         if (start < 0) {
             return null;
@@ -94,7 +109,7 @@ final class LenientAnalysisParser {
                     }
                     open.pop();
                     if (open.isEmpty()) {
-                        return text.substring(start, i + 1); // vollständig – was danach kommt, ist Beiwerk
+                        return new Repaired(text.substring(start, i + 1), false);
                     }
                     keyExpected = false;
                     safeEnd = i + 1;
@@ -111,7 +126,7 @@ final class LenientAnalysisParser {
                 }
             }
         }
-        return safeEnd < 0 ? null : text.substring(start, safeEnd) + safeClosers;
+        return safeEnd < 0 ? null : new Repaired(text.substring(start, safeEnd) + safeClosers, safeClosers.length() > 1);
     }
 
     private static String closers(Deque<Character> open) {
@@ -134,6 +149,7 @@ final class LenientAnalysisParser {
                 text(node.get("language")),
                 strings(node.get("tags")),
                 facts(node.get("keyFacts")),
+                appointments(node.get("appointments")),
                 text(node.get("fullText")));
     }
 
@@ -166,6 +182,23 @@ final class LenientAnalysisParser {
             }
         }
         return result;
+    }
+
+    private static List<DocumentAnalysis.Appointment> appointments(JsonNode node) {
+        JsonNode list = unwrap(node);
+        if (list == null || !list.isArray()) {
+            return null;
+        }
+        var result = new ArrayList<DocumentAnalysis.Appointment>();
+        for (JsonNode event : list) {
+            if (event.path("title").isTextual() && event.path("date").isTextual()
+                    && (!event.hasNonNull("time") || event.path("time").isTextual())
+                    && (!event.hasNonNull("location") || event.path("location").isTextual())) {
+                result.add(new DocumentAnalysis.Appointment(event.path("title").asText(), event.path("date").asText(),
+                        event.path("time").asText(""), event.path("location").asText("")));
+            }
+        }
+        return result.isEmpty() && !list.isEmpty() ? null : result;
     }
 
     private static List<DocumentAnalysis.Fact> facts(JsonNode node) {

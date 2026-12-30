@@ -878,6 +878,21 @@
       "DELETE": "Eagarthóireacht agus scriosadh"
     }
   },
+  "calendar": {
+    "title": "Féilire",
+    "hint": "Aithníonn an intleacht shaorga coinní agus spriocdhátaí le linn anailís na ndoiciméad. Seiceáil na sonraí sa bhundoiciméad.",
+    "previous": "An mhí roimhe sin",
+    "next": "An mhí seo chugainn",
+    "today": "Inniu",
+    "month": "Taispeáin an mhí ar fad",
+    "empty": "Níl aon choinne sa tréimhse seo.",
+    "scan": "Seiceáil doiciméid le haghaidh coinní",
+    "scanHint": "Seiceálann an AI atá cumraithe na doiciméid a ndearnadh anailís orthu cheana le haghaidh coinne agus dátaí deiridh. D’fhéadfadh muirear a bheith i gceist. Caomhnaítear na torthaí agus na coinní atá ann cheana.",
+    "scanProgress": "{{processed}} de {{total}} doiciméad seiceáilte · Coinní nua {{added}} · Léim thar {{skipped}} · Theip {{failed}}",
+    "scanStopping": "Stopfaidh an seiceáil tar éis an doiciméid seo.",
+    "scanStopped": "Seiceáil cealaithe",
+    "scanDone": "Seiceáil críochnaithe"
+  },
   "reminders": {
     "title": "Meabhrúcháin",
     "cardTitle": "Meabhrúchán",

@@ -842,6 +842,21 @@
       "DELETE": "Edició i eliminació"
     }
   },
+  "calendar": {
+    "title": "Calendari",
+    "hint": "La IA detecta cites i terminis durant l'anàlisi de documents. Si us plau, comprova les dades a l'original.",
+    "previous": "Mes anterior",
+    "next": "Mes següent",
+    "today": "Avui",
+    "month": "Mostra tot el mes",
+    "empty": "No hi ha cites en aquest període.",
+    "scan": "Cerca cites als documents",
+    "scanHint": "La IA configurada comprova tots els documents analitzats prèviament per cercar cites i terminis. Es poden aplicar càrrecs. Es conserven els resultats i les cites existents.",
+    "scanProgress": "Comprovats {{processed}} de {{total}} documents · Cites noves {{added}} · Omitits {{skipped}} · Fallits {{failed}}",
+    "scanStopping": "La comprovació s'aturarà després d'aquest document.",
+    "scanStopped": "Comprovació cancel·lada",
+    "scanDone": "Comprovació completada"
+  },
   "reminders": {
     "title": "Recordatoris",
     "cardTitle": "Recordatori",

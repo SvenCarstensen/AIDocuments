@@ -96,6 +96,7 @@ builds, the Windows version is still untested.
 | Areas | Admins group documents into areas and decide who may read, edit or delete in which one; mailboxes and the import folder file into an area of their own. See [Areas](#areas). |
 | E-invoices | Invoice number, date, seller, amounts, tax, bank details and line items read exactly from the XML of ZUGFeRD/Factur-X and XRechnung invoices – without AI. Pure XML invoices get a readable PDF. See [E-invoices](#e-invoices). |
 | Retention | Retention periods per document type: until the period has ended nobody can delete the document, not even an administrator. See [Retention periods](#retention-periods). |
+| Calendar | A monthly view of appointments and deadlines found during AI analysis, with links to the original documents. See [Calendar](#calendar). |
 | Reminders | Follow-up dates on documents – suggested by the AI from deadlines in the document, confirmed or set by hand, assigned to a person, once or recurring. A *Due* list with a counter in the header, and an e-mail to the assignee when a reminder is due. See [Reminders](#reminders). |
 | Contracts | Term, notice period and automatic renewal of a contract – a reminder in good time before the notice deadline, and an overview of all contracts. See [Contracts](#contracts). |
 | Notifications | Optional daily e-mail with new documents; administrators are told when retention periods have ended and when a mailbox keeps failing. See [E-mail notifications](#e-mail-notifications). |
@@ -181,7 +182,7 @@ cd frontend && npm run test:e2e
 ```
 
 They start a throwaway instance of their own – a backend on port 8091 with an empty temporary data directory (built
-with `./mvnw package -DskipTests` if `backend/target/aidocuments-backend-1.0.1.jar` is missing) and the Vite dev
+with `./mvnw package -DskipTests` if `backend/target/aidocuments-backend-1.1.0.jar` is missing) and the Vite dev
 server on port 5198 – create test accounts (an administrator with two-factor sign-in, a user with view-only access
 to an area) and generated PDFs, and delete everything afterwards; a running installation is not touched. They cover
 sign-in, contracts and the reminder they create, editing pages, the read-only view, e-mail notification settings,
@@ -488,6 +489,36 @@ the year of the document date plus that many years (the date of import if the do
 document page shows the date. A period never becomes shorter: shortening a rule or changing the document type of a
 document keeps the date already reached. The filter *Retention expired* lists the documents that may be deleted
 now.
+
+## Calendar
+
+Open *Calendar* from the document list or *Follow-ups*. In the app, tap the calendar icon under
+*Reminders*. The list shows all entries for the month. Select a day to see just its entries, or
+select an appointment to check the original document. You only see entries from documents you can read.
+
+During analysis the AI looks for explicitly dated appointments and deadlines, up to 50 per document.
+Times and locations appear as stated in the document. Check important dates against the original.
+Calendar entries do not send notifications. Use [reminders](#reminders) for those.
+
+To check the archive, open *Calendar* as an administrator and select *Check documents for appointments*.
+Confirm to send the stored text or scanned pages of all previously analyzed documents to the configured AI.
+Provider charges may apply. The check covers all areas and excludes the trash, failed analyses and
+documents with text only. It adds calendar entries without changing existing appointments, summaries,
+tags, document dates, full text or reminders.
+
+For each document, the check matches entries by date and time, pairing identical titles first.
+Each saved entry accounts for one result, even if the AI rephrases the title. For example, if the
+calendar already has one deadline without a time on a given day and the AI now finds two, the check
+adds one deadline. Review the original if several events share a date and time.
+
+The check runs on the server. You can close the calendar and return to check progress or cancel after
+the current document. A change to the AI configuration stops the check before the next document.
+Added entries survive cancellation or a server restart. You can start another check at any time after
+the previous one has stopped.
+
+*Analyze again* on a single document still performs a full analysis. A new appointment list then replaces
+that document's previous entries, including when the AI explicitly returns an empty list.
+A failed analysis leaves saved entries in place.
 
 ## Reminders
 

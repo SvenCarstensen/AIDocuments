@@ -842,6 +842,21 @@
       "DELETE": "Modification et suppression"
     }
   },
+  "calendar": {
+    "title": "Calendrier",
+    "hint": "L’IA détecte les rendez-vous et les échéances lors de l’analyse des documents. Vérifie les informations dans le document original, s’il te plaît.",
+    "previous": "Mois précédent",
+    "next": "Mois suivant",
+    "today": "Aujourd’hui",
+    "month": "Afficher tout le mois",
+    "empty": "Aucun rendez-vous sur cette période.",
+    "scan": "Rechercher des rendez-vous dans les documents",
+    "scanHint": "L'IA configurée vérifie tous les documents déjà analysés pour les rendez-vous et les échéances. Des frais peuvent s'appliquer. Les résultats et rendez-vous existants sont conservés.",
+    "scanProgress": "{{processed}} documents vérifiés sur {{total}} · Nouveaux rendez-vous {{added}} · Ignorés {{skipped}} · Échecs {{failed}}",
+    "scanStopping": "La vérification s'arrêtera après ce document.",
+    "scanStopped": "Vérification annulée",
+    "scanDone": "Vérification terminée"
+  },
   "reminders": {
     "title": "Relances",
     "cardTitle": "Relance",
